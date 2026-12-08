@@ -1,0 +1,2460 @@
+{
+ "title": "面试学习习惯计划（抓重点 · 每天 45 分钟）",
+ "start": "2026-12-08",
+ "cycle": 90,
+ "tz": "Asia/Shanghai",
+ "minutes": {
+  "study": 45,
+  "sun": 10,
+  "min": 15
+ },
+ "stats": {
+  "days": 90,
+  "studyDays": 77,
+  "sundays": 13,
+  "p0": 59,
+  "algoNew": 32,
+  "algoRedo": 30,
+  "algoAgain": 15
+ },
+ "themes": [
+  {
+   "name": "计算机网络",
+   "from": 1,
+   "to": 5
+  },
+  {
+   "name": "操作系统",
+   "from": 7,
+   "to": 10
+  },
+  {
+   "name": "数据库",
+   "from": 11,
+   "to": 15
+  },
+  {
+   "name": "Redis",
+   "from": 16,
+   "to": 18
+  },
+  {
+   "name": "Go",
+   "from": 19,
+   "to": 23
+  },
+  {
+   "name": "Python",
+   "from": 24,
+   "to": 26
+  },
+  {
+   "name": "TS / Node",
+   "from": 28,
+   "to": 30
+  },
+  {
+   "name": "Docker",
+   "from": 31,
+   "to": 32
+  },
+  {
+   "name": "分布式",
+   "from": 33,
+   "to": 37
+  },
+  {
+   "name": "Transformer",
+   "from": 38,
+   "to": 42
+  },
+  {
+   "name": "解码",
+   "from": 43,
+   "to": 44
+  },
+  {
+   "name": "RAG",
+   "from": 45,
+   "to": 50
+  },
+  {
+   "name": "Agent",
+   "from": 51,
+   "to": 57
+  },
+  {
+   "name": "评测",
+   "from": 58,
+   "to": 61
+  },
+  {
+   "name": "推理服务",
+   "from": 63,
+   "to": 66
+  },
+  {
+   "name": "微调",
+   "from": 67,
+   "to": 68
+  },
+  {
+   "name": "贴简历复习",
+   "from": 70,
+   "to": 89
+  }
+ ],
+ "days": [
+  {
+   "n": 1,
+   "date": "2026-12-08",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 1,
+   "type": "study",
+   "mod": "计算机网络",
+   "bagu": "TCP 三次握手、四次挥手：为什么是三次？TIME_WAIT 为什么要等 2MSL？",
+   "algo": {
+    "id": "1",
+    "title": "两数之和",
+    "slug": "two-sum",
+    "url": "https://leetcode.cn/problems/two-sum/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "1 两数之和"
+   },
+   "micro": "SSE 是什么，和 WebSocket 、长轮询差在哪",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "第一天：先花 5 分钟看懂本页的打卡规则和最小完成标准。"
+  },
+  {
+   "n": 2,
+   "date": "2026-12-09",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 1,
+   "type": "study",
+   "mod": "计算机网络",
+   "bagu": "TCP 如何保证可靠传输：序号确认、重传、滑动窗口、拥塞控制",
+   "algo": {
+    "id": "206",
+    "title": "反转链表",
+    "slug": "reverse-linked-list",
+    "url": "https://leetcode.cn/problems/reverse-linked-list/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "206 反转链表"
+   },
+   "micro": "BootAgent ·「先探测再写配置」具体怎么做？为什么这样设计？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：TCP 三次握手、四次挥手：为什么是三次？TIME_WAIT 为什么要等 2MSL？ · 1 两数之和"
+  },
+  {
+   "n": 3,
+   "date": "2026-12-10",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 1,
+   "type": "study",
+   "mod": "计算机网络",
+   "bagu": "HTTP/1.1、HTTP/2、HTTP/3 的区别：队头阻塞与多路复用",
+   "algo": {
+    "id": "15",
+    "title": "三数之和",
+    "slug": "3sum",
+    "url": "https://leetcode.cn/problems/3sum/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "15 三数之和（限时重写）"
+   },
+   "micro": "KV Cache 一句话：为什么生成时只缓存 K、V，不缓存 Q",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：TCP 如何保证可靠传输：序号确认、重传、滑动窗口、拥塞控制 · 206 反转链表"
+  },
+  {
+   "n": 4,
+   "date": "2026-12-11",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 1,
+   "type": "study",
+   "mod": "计算机网络",
+   "bagu": "HTTPS / TLS 握手流程：证书校验、对称与非对称加密；TLS 1.3 简化了什么",
+   "algo": {
+    "id": "141",
+    "title": "环形链表",
+    "slug": "linked-list-cycle",
+    "url": "https://leetcode.cn/problems/linked-list-cycle/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "141 环形链表"
+   },
+   "micro": "BootAgent ·为什么用 Go + Wails，而不是 Electron？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：HTTP/1.1、HTTP/2、HTTP/3 的区别：队头阻塞与多路复用 · 15 三数之和（限时重写）"
+  },
+  {
+   "n": 5,
+   "date": "2026-12-12",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 1,
+   "type": "study",
+   "mod": "计算机网络",
+   "bagu": "SSE vs WebSocket vs 长轮询；反向代理做流式透传要注意什么（关缓冲、背压、客户端断开后取消上游）",
+   "algo": {
+    "id": "11",
+    "title": "盛最多水的容器",
+    "slug": "container-with-most-water",
+    "url": "https://leetcode.cn/problems/container-with-most-water/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "11 盛最多水的容器（限时重写）"
+   },
+   "micro": "Anthropic Messages、OpenAI Responses、Chat Completions 三种协议各是什么",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：HTTPS / TLS 握手流程：证书校验、对称与非对称加密；TLS 1.3 简化了什么 · 141 环形链表"
+  },
+  {
+   "n": 6,
+   "date": "2026-12-13",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 1,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾本周 5 个网络 P0：握手与 TIME_WAIT、可靠传输、HTTP 版本、HTTPS、SSE 与流式透传。用自己的话各讲 1 句，并标出最卡的 1 道算法。",
+   "minutes": 10,
+   "reviewText": "复习昨天：SSE vs WebSocket vs 长轮询；反向代理做流式透传要注意什么（关缓冲、背压、客户端断开后取消上游） · 11 盛最多水的容器（限时重写）"
+  },
+  {
+   "n": 7,
+   "date": "2026-12-14",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 2,
+   "type": "study",
+   "mod": "操作系统",
+   "bagu": "进程、线程、协程的区别，切换开销差在哪",
+   "algo": {
+    "id": "21",
+    "title": "合并两个有序链表",
+    "slug": "merge-two-sorted-lists",
+    "url": "https://leetcode.cn/problems/merge-two-sorted-lists/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "21 合并两个有序链表"
+   },
+   "micro": "评测框架 · Arm × Suite 解耦是什么意思？为什么要解耦？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾本周 5 个网络 P0：握手与 TIME_WAIT、可靠传输、HTTP 版本、HTTPS、SSE 与流式透传。用自己的话各讲 1 句，并标出最卡的 1 道算法。"
+  },
+  {
+   "n": 8,
+   "date": "2026-12-15",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 2,
+   "type": "study",
+   "mod": "操作系统",
+   "bagu": "线程同步：锁、信号量、条件变量；死锁的四个条件与避免",
+   "algo": {
+    "id": "42",
+    "title": "接雨水",
+    "slug": "trapping-rain-water",
+    "url": "https://leetcode.cn/problems/trapping-rain-water/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "42 接雨水（限时重写）"
+   },
+   "micro": "GIL 是什么：为什么 Python 多线程跑不满核",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：进程、线程、协程的区别，切换开销差在哪 · 21 合并两个有序链表"
+  },
+  {
+   "n": 9,
+   "date": "2026-12-16",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 2,
+   "type": "study",
+   "mod": "操作系统",
+   "bagu": "虚拟内存、分页、缺页中断、页面置换（LRU / Clock）",
+   "algo": {
+    "id": "19",
+    "title": "删除链表的倒数第 N 个结点",
+    "slug": "remove-nth-node-from-end-of-list",
+    "url": "https://leetcode.cn/problems/remove-nth-node-from-end-of-list/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "19 删除链表的倒数第 N 个结点"
+   },
+   "micro": "评测框架 · 出网白名单为什么要按安装与运行阶段拆分？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：线程同步：锁、信号量、条件变量；死锁的四个条件与避免 · 42 接雨水（限时重写）"
+  },
+  {
+   "n": 10,
+   "date": "2026-12-17",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 2,
+   "type": "study",
+   "mod": "操作系统",
+   "bagu": "select、poll、epoll 的区别；LT 与 ET；Reactor 模型",
+   "algo": {
+    "id": "3",
+    "title": "无重复字符的最长子串",
+    "slug": "longest-substring-without-repeating-characters",
+    "url": "https://leetcode.cn/problems/longest-substring-without-repeating-characters/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "3 无重复字符的最长子串（限时重写）"
+   },
+   "micro": "MCP 一句话：它解决什么问题，host / client / server 各是谁",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：虚拟内存、分页、缺页中断、页面置换（LRU / Clock） · 19 删除链表的倒数第 N 个结点"
+  },
+  {
+   "n": 11,
+   "date": "2026-12-18",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 2,
+   "type": "study",
+   "mod": "数据库",
+   "bagu": "索引为什么用 B+ 树？回表、覆盖索引、最左前缀",
+   "algo": {
+    "id": "25",
+    "title": "K 个一组翻转链表",
+    "slug": "reverse-nodes-in-k-group",
+    "url": "https://leetcode.cn/problems/reverse-nodes-in-k-group/",
+    "kind": "new",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "25 K 个一组翻转链表"
+   },
+   "micro": "透明网关 · 什么叫「透明」？SSE 如何逐字节透传又解析用量？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：select、poll、epoll 的区别；LT 与 ET；Reactor 模型 · 3 无重复字符的最长子串（限时重写）"
+  },
+  {
+   "n": 12,
+   "date": "2026-12-19",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 2,
+   "type": "study",
+   "mod": "数据库",
+   "bagu": "事务 ACID；四种隔离级别与脏读、不可重复读、幻读",
+   "algo": {
+    "id": "76",
+    "title": "最小覆盖子串",
+    "slug": "minimum-window-substring",
+    "url": "https://leetcode.cn/problems/minimum-window-substring/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "76 最小覆盖子串（限时重写）"
+   },
+   "micro": "SQLite 与 PostgreSQL 各适合什么场景",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：索引为什么用 B+ 树？回表、覆盖索引、最左前缀 · 25 K 个一组翻转链表"
+  },
+  {
+   "n": 13,
+   "date": "2026-12-20",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 2,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：进程/线程/协程、死锁、虚拟内存、epoll，以及 B+ 树与事务隔离级别。讲清最卡的 1 个点。",
+   "minutes": 10,
+   "reviewText": "复习昨天：事务 ACID；四种隔离级别与脏读、不可重复读、幻读 · 76 最小覆盖子串（限时重写）"
+  },
+  {
+   "n": 14,
+   "date": "2026-12-21",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 3,
+   "type": "study",
+   "mod": "数据库",
+   "bagu": "MVCC 如何实现：版本链、undo log、ReadView；RR 如何对待幻读",
+   "algo": {
+    "id": "104",
+    "title": "二叉树的最大深度",
+    "slug": "maximum-depth-of-binary-tree",
+    "url": "https://leetcode.cn/problems/maximum-depth-of-binary-tree/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "104 二叉树的最大深度"
+   },
+   "micro": "透明网关 · 三种协议的 usage 在哪？客户端中途断开时用量怎么记？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：进程/线程/协程、死锁、虚拟内存、epoll，以及 B+ 树与事务隔离级别。讲清最卡的 1 个点。"
+  },
+  {
+   "n": 15,
+   "date": "2026-12-22",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 3,
+   "type": "study",
+   "mod": "数据库",
+   "bagu": "SQLite 的 WAL 模式：原理、读写并发、checkpoint、何时换 PostgreSQL",
+   "algo": {
+    "id": "239",
+    "title": "滑动窗口最大值",
+    "slug": "sliding-window-maximum",
+    "url": "https://leetcode.cn/problems/sliding-window-maximum/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "239 滑动窗口最大值（限时重写）"
+   },
+   "micro": "token 计量有哪几类：输入、输出、缓存读写、推理 token",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：MVCC 如何实现：版本链、undo log、ReadView；RR 如何对待幻读 · 104 二叉树的最大深度"
+  },
+  {
+   "n": 16,
+   "date": "2026-12-23",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 3,
+   "type": "study",
+   "mod": "Redis",
+   "bagu": "Redis 为什么快？常见数据结构与底层（SDS、跳表、渐进式 rehash）",
+   "algo": {
+    "id": "226",
+    "title": "翻转二叉树",
+    "slug": "invert-binary-tree",
+    "url": "https://leetcode.cn/problems/invert-binary-tree/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "226 翻转二叉树"
+   },
+   "micro": "透明网关 · 为什么选 SQLite？日志为何只记元数据、不存 prompt 与密钥？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：SQLite 的 WAL 模式：原理、读写并发、checkpoint、何时换 PostgreSQL · 239 滑动窗口最大值（限时重写）"
+  },
+  {
+   "n": 17,
+   "date": "2026-12-24",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 3,
+   "type": "study",
+   "mod": "Redis",
+   "bagu": "缓存穿透、击穿、雪崩分别是什么，怎么防",
+   "algo": {
+    "id": "53",
+    "title": "最大子数组和",
+    "slug": "maximum-subarray",
+    "url": "https://leetcode.cn/problems/maximum-subarray/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "53 最大子数组和（限时重写）"
+   },
+   "micro": "AI-Inbox · 待办卡片绑定原文证据，如何防止幻觉？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：Redis 为什么快？常见数据结构与底层（SDS、跳表、渐进式 rehash） · 226 翻转二叉树"
+  },
+  {
+   "n": 18,
+   "date": "2026-12-25",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 3,
+   "type": "study",
+   "mod": "Redis",
+   "bagu": "用 Redis 实现限流：固定窗口、ZSET 滑动窗口、令牌桶 Lua",
+   "algo": {
+    "id": "101",
+    "title": "对称二叉树",
+    "slug": "symmetric-tree",
+    "url": "https://leetcode.cn/problems/symmetric-tree/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "101 对称二叉树"
+   },
+   "micro": "限流返回 429 时，客户端该怎么处理（Retry-After、退避）",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：缓存穿透、击穿、雪崩分别是什么，怎么防 · 53 最大子数组和（限时重写）"
+  },
+  {
+   "n": 19,
+   "date": "2026-12-26",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 3,
+   "type": "study",
+   "mod": "Go",
+   "bagu": "GMP 调度模型：G、M、P 各是什么，work stealing 与抢占",
+   "algo": {
+    "id": "56",
+    "title": "合并区间",
+    "slug": "merge-intervals",
+    "url": "https://leetcode.cn/problems/merge-intervals/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "56 合并区间（限时重写）"
+   },
+   "micro": "BootAgent · 18 条模态推断规则怎么来？误判如何兜底？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：用 Redis 实现限流：固定窗口、ZSET 滑动窗口、令牌桶 Lua · 101 对称二叉树"
+  },
+  {
+   "n": 20,
+   "date": "2026-12-27",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 3,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：MVCC、SQLite WAL、Redis 为什么快、缓存三问题、Redis 限流、GMP。讲清最卡的 1 个点。",
+   "minutes": 10,
+   "reviewText": "复习昨天：GMP 调度模型：G、M、P 各是什么，work stealing 与抢占 · 56 合并区间（限时重写）"
+  },
+  {
+   "n": 21,
+   "date": "2026-12-28",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 4,
+   "type": "study",
+   "mod": "Go",
+   "bagu": "channel：有无缓冲、关闭后读写、nil channel；如何造成泄漏",
+   "algo": {
+    "id": "102",
+    "title": "二叉树的层序遍历",
+    "slug": "binary-tree-level-order-traversal",
+    "url": "https://leetcode.cn/problems/binary-tree-level-order-traversal/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "102 二叉树的层序遍历"
+   },
+   "micro": "AI-Inbox · 中日韩文本近重复抑制怎么做？为什么难？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：MVCC、SQLite WAL、Redis 为什么快、缓存三问题、Redis 限流、GMP。讲清最卡的 1 个点。"
+  },
+  {
+   "n": 22,
+   "date": "2026-12-29",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 4,
+   "type": "study",
+   "mod": "Go",
+   "bagu": "GC：三色标记、混合写屏障、STW、GOGC",
+   "algo": {
+    "id": "160",
+    "title": "相交链表",
+    "slug": "intersection-of-two-linked-lists",
+    "url": "https://leetcode.cn/problems/intersection-of-two-linked-lists/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "EASY",
+    "raw": "160 相交链表（限时重写）"
+   },
+   "micro": "goroutine 泄漏最常见的两种原因（未取消的 context、未关闭的 channel）",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：channel：有无缓冲、关闭后读写、nil channel；如何造成泄漏 · 102 二叉树的层序遍历"
+  },
+  {
+   "n": 23,
+   "date": "2026-12-30",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 4,
+   "type": "study",
+   "mod": "Go",
+   "bagu": "context 的取消传递；如何排查 goroutine 泄漏（pprof）",
+   "algo": {
+    "id": "543",
+    "title": "二叉树的直径",
+    "slug": "diameter-of-binary-tree",
+    "url": "https://leetcode.cn/problems/diameter-of-binary-tree/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "543 二叉树的直径"
+   },
+   "micro": "AI-Inbox · 为什么用 MCP stdio 入口？本地会话隐私怎么保证？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：GC：三色标记、混合写屏障、STW、GOGC · 160 相交链表（限时重写）"
+  },
+  {
+   "n": 24,
+   "date": "2026-12-31",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 4,
+   "type": "study",
+   "mod": "Python",
+   "bagu": "GIL 是什么、为什么存在、对多线程的影响、如何绕开",
+   "algo": {
+    "id": "2",
+    "title": "两数相加",
+    "slug": "add-two-numbers",
+    "url": "https://leetcode.cn/problems/add-two-numbers/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "2 两数相加（限时重写）"
+   },
+   "micro": "评测框架 · 多 Agent 得分高约 7.5%、代价约 9 倍耗时与 13 倍输入 token，这个结论可信吗？为什么报表必须给极差？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：context 的取消传递；如何排查 goroutine 泄漏（pprof） · 543 二叉树的直径"
+  },
+  {
+   "n": 25,
+   "date": "2027-01-01",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 4,
+   "type": "study",
+   "mod": "Python",
+   "bagu": "asyncio：事件循环、Task、await 的原理，与线程的区别",
+   "algo": {
+    "id": "98",
+    "title": "验证二叉搜索树",
+    "slug": "validate-binary-search-tree",
+    "url": "https://leetcode.cn/problems/validate-binary-search-tree/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "98 验证二叉搜索树"
+   },
+   "micro": "CapitalLens · 为什么切分时要保留证券代码和财年等元数据？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：GIL 是什么、为什么存在、对多线程的影响、如何绕开 · 2 两数相加（限时重写）"
+  },
+  {
+   "n": 26,
+   "date": "2027-01-02",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 4,
+   "type": "study",
+   "mod": "Python",
+   "bagu": "async 函数里调用阻塞代码会怎样？如何处理（to_thread / run_in_executor）",
+   "algo": {
+    "id": "146",
+    "title": "LRU 缓存",
+    "slug": "lru-cache",
+    "url": "https://leetcode.cn/problems/lru-cache/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "146 LRU 缓存（限时重写）"
+   },
+   "micro": "pytest fixture 起什么作用（联系评测框架的 231 个测试用例）",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：asyncio：事件循环、Task、await 的原理，与线程的区别 · 98 验证二叉搜索树"
+  },
+  {
+   "n": 27,
+   "date": "2027-01-03",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 4,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：channel 与泄漏、Go GC、context、GIL、asyncio、async 里的阻塞调用。讲清最卡的 1 个点。",
+   "minutes": 10,
+   "reviewText": "复习昨天：async 函数里调用阻塞代码会怎样？如何处理（to_thread / run_in_executor） · 146 LRU 缓存（限时重写）"
+  },
+  {
+   "n": 28,
+   "date": "2027-01-04",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 5,
+   "type": "study",
+   "mod": "TS / Node",
+   "bagu": "Node 事件循环六个阶段；微任务与宏任务；process.nextTick 的优先级",
+   "algo": {
+    "id": "236",
+    "title": "二叉树的最近公共祖先",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "url": "https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "236 二叉树的最近公共祖先"
+   },
+   "micro": "多租户后端 · 为什么迁到 Fastify？JWT、按用户限流、独立 Workspace 怎么落地？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：channel 与泄漏、Go GC、context、GIL、asyncio、async 里的阻塞调用。讲清最卡的 1 个点。"
+  },
+  {
+   "n": 29,
+   "date": "2027-01-05",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 5,
+   "type": "study",
+   "mod": "TS / Node",
+   "bagu": "Stream 与背压；转发 SSE 时要注意什么",
+   "algo": {
+    "id": "23",
+    "title": "合并 K 个升序链表",
+    "slug": "merge-k-sorted-lists",
+    "url": "https://leetcode.cn/problems/merge-k-sorted-lists/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "23 合并 K 个升序链表（限时重写）"
+   },
+   "micro": "CapitalLens · 财年推断、研报过滤、字段类型不一致这三类召回错误怎么发现和修复？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：Node 事件循环六个阶段；微任务与宏任务；process.nextTick 的优先级 · 236 二叉树的最近公共祖先"
+  },
+  {
+   "n": 30,
+   "date": "2027-01-06",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 5,
+   "type": "study",
+   "mod": "TS / Node",
+   "bagu": "Promise.all、allSettled、race 的区别；AbortController 如何取消请求",
+   "algo": {
+    "id": "124",
+    "title": "二叉树中的最大路径和",
+    "slug": "binary-tree-maximum-path-sum",
+    "url": "https://leetcode.cn/problems/binary-tree-maximum-path-sum/",
+    "kind": "new",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "124 二叉树中的最大路径和"
+   },
+   "micro": "设备流登录（Device Flow）的完整流程是怎样的",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：Stream 与背压；转发 SSE 时要注意什么 · 23 合并 K 个升序链表（限时重写）"
+  },
+  {
+   "n": 31,
+   "date": "2027-01-07",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 5,
+   "type": "study",
+   "mod": "Docker / 沙箱",
+   "bagu": "容器与虚拟机的区别；namespace 与 cgroup 各自做了什么",
+   "algo": {
+    "id": "94",
+    "title": "二叉树的中序遍历",
+    "slug": "binary-tree-inorder-traversal",
+    "url": "https://leetcode.cn/problems/binary-tree-inorder-traversal/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "EASY",
+    "raw": "94 二叉树的中序遍历（限时重写）"
+   },
+   "micro": "评测框架 · oracle 与 nop 是什么？为什么需要这两个锚点？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：Promise.all、allSettled、race 的区别；AbortController 如何取消请求 · 124 二叉树中的最大路径和"
+  },
+  {
+   "n": 32,
+   "date": "2027-01-08",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 5,
+   "type": "study",
+   "mod": "Docker / 沙箱",
+   "bagu": "如何限制容器出网；为什么按安装与运行阶段拆分白名单",
+   "algo": {
+    "id": "22",
+    "title": "括号生成",
+    "slug": "generate-parentheses",
+    "url": "https://leetcode.cn/problems/generate-parentheses/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "22 括号生成"
+   },
+   "micro": "多租户后端 · 设备流登录与 headless 审批回调怎么设计？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：容器与虚拟机的区别；namespace 与 cgroup 各自做了什么 · 94 二叉树的中序遍历（限时重写）"
+  },
+  {
+   "n": 33,
+   "date": "2027-01-09",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 5,
+   "type": "study",
+   "mod": "分布式",
+   "bagu": "限流算法：固定窗口、滑动窗口、漏桶、令牌桶；分布式限流怎么做",
+   "algo": {
+    "id": "70",
+    "title": "爬楼梯",
+    "slug": "climbing-stairs",
+    "url": "https://leetcode.cn/problems/climbing-stairs/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "EASY",
+    "raw": "70 爬楼梯（限时重写）"
+   },
+   "micro": "多租户后端 · 工作区同步的续传、重传、覆盖恢复如何实现？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：如何限制容器出网；为什么按安装与运行阶段拆分白名单 · 22 括号生成"
+  },
+  {
+   "n": 34,
+   "date": "2027-01-10",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 5,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：Node 事件循环、SSE 背压、Promise 并发与取消、容器隔离、出网白名单、限流算法。讲清最卡的 1 个点。",
+   "minutes": 10,
+   "reviewText": "复习昨天：限流算法：固定窗口、滑动窗口、漏桶、令牌桶；分布式限流怎么做 · 70 爬楼梯（限时重写）"
+  },
+  {
+   "n": 35,
+   "date": "2027-01-11",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 6,
+   "type": "study",
+   "mod": "分布式",
+   "bagu": "JWT 的结构与优缺点；续期、撤销与刷新令牌",
+   "algo": {
+    "id": "46",
+    "title": "全排列",
+    "slug": "permutations",
+    "url": "https://leetcode.cn/problems/permutations/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "46 全排列"
+   },
+   "micro": "CapitalLens · 为什么选 BGE-M3？20 条端到端测试怎么构造？",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：Node 事件循环、SSE 背压、Promise 并发与取消、容器隔离、出网白名单、限流算法。讲清最卡的 1 个点。"
+  },
+  {
+   "n": 36,
+   "date": "2027-01-12",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 6,
+   "type": "study",
+   "mod": "分布式",
+   "bagu": "多租户隔离：独立目录 / schema / 行级；路径穿越风险",
+   "algo": {
+    "id": "5",
+    "title": "最长回文子串",
+    "slug": "longest-palindromic-substring",
+    "url": "https://leetcode.cn/problems/longest-palindromic-substring/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "5 最长回文子串（限时重写）"
+   },
+   "micro": "多租户后端 · 280+ 个 PR 与 10 篇 ADR 说明了怎样的协作？举一篇你能讲的 ADR",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：JWT 的结构与优缺点；续期、撤销与刷新令牌 · 46 全排列"
+  },
+  {
+   "n": 37,
+   "date": "2027-01-13",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 6,
+   "type": "study",
+   "mod": "分布式",
+   "bagu": "幂等设计（幂等键）；重试与熔断",
+   "algo": {
+    "id": "200",
+    "title": "岛屿数量",
+    "slug": "number-of-islands",
+    "url": "https://leetcode.cn/problems/number-of-islands/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "200 岛屿数量"
+   },
+   "micro": "网关日志只记元数据、不存 prompt 与密钥——为什么这样取舍",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：多租户隔离：独立目录 / schema / 行级；路径穿越风险 · 5 最长回文子串（限时重写）"
+  },
+  {
+   "n": 38,
+   "date": "2027-01-14",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 6,
+   "type": "study",
+   "mod": "Transformer",
+   "bagu": "Self-Attention 的计算公式；为什么要除以 √d_k",
+   "algo": {
+    "id": "238",
+    "title": "除了自身以外数组的乘积",
+    "slug": "product-of-array-except-self",
+    "url": "https://leetcode.cn/problems/product-of-array-except-self/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "238 除自身以外数组的乘积（限时重写）"
+   },
+   "micro": "BootAgent 数字核对：102 Star、1300+ 下载、58% 提交、73% PR",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：幂等设计（幂等键）；重试与熔断 · 200 岛屿数量"
+  },
+  {
+   "n": 39,
+   "date": "2027-01-15",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 6,
+   "type": "study",
+   "mod": "Transformer",
+   "bagu": "MHA、MQA、GQA 的区别；对推理显存的影响",
+   "algo": {
+    "id": "207",
+    "title": "课程表",
+    "slug": "course-schedule",
+    "url": "https://leetcode.cn/problems/course-schedule/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "207 课程表"
+   },
+   "micro": "评测框架数字核对：9 个被测对象、6 类 benchmark、231 个测试、140 题游戏生成集",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：Self-Attention 的计算公式；为什么要除以 √d_k · 238 除自身以外数组的乘积（限时重写）"
+  },
+  {
+   "n": 40,
+   "date": "2027-01-16",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 6,
+   "type": "study",
+   "mod": "Transformer",
+   "bagu": "KV Cache 原理；显存怎么估算；为什么只缓存 K、V",
+   "algo": {
+    "id": "128",
+    "title": "最长连续序列",
+    "slug": "longest-consecutive-sequence",
+    "url": "https://leetcode.cn/problems/longest-consecutive-sequence/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "128 最长连续序列（限时重写）"
+   },
+   "micro": "透明网关数字核对：88 个测试文件、913 个用例、22 篇设计文档",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：MHA、MQA、GQA 的区别；对推理显存的影响 · 207 课程表"
+  },
+  {
+   "n": 41,
+   "date": "2027-01-17",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 6,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：JWT、多租户隔离、幂等、Self-Attention、MHA/MQA/GQA、KV Cache。试着推一下显存估算。",
+   "minutes": 10,
+   "reviewText": "复习昨天：KV Cache 原理；显存怎么估算；为什么只缓存 K、V · 128 最长连续序列（限时重写）"
+  },
+  {
+   "n": 42,
+   "date": "2027-01-18",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 7,
+   "type": "study",
+   "mod": "Transformer",
+   "bagu": "注意力为什么是 O(n²)；FlashAttention 为什么快",
+   "algo": {
+    "id": "198",
+    "title": "打家劫舍",
+    "slug": "house-robber",
+    "url": "https://leetcode.cn/problems/house-robber/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "198 打家劫舍"
+   },
+   "micro": "CapitalLens 数字核对：2943 篇文档、74604 个 chunk、20 条测试全部通过",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：JWT、多租户隔离、幂等、Self-Attention、MHA/MQA/GQA、KV Cache。试着推一下显存估算。"
+  },
+  {
+   "n": 43,
+   "date": "2027-01-19",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 7,
+   "type": "study",
+   "mod": "解码采样",
+   "bagu": "temperature、top-k、top-p 的作用；temperature 设为 0 是否完全确定",
+   "algo": {
+    "id": "4",
+    "title": "寻找两个正序数组的中位数",
+    "slug": "median-of-two-sorted-arrays",
+    "url": "https://leetcode.cn/problems/median-of-two-sorted-arrays/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "4 寻找两个正序数组的中位数（限时重写）"
+   },
+   "micro": "AI-Inbox 数字核对：127 个 PR 全部合并、发布 4 个版本",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：注意力为什么是 O(n²)；FlashAttention 为什么快 · 198 打家劫舍"
+  },
+  {
+   "n": 44,
+   "date": "2027-01-20",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 7,
+   "type": "study",
+   "mod": "解码采样",
+   "bagu": "结构化输出：受限解码（token mask）与提示词约束的区别",
+   "algo": {
+    "id": "322",
+    "title": "零钱兑换",
+    "slug": "coin-change",
+    "url": "https://leetcode.cn/problems/coin-change/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "322 零钱兑换"
+   },
+   "micro": "实习协作数字核对：累计合并 280+ 个 PR，撰写 10 篇 ADR",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：temperature、top-k、top-p 的作用；temperature 设为 0 是否完全确定 · 4 寻找两个正序数组的中位数（限时重写）"
+  },
+  {
+   "n": 45,
+   "date": "2027-01-21",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 7,
+   "type": "study",
+   "mod": "RAG",
+   "bagu": "RAG 全链路：采集、切分、embedding、召回、重排、生成、评测",
+   "algo": {
+    "id": "42",
+    "title": "接雨水",
+    "slug": "trapping-rain-water",
+    "url": "https://leetcode.cn/problems/trapping-rain-water/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "42 接雨水（限时重写）"
+   },
+   "micro": "「先探测再写配置」失败就不写入，避免了什么",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：结构化输出：受限解码（token mask）与提示词约束的区别 · 322 零钱兑换"
+  },
+  {
+   "n": 46,
+   "date": "2027-01-22",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 7,
+   "type": "study",
+   "mod": "RAG",
+   "bagu": "chunk 切分策略；为什么要保留元数据（证券代码、财年）",
+   "algo": {
+    "id": "300",
+    "title": "最长递增子序列",
+    "slug": "longest-increasing-subsequence",
+    "url": "https://leetcode.cn/problems/longest-increasing-subsequence/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "300 最长递增子序列"
+   },
+   "micro": "两种被测模式（沙箱全链路 vs SSE 驱动线上）如何保证评分口径一致",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：RAG 全链路：采集、切分、embedding、召回、重排、生成、评测 · 42 接雨水（限时重写）"
+  },
+  {
+   "n": 47,
+   "date": "2027-01-23",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 7,
+   "type": "study",
+   "mod": "RAG",
+   "bagu": "BGE-M3 的稠密、稀疏、多向量；与普通 embedding 的差别",
+   "algo": {
+    "id": "76",
+    "title": "最小覆盖子串",
+    "slug": "minimum-window-substring",
+    "url": "https://leetcode.cn/problems/minimum-window-substring/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "76 最小覆盖子串（限时重写）"
+   },
+   "micro": "逐字节透传时，解析用量为什么不能阻塞转发",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：chunk 切分策略；为什么要保留元数据（证券代码、财年） · 300 最长递增子序列"
+  },
+  {
+   "n": 48,
+   "date": "2027-01-24",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 7,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：FlashAttention、采样参数、结构化输出、RAG 全链路、chunk 与元数据、BGE-M3。讲清最卡的 1 个点。",
+   "minutes": 10,
+   "reviewText": "复习昨天：BGE-M3 的稠密、稀疏、多向量；与普通 embedding 的差别 · 76 最小覆盖子串（限时重写）"
+  },
+  {
+   "n": 49,
+   "date": "2027-01-25",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 8,
+   "type": "study",
+   "mod": "RAG",
+   "bagu": "混合检索与 RRF；rerank 为什么更准但更慢；top-k 与 top-n 怎么取",
+   "algo": {
+    "id": "72",
+    "title": "编辑距离",
+    "slug": "edit-distance",
+    "url": "https://leetcode.cn/problems/edit-distance/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "72 编辑距离"
+   },
+   "micro": "待办卡片必须能回到原文——对不上就丢弃",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：FlashAttention、采样参数、结构化输出、RAG 全链路、chunk 与元数据、BGE-M3。讲清最卡的 1 个点。"
+  },
+  {
+   "n": 50,
+   "date": "2027-01-26",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 8,
+   "type": "study",
+   "mod": "RAG",
+   "bagu": "RAG 评测指标（Recall@k、MRR）；三类召回失败怎么排查",
+   "algo": {
+    "id": "146",
+    "title": "LRU 缓存",
+    "slug": "lru-cache",
+    "url": "https://leetcode.cn/problems/lru-cache/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "146 LRU 缓存（限时重写）"
+   },
+   "micro": "每用户独立 Workspace 有哪些路径穿越风险",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：混合检索与 RRF；rerank 为什么更准但更慢；top-k 与 top-n 怎么取 · 72 编辑距离"
+  },
+  {
+   "n": 51,
+   "date": "2027-01-27",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 8,
+   "type": "study",
+   "mod": "Agent",
+   "bagu": "Agent 的组成（模型 + 工具 + 记忆 + 规划）；workflow 与 agent 的区别",
+   "algo": {
+    "id": "33",
+    "title": "搜索旋转排序数组",
+    "slug": "search-in-rotated-sorted-array",
+    "url": "https://leetcode.cn/problems/search-in-rotated-sorted-array/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "33 搜索旋转排序数组"
+   },
+   "micro": "ReAct 的一轮是什么：思考 → 调用工具 → 观察结果",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：RAG 评测指标（Recall@k、MRR）；三类召回失败怎么排查 · 146 LRU 缓存（限时重写）"
+  },
+  {
+   "n": 52,
+   "date": "2027-01-28",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 8,
+   "type": "study",
+   "mod": "Agent",
+   "bagu": "ReAct 流程；function calling 从定义工具到写回结果的完整步骤",
+   "algo": {
+    "id": "23",
+    "title": "合并 K 个升序链表",
+    "slug": "merge-k-sorted-lists",
+    "url": "https://leetcode.cn/problems/merge-k-sorted-lists/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "23 合并 K 个升序链表（限时重写）"
+   },
+   "micro": "三种协议里 tool_use / function_call / tool_calls 的字段差别",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：Agent 的组成（模型 + 工具 + 记忆 + 规划）；workflow 与 agent 的区别 · 33 搜索旋转排序数组"
+  },
+  {
+   "n": 53,
+   "date": "2027-01-29",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 8,
+   "type": "study",
+   "mod": "Agent",
+   "bagu": "MCP 是什么；host、client、server；stdio 与 Streamable HTTP",
+   "algo": {
+    "id": "20",
+    "title": "有效的括号",
+    "slug": "valid-parentheses",
+    "url": "https://leetcode.cn/problems/valid-parentheses/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "20 有效的括号"
+   },
+   "micro": "AI-Inbox 的 MCP stdio 入口为什么适合本地工具",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：ReAct 流程；function calling 从定义工具到写回结果的完整步骤 · 23 合并 K 个升序链表（限时重写）"
+  },
+  {
+   "n": 54,
+   "date": "2027-01-30",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 8,
+   "type": "study",
+   "mod": "Agent",
+   "bagu": "Skills 是什么；与 MCP、工具的区别；渐进式披露",
+   "algo": {
+    "id": "4",
+    "title": "寻找两个正序数组的中位数",
+    "slug": "median-of-two-sorted-arrays",
+    "url": "https://leetcode.cn/problems/median-of-two-sorted-arrays/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "4 寻找两个正序数组的中位数（限时重写）"
+   },
+   "micro": "BootAgent 的 6 类多模态 Skill 与 129 条目工具市场",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：MCP 是什么；host、client、server；stdio 与 Streamable HTTP · 20 有效的括号"
+  },
+  {
+   "n": 55,
+   "date": "2027-01-31",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 8,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：混合检索与 rerank、RAG 失败排查、Agent 组成、ReAct 与 function calling、MCP、Skills。讲清最卡的 1 个点。",
+   "minutes": 10,
+   "reviewText": "复习昨天：Skills 是什么；与 MCP、工具的区别；渐进式披露 · 4 寻找两个正序数组的中位数（限时重写）"
+  },
+  {
+   "n": 56,
+   "date": "2027-02-01",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 9,
+   "type": "study",
+   "mod": "Agent",
+   "bagu": "多 Agent 何时值得用；如何看待约 7.5% 收益与约 9 倍耗时、13 倍输入 token",
+   "algo": {
+    "id": "215",
+    "title": "数组中的第K个最大元素",
+    "slug": "kth-largest-element-in-an-array",
+    "url": "https://leetcode.cn/problems/kth-largest-element-in-an-array/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "215 数组中的第 K 个最大元素"
+   },
+   "micro": "orchestrator-worker 与 handoff 各是什么",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：混合检索与 rerank、RAG 失败排查、Agent 组成、ReAct 与 function calling、MCP、Skills。讲清最卡的 1 个点。"
+  },
+  {
+   "n": 57,
+   "date": "2027-02-02",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 9,
+   "type": "study",
+   "mod": "Agent",
+   "bagu": "长程任务：上下文压缩、checkpoint、人机审批",
+   "algo": {
+    "id": "239",
+    "title": "滑动窗口最大值",
+    "slug": "sliding-window-maximum",
+    "url": "https://leetcode.cn/problems/sliding-window-maximum/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "HARD",
+    "raw": "239 滑动窗口最大值（限时重写）"
+   },
+   "micro": "headless 自动应答与审批回调的边界在哪",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：多 Agent 何时值得用；如何看待约 7.5% 收益与约 9 倍耗时、13 倍输入 token · 215 数组中的第 K 个最大元素"
+  },
+  {
+   "n": 58,
+   "date": "2027-02-03",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 9,
+   "type": "study",
+   "mod": "Agent 评测",
+   "bagu": "pass@k 是什么；和「连续 k 次都过」有什么不同",
+   "algo": {
+    "id": "121",
+    "title": "买卖股票的最佳时机",
+    "slug": "best-time-to-buy-and-sell-stock",
+    "url": "https://leetcode.cn/problems/best-time-to-buy-and-sell-stock/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "121 买卖股票的最佳时机"
+   },
+   "micro": "温度与采样如何影响评测方差",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：长程任务：上下文压缩、checkpoint、人机审批 · 239 滑动窗口最大值（限时重写）"
+  },
+  {
+   "n": 59,
+   "date": "2027-02-04",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 9,
+   "type": "study",
+   "mod": "Agent 评测",
+   "bagu": "多次运行方差大怎么办；为什么报表必须给出极差",
+   "algo": {
+    "id": "5",
+    "title": "最长回文子串",
+    "slug": "longest-palindromic-substring",
+    "url": "https://leetcode.cn/problems/longest-palindromic-substring/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "5 最长回文子串（限时重写）"
+   },
+   "micro": "固定 seed 并不能完全消除方差",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：pass@k 是什么；和「连续 k 次都过」有什么不同 · 121 买卖股票的最佳时机"
+  },
+  {
+   "n": 60,
+   "date": "2027-02-05",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 9,
+   "type": "study",
+   "mod": "Agent 评测",
+   "bagu": "oracle 与 nop 锚点；同模型对照实验怎么设计",
+   "algo": {
+    "id": "283",
+    "title": "移动零",
+    "slug": "move-zeroes",
+    "url": "https://leetcode.cn/problems/move-zeroes/",
+    "kind": "new",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "283 移动零"
+   },
+   "micro": "verifier 误判时，锚点如何帮你发现问题",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：多次运行方差大怎么办；为什么报表必须给出极差 · 5 最长回文子串（限时重写）"
+  },
+  {
+   "n": 61,
+   "date": "2027-02-06",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 9,
+   "type": "study",
+   "mod": "Agent 评测",
+   "bagu": "题目泄漏如何发生、如何防护（分阶段出网白名单）",
+   "algo": {
+    "id": "15",
+    "title": "三数之和",
+    "slug": "3sum",
+    "url": "https://leetcode.cn/problems/3sum/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "15 三数之和（限时重写）"
+   },
+   "micro": "本地 Docker 与云沙箱如何取舍",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：oracle 与 nop 锚点；同模型对照实验怎么设计 · 283 移动零"
+  },
+  {
+   "n": 62,
+   "date": "2027-02-07",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 9,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "回顾：多 Agent 代价、长程任务与压缩、pass@k、方差与极差、oracle/nop、题目泄漏防护。讲清最卡的 1 个点。",
+   "minutes": 10,
+   "reviewText": "复习昨天：题目泄漏如何发生、如何防护（分阶段出网白名单） · 15 三数之和（限时重写）"
+  },
+  {
+   "n": 63,
+   "date": "2027-02-08",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 10,
+   "type": "study",
+   "mod": "推理服务",
+   "bagu": "vLLM 为什么快：PagedAttention + continuous batching",
+   "algo": {
+    "id": "39",
+    "title": "组合总和",
+    "slug": "combination-sum",
+    "url": "https://leetcode.cn/problems/combination-sum/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "39 组合总和"
+   },
+   "micro": "PagedAttention 和操作系统分页的类比",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天的周日复盘要点：回顾：多 Agent 代价、长程任务与压缩、pass@k、方差与极差、oracle/nop、题目泄漏防护。讲清最卡的 1 个点。"
+  },
+  {
+   "n": 64,
+   "date": "2027-02-09",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 10,
+   "type": "study",
+   "mod": "推理服务",
+   "bagu": "prefill 与 decode 的区别；什么是 TTFT；为什么 decode 往往是访存受限",
+   "algo": {
+    "id": "3",
+    "title": "无重复字符的最长子串",
+    "slug": "longest-substring-without-repeating-characters",
+    "url": "https://leetcode.cn/problems/longest-substring-without-repeating-characters/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "3 无重复字符的最长子串（限时重写）"
+   },
+   "micro": "缓存 token 在账本里怎么记",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：vLLM 为什么快：PagedAttention + continuous batching · 39 组合总和"
+  },
+  {
+   "n": 65,
+   "date": "2027-02-10",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 10,
+   "type": "study",
+   "mod": "推理服务",
+   "bagu": "prompt / prefix caching 原理；缓存读为什么更便宜",
+   "algo": {
+    "id": "139",
+    "title": "单词拆分",
+    "slug": "word-break",
+    "url": "https://leetcode.cn/problems/word-break/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "139 单词拆分"
+   },
+   "micro": "流式响应的 usage 通常出现在哪个事件",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：prefill 与 decode 的区别；什么是 TTFT；为什么 decode 往往是访存受限 · 3 无重复字符的最长子串（限时重写）"
+  },
+  {
+   "n": 66,
+   "date": "2027-02-11",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 10,
+   "type": "study",
+   "mod": "推理服务",
+   "bagu": "token 计费口径（输入/输出/缓存读写/推理）；如何在不改写请求的前提下从流里拿到 usage",
+   "algo": {
+    "id": "11",
+    "title": "盛最多水的容器",
+    "slug": "container-with-most-water",
+    "url": "https://leetcode.cn/problems/container-with-most-water/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "11 盛最多水的容器（限时重写）"
+   },
+   "micro": "include_usage / stream 结束事件里的 usage 字段",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：prompt / prefix caching 原理；缓存读为什么更便宜 · 139 单词拆分"
+  },
+  {
+   "n": 67,
+   "date": "2027-02-12",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 10,
+   "type": "study",
+   "mod": "微调基础",
+   "bagu": "LoRA 的原理（低秩分解）；rank 与 alpha 的含义",
+   "algo": {
+    "id": "1143",
+    "title": "最长公共子序列",
+    "slug": "longest-common-subsequence",
+    "url": "https://leetcode.cn/problems/longest-common-subsequence/",
+    "kind": "new",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "1143 最长公共子序列"
+   },
+   "micro": "什么时候用提示词、什么时候用 RAG、什么时候微调",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：token 计费口径（输入/输出/缓存读写/推理）；如何在不改写请求的前提下从流里拿到 usage · 11 盛最多水的容器（限时重写）"
+  },
+  {
+   "n": 68,
+   "date": "2027-02-13",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 10,
+   "type": "study",
+   "mod": "微调基础",
+   "bagu": "预训练、SFT、RLHF、DPO 各自做什么；DPO 为什么可以不训单独的奖励模型",
+   "algo": {
+    "id": "56",
+    "title": "合并区间",
+    "slug": "merge-intervals",
+    "url": "https://leetcode.cn/problems/merge-intervals/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "MEDIUM",
+    "raw": "56 合并区间（限时重写）"
+   },
+   "micro": "第一轮 P0 八股刚走完：标出仍不会讲的 3 个点，留给后面的复习日",
+   "minutes": 45,
+   "reviewMod": false,
+   "reviewText": "复习昨天：LoRA 的原理（低秩分解）；rank 与 alpha 的含义 · 1143 最长公共子序列"
+  },
+  {
+   "n": 69,
+   "date": "2027-02-14",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 10,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "第一轮 P0 八股刚走完。回顾 vLLM / PagedAttention、prefill 与 decode、prompt caching、token 计费、LoRA、SFT/RLHF/DPO。把仍不会的点写进红卡。",
+   "minutes": 10,
+   "reviewText": "复习昨天：预训练、SFT、RLHF、DPO 各自做什么；DPO 为什么可以不训单独的奖励模型 · 56 合并区间（限时重写）"
+  },
+  {
+   "n": 70,
+   "date": "2027-02-15",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 11,
+   "type": "study",
+   "mod": "复习·网络",
+   "bagu": "复习：SSE vs WebSocket，以及流式透传的缓冲、背压与断连取消",
+   "algo": {
+    "id": "84",
+    "title": "柱状图中最大的矩形",
+    "slug": "largest-rectangle-in-histogram",
+    "url": "https://leetcode.cn/problems/largest-rectangle-in-histogram/",
+    "kind": "new",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "84 柱状图中最大的矩形"
+   },
+   "micro": "用自己的话讲清楚透明网关如何旁路解析 usage",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天的周日复盘要点：第一轮 P0 八股刚走完。回顾 vLLM / PagedAttention、prefill 与 decode、prompt caching、token 计费、LoRA、SFT/RLHF/DPO。把仍不会的点写进红卡。"
+  },
+  {
+   "n": 71,
+   "date": "2027-02-16",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 11,
+   "type": "study",
+   "mod": "复习·分布式",
+   "bagu": "复习：JWT 的优缺点、续期、撤销与刷新令牌",
+   "algo": {
+    "id": "70",
+    "title": "爬楼梯",
+    "slug": "climbing-stairs",
+    "url": "https://leetcode.cn/problems/climbing-stairs/",
+    "kind": "redo",
+    "solved": true,
+    "diff": "EASY",
+    "raw": "70 爬楼梯（限时重写）"
+   },
+   "micro": "对照简历里多租户后端的 JWT 落地",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：SSE vs WebSocket，以及流式透传的缓冲、背压与断连取消 · 84 柱状图中最大的矩形"
+  },
+  {
+   "n": 72,
+   "date": "2027-02-17",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 11,
+   "type": "study",
+   "mod": "复习·分布式",
+   "bagu": "复习：多租户隔离方案与路径穿越风险",
+   "algo": {
+    "id": "32",
+    "title": "最长有效括号",
+    "slug": "longest-valid-parentheses",
+    "url": "https://leetcode.cn/problems/longest-valid-parentheses/",
+    "kind": "new",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "32 最长有效括号"
+   },
+   "micro": "每用户独立 Workspace 还要考虑磁盘配额与清理",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：JWT 的优缺点、续期、撤销与刷新令牌 · 70 爬楼梯（限时重写）"
+  },
+  {
+   "n": 73,
+   "date": "2027-02-18",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 11,
+   "type": "study",
+   "mod": "复习·Go",
+   "bagu": "复习：GMP 调度：G、M、P 与 work stealing",
+   "algo": {
+    "id": "25",
+    "title": "K 个一组翻转链表",
+    "slug": "reverse-nodes-in-k-group",
+    "url": "https://leetcode.cn/problems/reverse-nodes-in-k-group/",
+    "kind": "again",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "25 K 个一组翻转链表（重做）"
+   },
+   "micro": "用一张图讲清 BootAgent / 同步客户端里 Go 做了什么",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：多租户隔离方案与路径穿越风险 · 32 最长有效括号"
+  },
+  {
+   "n": 74,
+   "date": "2027-02-19",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 11,
+   "type": "study",
+   "mod": "复习·Transformer",
+   "bagu": "复习：KV Cache 原理与显存估算",
+   "algo": {
+    "id": "124",
+    "title": "二叉树中的最大路径和",
+    "slug": "binary-tree-maximum-path-sum",
+    "url": "https://leetcode.cn/problems/binary-tree-maximum-path-sum/",
+    "kind": "again",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "124 二叉树中的最大路径和（重做）"
+   },
+   "micro": "缓存 token 为什么能省钱，账本里怎么分栏",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：GMP 调度：G、M、P 与 work stealing · 25 K 个一组翻转链表（重做）"
+  },
+  {
+   "n": 75,
+   "date": "2027-02-20",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 11,
+   "type": "study",
+   "mod": "复习·推理服务",
+   "bagu": "复习：token 计费口径；如何不改写请求从流里拿到 usage",
+   "algo": {
+    "id": "72",
+    "title": "编辑距离",
+    "slug": "edit-distance",
+    "url": "https://leetcode.cn/problems/edit-distance/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "72 编辑距离（重做）"
+   },
+   "micro": "再讲一遍透明网关的三种协议与用量解析",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：KV Cache 原理与显存估算 · 124 二叉树中的最大路径和（重做）"
+  },
+  {
+   "n": 76,
+   "date": "2027-02-21",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 11,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "复习段：SSE 透传、JWT、多租户、GMP、KV Cache、token 计费。这六条是最贴简历的，争取能脱稿讲。",
+   "minutes": 10,
+   "reviewText": "复习昨天：复习：token 计费口径；如何不改写请求从流里拿到 usage · 72 编辑距离（重做）"
+  },
+  {
+   "n": 77,
+   "date": "2027-02-22",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 12,
+   "type": "study",
+   "mod": "复习·RAG",
+   "bagu": "复习：CapitalLens 的三类召回错误（财年推断、研报过滤、字段类型）如何排查",
+   "algo": {
+    "id": "32",
+    "title": "最长有效括号",
+    "slug": "longest-valid-parentheses",
+    "url": "https://leetcode.cn/problems/longest-valid-parentheses/",
+    "kind": "again",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "32 最长有效括号（重做）"
+   },
+   "micro": "20 条端到端测试覆盖了什么、还缺什么",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天的周日复盘要点：复习段：SSE 透传、JWT、多租户、GMP、KV Cache、token 计费。这六条是最贴简历的，争取能脱稿讲。"
+  },
+  {
+   "n": 78,
+   "date": "2027-02-23",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 12,
+   "type": "study",
+   "mod": "复习·Agent",
+   "bagu": "复习：多 Agent 的 7.5% 收益与 9 倍耗时、13 倍输入 token，如何诊断值不值",
+   "algo": {
+    "id": "84",
+    "title": "柱状图中最大的矩形",
+    "slug": "largest-rectangle-in-histogram",
+    "url": "https://leetcode.cn/problems/largest-rectangle-in-histogram/",
+    "kind": "again",
+    "solved": false,
+    "diff": "HARD",
+    "raw": "84 柱状图中最大的矩形（重做）"
+   },
+   "micro": "把这组数字讲成 1 分钟 STAR",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：CapitalLens 的三类召回错误（财年推断、研报过滤、字段类型）如何排查 · 32 最长有效括号（重做）"
+  },
+  {
+   "n": 79,
+   "date": "2027-02-24",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 12,
+   "type": "study",
+   "mod": "复习·评测",
+   "bagu": "复习：评测方差为什么大，为什么报表必须给极差",
+   "algo": {
+    "id": "33",
+    "title": "搜索旋转排序数组",
+    "slug": "search-in-rotated-sorted-array",
+    "url": "https://leetcode.cn/problems/search-in-rotated-sorted-array/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "33 搜索旋转排序数组（重做）"
+   },
+   "micro": "用自己的话讲清极差和置信区间的区别",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：多 Agent 的 7.5% 收益与 9 倍耗时、13 倍输入 token，如何诊断值不值 · 84 柱状图中最大的矩形（重做）"
+  },
+  {
+   "n": 80,
+   "date": "2027-02-25",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 12,
+   "type": "study",
+   "mod": "复习·评测",
+   "bagu": "复习：oracle 与 nop 锚点，同模型对照怎么做",
+   "algo": {
+    "id": "207",
+    "title": "课程表",
+    "slug": "course-schedule",
+    "url": "https://leetcode.cn/problems/course-schedule/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "207 课程表（重做）"
+   },
+   "micro": "没有锚点时，为什么不敢直接对比两套系统",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：评测方差为什么大，为什么报表必须给极差 · 33 搜索旋转排序数组（重做）"
+  },
+  {
+   "n": 81,
+   "date": "2027-02-26",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 12,
+   "type": "study",
+   "mod": "复习·Agent",
+   "bagu": "复习：MCP 的 host / client / server，stdio 与 Streamable HTTP",
+   "algo": {
+    "id": "300",
+    "title": "最长递增子序列",
+    "slug": "longest-increasing-subsequence",
+    "url": "https://leetcode.cn/problems/longest-increasing-subsequence/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "300 最长递增子序列（重做）"
+   },
+   "micro": "AI-Inbox 为什么选 stdio 而不是远程 HTTP",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：oracle 与 nop 锚点，同模型对照怎么做 · 207 课程表（重做）"
+  },
+  {
+   "n": 82,
+   "date": "2027-02-27",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 12,
+   "type": "study",
+   "mod": "复习·数据库",
+   "bagu": "复习：SQLite WAL 的原理、读写并发与适用边界",
+   "algo": {
+    "id": "22",
+    "title": "括号生成",
+    "slug": "generate-parentheses",
+    "url": "https://leetcode.cn/problems/generate-parentheses/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "22 括号生成（重做）"
+   },
+   "micro": "用量账本何时该从 SQLite 换到 PostgreSQL",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：MCP 的 host / client / server，stdio 与 Streamable HTTP · 300 最长递增子序列（重做）"
+  },
+  {
+   "n": 83,
+   "date": "2027-02-28",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 12,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "复习段：RAG 三类错误、多 Agent 代价、方差与极差、oracle/nop、MCP、WAL。对照简历里的真实数字讲一遍。",
+   "minutes": 10,
+   "reviewText": "复习昨天：复习：SQLite WAL 的原理、读写并发与适用边界 · 22 括号生成（重做）"
+  },
+  {
+   "n": 84,
+   "date": "2027-03-01",
+   "weekday": 1,
+   "wd": "周一",
+   "week": 13,
+   "type": "study",
+   "mod": "复习·分布式",
+   "bagu": "复习：限流四种算法与分布式限流",
+   "algo": {
+    "id": "236",
+    "title": "二叉树的最近公共祖先",
+    "slug": "lowest-common-ancestor-of-a-binary-tree",
+    "url": "https://leetcode.cn/problems/lowest-common-ancestor-of-a-binary-tree/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "236 二叉树的最近公共祖先（重做）"
+   },
+   "micro": "对照简历里「按用户限流」的实现取舍",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天的周日复盘要点：复习段：RAG 三类错误、多 Agent 代价、方差与极差、oracle/nop、MCP、WAL。对照简历里的真实数字讲一遍。"
+  },
+  {
+   "n": 85,
+   "date": "2027-03-02",
+   "weekday": 2,
+   "wd": "周二",
+   "week": 13,
+   "type": "study",
+   "mod": "复习·操作系统",
+   "bagu": "复习：select / poll / epoll，LT 与 ET",
+   "algo": {
+    "id": "200",
+    "title": "岛屿数量",
+    "slug": "number-of-islands",
+    "url": "https://leetcode.cn/problems/number-of-islands/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "200 岛屿数量（重做）"
+   },
+   "micro": "Node 事件循环与 epoll 的关系",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：限流四种算法与分布式限流 · 236 二叉树的最近公共祖先（重做）"
+  },
+  {
+   "n": 86,
+   "date": "2027-03-03",
+   "weekday": 3,
+   "wd": "周三",
+   "week": 13,
+   "type": "study",
+   "mod": "复习·数据库",
+   "bagu": "复习：MVCC 的版本链、ReadView 与幻读",
+   "algo": {
+    "id": "322",
+    "title": "零钱兑换",
+    "slug": "coin-change",
+    "url": "https://leetcode.cn/problems/coin-change/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "322 零钱兑换（重做）"
+   },
+   "micro": "用一张图讲清一次读是怎么选版本的",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：select / poll / epoll，LT 与 ET · 200 岛屿数量（重做）"
+  },
+  {
+   "n": 87,
+   "date": "2027-03-04",
+   "weekday": 4,
+   "wd": "周四",
+   "week": 13,
+   "type": "study",
+   "mod": "复习·Agent",
+   "bagu": "复习：function calling 从 tools 定义到 tool_result 的完整流程",
+   "algo": {
+    "id": "102",
+    "title": "二叉树的层序遍历",
+    "slug": "binary-tree-level-order-traversal",
+    "url": "https://leetcode.cn/problems/binary-tree-level-order-traversal/",
+    "kind": "again",
+    "solved": false,
+    "diff": "MEDIUM",
+    "raw": "102 二叉树的层序遍历（重做）"
+   },
+   "micro": "三种协议的工具调用字段再对一遍",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：MVCC 的版本链、ReadView 与幻读 · 322 零钱兑换（重做）"
+  },
+  {
+   "n": 88,
+   "date": "2027-03-05",
+   "weekday": 5,
+   "wd": "周五",
+   "week": 13,
+   "type": "study",
+   "mod": "复习·推理服务",
+   "bagu": "复习：PagedAttention + continuous batching，为什么能提升吞吐",
+   "algo": {
+    "id": "206",
+    "title": "反转链表",
+    "slug": "reverse-linked-list",
+    "url": "https://leetcode.cn/problems/reverse-linked-list/",
+    "kind": "again",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "206 反转链表（重做）"
+   },
+   "micro": "prefill 与 decode 对吞吐和延迟的影响",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：function calling 从 tools 定义到 tool_result 的完整流程 · 102 二叉树的层序遍历（重做）"
+  },
+  {
+   "n": 89,
+   "date": "2027-03-06",
+   "weekday": 6,
+   "wd": "周六",
+   "week": 13,
+   "type": "study",
+   "mod": "复习·沙箱",
+   "bagu": "复习：出网白名单为什么要按安装与运行阶段拆分",
+   "algo": {
+    "id": "1",
+    "title": "两数之和",
+    "slug": "two-sum",
+    "url": "https://leetcode.cn/problems/two-sum/",
+    "kind": "again",
+    "solved": false,
+    "diff": "EASY",
+    "raw": "1 两数之和（重做）"
+   },
+   "micro": "用 1 分钟讲清评测框架如何防止题目源码泄漏",
+   "minutes": 45,
+   "reviewMod": true,
+   "reviewText": "复习昨天：复习：PagedAttention + continuous batching，为什么能提升吞吐 · 206 反转链表（重做）"
+  },
+  {
+   "n": 90,
+   "date": "2027-03-07",
+   "weekday": 0,
+   "wd": "周日",
+   "week": 13,
+   "type": "sun",
+   "mod": "周日复盘",
+   "sun": "第一轮收官：翻一遍 90 天里标红的点，确认 6 个项目的 3 条追问和简历数字能脱口而出。之后从第 91 天起自动进入复习轮，节奏不变。",
+   "minutes": 10,
+   "reviewText": "复习昨天：复习：出网白名单为什么要按安装与运行阶段拆分 · 1 两数之和（重做）"
+  }
+ ],
+ "glossary": [
+  {
+   "term": "P0",
+   "plain": "最常被问、必须先掌握的重点。这份计划只抓 P0，P1/P2 留到以后加量",
+   "where": "全页"
+  },
+  {
+   "term": "最小完成标准",
+   "plain": "忙的时候 15 分钟：只做「复习昨天」+任意 1 题，也算今天打卡",
+   "where": "习惯"
+  },
+  {
+   "term": "连续打卡",
+   "plain": "从今天往前数，一连续坚持了多少天；中断一天就从零开始",
+   "where": "习惯"
+  },
+  {
+   "term": "学习序列",
+   "plain": "按主题一天一点往前推，不设截止日期；约 90 天走完一轮 P0，然后自动循环复习",
+   "where": "总览"
+  },
+  {
+   "term": "限时重写",
+   "plain": "已经做过的面试高频题：不看提示和旧代码，15 分钟内重新写一遍，再对照思路检查有没有遗漏",
+   "where": "算法"
+  },
+  {
+   "term": "STAR",
+   "plain": "讲经历的四步：情境、任务、行动、结果",
+   "where": "项目追问"
+  },
+  {
+   "term": "ADR",
+   "plain": "架构决策记录，写清当时为什么这样选",
+   "where": "简历里的 10 篇 ADR"
+  },
+  {
+   "term": "三次握手",
+   "plain": "TCP 建立连接前，双方互相确认「我能收、你能发」的三步",
+   "where": "网络 P0"
+  },
+  {
+   "term": "TIME_WAIT",
+   "plain": "主动断开的一方多等一会儿，防止旧数据包串到新连接里",
+   "where": "网络"
+  },
+  {
+   "term": "多路复用",
+   "plain": "一条连接里同时跑多个请求，不用排队",
+   "where": "HTTP/2、epoll"
+  },
+  {
+   "term": "SSE",
+   "plain": "服务器单向持续推送文本事件的 HTTP 方式，大模型流式输出常用",
+   "where": "透明网关、评测"
+  },
+  {
+   "term": "WebSocket",
+   "plain": "浏览器与服务器之间的双向长连接",
+   "where": "对比 SSE"
+  },
+  {
+   "term": "背压",
+   "plain": "下游处理慢时让上游也慢下来，避免内存被撑爆",
+   "where": "流式转发"
+  },
+  {
+   "term": "逐字节透传",
+   "plain": "收到什么就原样转发什么，不改内容",
+   "where": "透明网关"
+  },
+  {
+   "term": "epoll",
+   "plain": "Linux 里同时盯着很多连接、哪个有数据就通知你的机制",
+   "where": "OS、Node"
+  },
+  {
+   "term": "协程",
+   "plain": "比线程更轻的任务，由程序自己切换",
+   "where": "Go、asyncio"
+  },
+  {
+   "term": "GIL",
+   "plain": "Python 里同一时刻只允许一个线程执行字节码的全局锁",
+   "where": "Python"
+  },
+  {
+   "term": "事件循环",
+   "plain": "不停检查哪些任务可以继续并执行的调度循环",
+   "where": "Node、asyncio"
+  },
+  {
+   "term": "B+ 树",
+   "plain": "数据库索引最常用的树，矮胖，范围查询快",
+   "where": "数据库"
+  },
+  {
+   "term": "覆盖索引",
+   "plain": "查询要的列都在索引里，不用再回表读数据行",
+   "where": "数据库"
+  },
+  {
+   "term": "隔离级别",
+   "plain": "并发事务之间能看到彼此多少改动的规则",
+   "where": "数据库"
+  },
+  {
+   "term": "MVCC",
+   "plain": "给数据保留多个版本，读不阻塞写",
+   "where": "数据库"
+  },
+  {
+   "term": "WAL",
+   "plain": "先写日志再改数据；SQLite 的 WAL 模式下读写可以并发",
+   "where": "SQLite 账本"
+  },
+  {
+   "term": "GMP",
+   "plain": "Go 调度器的三个角色：G 协程、M 系统线程、P 调度队列",
+   "where": "Go P0"
+  },
+  {
+   "term": "channel",
+   "plain": "Go 里协程之间传数据的管道",
+   "where": "Go"
+  },
+  {
+   "term": "三色标记",
+   "plain": "Go 垃圾回收用白灰黑三种颜色标记哪些对象还在用",
+   "where": "Go GC"
+  },
+  {
+   "term": "JWT",
+   "plain": "签过名的登录凭证，服务端不必存会话就能验证身份",
+   "where": "多租户后端"
+  },
+  {
+   "term": "设备流登录",
+   "plain": "在没有浏览器的终端里登录：终端显示一个码，你去网页确认",
+   "where": "终端客户端"
+  },
+  {
+   "term": "令牌桶",
+   "plain": "桶里按固定速度放令牌，请求拿到令牌才放行，允许短时突发",
+   "where": "限流"
+  },
+  {
+   "term": "多租户",
+   "plain": "一套系统同时服务多个用户或团队，数据与资源互相隔离",
+   "where": "Fastify 后端"
+  },
+  {
+   "term": "幂等",
+   "plain": "同一个请求重复做多次，结果和做一次一样",
+   "where": "计费、重试"
+  },
+  {
+   "term": "namespace / cgroup",
+   "plain": "Linux 做容器的两样东西：前者让进程「看不见别人」，后者限制资源",
+   "where": "沙箱"
+  },
+  {
+   "term": "沙箱",
+   "plain": "受限的隔离环境，里面的程序出问题也影响不到外面",
+   "where": "评测框架"
+  },
+  {
+   "term": "出网白名单",
+   "plain": "只允许访问指定地址的网络规则",
+   "where": "评测防泄题"
+  },
+  {
+   "term": "自注意力",
+   "plain": "让每个词按相关度「看」句子里所有词的机制",
+   "where": "Transformer"
+  },
+  {
+   "term": "KV Cache",
+   "plain": "生成时把已算好的 K、V 存起来，不重复计算",
+   "where": "推理、缓存计费"
+  },
+  {
+   "term": "MQA / GQA",
+   "plain": "让多个注意力头共享 K/V，省显存",
+   "where": "推理"
+  },
+  {
+   "term": "FlashAttention",
+   "plain": "重排计算以减少显存读写，让注意力更快更省",
+   "where": "推理性能"
+  },
+  {
+   "term": "temperature / top-p",
+   "plain": "控制输出随机程度的两个旋钮",
+   "where": "解码、评测方差"
+  },
+  {
+   "term": "受限解码",
+   "plain": "生成时只允许选符合格式的 token，保证输出是合法 JSON",
+   "where": "结构化输出"
+  },
+  {
+   "term": "PagedAttention",
+   "plain": "像操作系统分页一样管理 KV Cache，减少显存浪费",
+   "where": "vLLM"
+  },
+  {
+   "term": "continuous batching",
+   "plain": "请求随到随加入批处理，不用等整批结束",
+   "where": "vLLM"
+  },
+  {
+   "term": "prefill / decode",
+   "plain": "先一次性读完提示词，再一个一个词生成",
+   "where": "推理延迟"
+  },
+  {
+   "term": "prompt caching",
+   "plain": "重复的前缀只算一次，命中后更便宜更快",
+   "where": "token 计费"
+  },
+  {
+   "term": "TTFT",
+   "plain": "从发出请求到收到第一个 token 的时间",
+   "where": "延迟指标"
+  },
+  {
+   "term": "RAG",
+   "plain": "先检索资料，再让模型基于资料回答",
+   "where": "CapitalLens"
+  },
+  {
+   "term": "chunk",
+   "plain": "文档切成的小段",
+   "where": "RAG"
+  },
+  {
+   "term": "embedding",
+   "plain": "把文字变成一串数字（向量），意思相近的向量也相近",
+   "where": "RAG"
+  },
+  {
+   "term": "稠密 / 稀疏检索",
+   "plain": "稠密按语义找，稀疏（BM25）按关键词找；BGE-M3 两者都能出",
+   "where": "RAG"
+  },
+  {
+   "term": "RRF",
+   "plain": "把多路检索结果按名次融合的简单办法",
+   "where": "混合检索"
+  },
+  {
+   "term": "rerank",
+   "plain": "先粗召回，再用更准的模型精排",
+   "where": "RAG"
+  },
+  {
+   "term": "Recall@k / MRR",
+   "plain": "前 k 个里命中多少 / 正确答案排得多靠前",
+   "where": "RAG 评测"
+  },
+  {
+   "term": "ReAct",
+   "plain": "让模型交替「思考 → 调工具 → 看结果」",
+   "where": "Agent"
+  },
+  {
+   "term": "function calling",
+   "plain": "模型输出结构化的工具调用，程序执行后再把结果交回",
+   "where": "Agent、网关"
+  },
+  {
+   "term": "MCP",
+   "plain": "模型上下文协议，让 Agent 用统一方式接工具和数据",
+   "where": "AI-Inbox"
+  },
+  {
+   "term": "Skills",
+   "plain": "把某类任务的说明和脚本打包，需要时才加载给 Agent",
+   "where": "BootAgent"
+  },
+  {
+   "term": "多 Agent",
+   "plain": "多个角色分工协作完成任务",
+   "where": "评测框架"
+  },
+  {
+   "term": "上下文压缩",
+   "plain": "把长历史摘要或裁剪，让窗口放得下又省 token",
+   "where": "降本 Benchmark"
+  },
+  {
+   "term": "pass@k",
+   "plain": "同一道题尝试 k 次，至少成功一次的概率",
+   "where": "评测"
+  },
+  {
+   "term": "oracle / nop",
+   "plain": "评测里的上限（给标准答案）与下限（什么都不做）参照",
+   "where": "评测框架"
+  },
+  {
+   "term": "方差 / 极差",
+   "plain": "多次结果的波动 / 最大值减最小值",
+   "where": "评测报表"
+  },
+  {
+   "term": "LoRA",
+   "plain": "只训练少量附加的小矩阵来微调大模型，省显存",
+   "where": "微调"
+  },
+  {
+   "term": "SFT / RLHF / DPO",
+   "plain": "用示范数据教 / 用人类偏好强化 / 直接用偏好对训练，不用单独奖励模型",
+   "where": "微调"
+  }
+ ],
+ "later": [
+  {
+   "mod": "计算机网络",
+   "items": "TCP 粘包/拆包、幂等与状态码、Cookie/Session/CORS、设备流登录细节"
+  },
+  {
+   "mod": "操作系统",
+   "items": "零拷贝、堆栈与内存泄漏、僵尸进程、文件系统与 fsync"
+  },
+  {
+   "mod": "数据库",
+   "items": "锁与死锁排查、redo/undo/binlog、PostgreSQL 与 MySQL 差异、分库分表"
+  },
+  {
+   "mod": "Redis",
+   "items": "持久化、淘汰策略、分布式锁、主从与 Cluster"
+  },
+  {
+   "mod": "Go / Python / Node",
+   "items": "逃逸分析、interface 陷阱、FastAPI 线程池、Fastify 插件生命周期"
+  },
+  {
+   "mod": "分布式",
+   "items": "CAP、消息队列、分布式事务、可观测性"
+  },
+  {
+   "mod": "大模型",
+   "items": "RoPE 与长度外推、推测解码、HyDE、LLM-as-judge 偏差、量化"
+  }
+ ]
+}
