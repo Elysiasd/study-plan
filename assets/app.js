@@ -164,7 +164,7 @@
   }
 
   function lesson(n) {
-    var d = dayOf(n), rd = roundOf(n);
+    var d = dayOf(n), rd = roundOf(n), L = lcontent(n);
     function row(min, title, body) { return '<li><span class="dur">' + min + " 分钟</span><div><h3>" + title + "</h3>" + body + "</div></li>"; }
     if (d.type === "sun") {
       return '<ol class="lesson">' + row(PLAN.minutes.sun, "周日复盘", "<p>" + esc(d.sun) + '</p><p class="note">周日不学新内容，只复盘。漏掉的周日不会断开连续打卡。</p>') + "</ol>";
@@ -174,9 +174,9 @@
     var tags = '<span class="diff ' + esc(a.diff) + '">' + (DIFF[a.diff] || esc(a.diff)) + "</span>" + kindTag(a) + (a.kind !== "new" && a.solved ? '<span class="kind">你已通过</span>' : "");
     return ruler() + '<ol class="lesson">' +
       row(SLOTS[0].min, "复习昨天", "<p>" + esc(reviewText(n)) + "</p>") +
-      row(SLOTS[1].min, "八股" + modTag(d.mod) + (rd > 1 && !isRev(d.mod) ? "<small>复习轮</small>" : ""), '<p class="main">' + esc(d.bagu) + "</p>") +
-      row(SLOTS[2].min, "算法", '<p class="main">' + algoLink(a) + '</p><p class="tags">' + tags + '</p><p class="note">' + hint + '</p><p class="go"><a class="btn sm" href="' + esc(a.url) + '" target="_blank" rel="noopener">去 leetcode.cn 做题</a></p>') +
-      row(SLOTS[3].min, "小点<small>大模型、Agent、项目追问</small>", "<p>" + esc(d.micro) + "</p>") +
+      row(SLOTS[1].min, "八股" + modTag(d.mod) + (rd > 1 && !isRev(d.mod) ? "<small>复习轮</small>" : ""), '<p class="main">' + esc(d.bagu) + "</p>" + (L && L.bagu ? '<p class="go"><button class="btn sm" type="button" data-act="goto" data-target="learn-bagu">看图解讲解 ↓</button></p>' : "")) +
+      row(SLOTS[2].min, "算法", '<p class="main">' + algoLink(a) + '</p><p class="tags">' + tags + '</p><p class="note">' + hint + '</p><p class="go btn-row"><a class="btn sm" href="' + esc(a.url) + '" target="_blank" rel="noopener">去 leetcode.cn 做题</a>' + (LEARN.algos[a.id] ? '<button class="btn sm" type="button" data-act="goto" data-target="learn-algo">看动图题解 ↓</button>' : "") + "</p>") +
+      row(SLOTS[3].min, "小点<small>大模型、Agent、项目追问</small>", "<p>" + esc(d.micro) + "</p>" + (L && L.micro ? '<p class="go"><button class="btn sm" type="button" data-act="goto" data-target="learn-micro">看讲解 ↓</button></p>' : "")) +
       "</ol>";
   }
 
@@ -190,7 +190,7 @@
     h += '<div class="daynav"><button class="btn sm" data-act="prev" type="button"' + (n <= 1 ? " disabled" : "") + '>前一天</button><button class="btn sm" data-act="next" type="button">后一天</button>' +
       (isToday || pre ? "" : '<button class="btn sm primary" data-act="today" type="button">回到今天</button>') +
       '<span class="jump"><input id="jump" type="number" min="1" inputmode="numeric" placeholder="第几天" aria-label="跳到第几天"><button class="btn sm" data-act="jump" type="button">跳转</button></span></div>';
-    h += punchPanel(n, isToday) + lesson(n);
+    h += punchPanel(n, isToday) + lesson(n) + learnHtml(n);
     h += '<h2 class="sec">这一天在 ' + PLAN.cycle + ' 天里的位置</h2><section class="overview" aria-label="' + PLAN.cycle + ' 天总览">' + dayGrid({ tint: true, head: "week", attr: "data-day", sel: n }) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (isToday ? "" : '<li><i class="sel"></i>正在看的这天</li>') + '</ul><div class="overview-act"><span class="note">一列是一周，从周一到周日。点格子打开那一天。</span></div></section>';
     return h;
   }
@@ -222,9 +222,9 @@
       ds.forEach(function (d) {
         var lv = levelOf(d.date), now = d.n === cur, sun = d.type === "sun";
         h += '<li class="day' + (sun ? " sun" : "") + (now ? " today" : "") + '" id="d-' + d.n + '" data-day="' + d.n + '" style="' + gc(d.mod) + '">' +
-          '<a class="day-when" href="#today/' + d.n + '"><b>' + d.date.slice(5).replace("-", "/") + tick(lv) + "</b>" + (now && d.date === t ? '<span class="now">今天</span>' : "<span>" + d.wd + "</span>") + "<span>第 " + d.n + " 天</span></a>";
+          '<a class="day-when" href="#day/' + d.n + '"><b>' + d.date.slice(5).replace("-", "/") + tick(lv) + "</b>" + (now && d.date === t ? '<span class="now">今天</span>' : "<span>" + d.wd + "</span>") + "<span>第 " + d.n + " 天</span></a>";
         if (sun) h += '<div class="day-bagu">' + modTag(d.mod) + "<p>" + esc(d.sun) + "</p></div>";
-        else h += '<div class="day-bagu">' + modTag(d.mod) + "<p>" + esc(d.bagu) + '</p></div><div class="day-algo"><span class="lbl">算法</span>' + algoLink(d.algo) + kindTag(d.algo) + '</div><div class="day-micro"><span class="lbl">小点</span>' + esc(d.micro) + "</div>";
+        else h += '<div class="day-bagu">' + modTag(d.mod) + (dayAnimCount(d.n) ? ' <span class="kind">▶ ' + dayAnimCount(d.n) + " 个动图</span>" : "") + "<p>" + esc(d.bagu) + '</p></div><div class="day-algo"><span class="lbl">算法</span>' + algoLink(d.algo) + kindTag(d.algo) + '</div><div class="day-micro"><span class="lbl">小点</span>' + esc(d.micro) + "</div>";
         h += "</li>";
       });
       h += "</ol></section>";
@@ -250,8 +250,10 @@
       var items = by[g], first = items[0].d.n, last = items[items.length - 1].d.n;
       h += '<section class="wk"><h2 class="wk-h">' + esc(g) + "<span>" + items.length + " 个 P0 点</span><span>第 " + (first === last ? first : first + "–" + last) + ' 天</span></h2><ol class="p0s">';
       items.forEach(function (x) {
-        var d = x.d;
-        h += '<li class="p0" data-day="' + d.n + '" style="' + gc(d.mod) + '"><span class="p0-n">' + x.i + '</span><p class="p0-t">' + esc(d.bagu) + '</p><div class="p0-m"><a href="#today/' + d.n + '">第 ' + d.n + " 天</a>，" + md(d.date) + "<br>算法 " + esc(d.algo.id + ". " + d.algo.title) + " " + kindTag(d.algo) + "</div></li>";
+        var d = x.d, Lb = LEARN.days[d.n] && LEARN.days[d.n].bagu, na = 0;
+        if (Lb) Lb.points.forEach(function (p) { na += animIds(p.anim).length; });
+        h += '<li class="p0" data-day="' + d.n + '" style="' + gc(d.mod) + '"><span class="p0-n">' + x.i + '</span><p class="p0-t">' + esc(d.bagu) + '</p><div class="p0-m"><a href="#day/' + d.n + '">第 ' + d.n + " 天</a>，" + md(d.date) + "<br>算法 " + esc(d.algo.id + ". " + d.algo.title) + " " + kindTag(d.algo) + (Lb ? ' <span class="kind">▶ ' + na + " 个动图</span>" : "") + "</div></li>";
+        if (Lb && HAS_SA) h += '<li class="p0-x"><button class="btn sm" type="button" data-act="p0anim" data-n="' + d.n + '" aria-expanded="false">▶ 展开图解</button><div class="p0-anim" id="p0a-' + d.n + '" hidden></div></li>';
       });
       h += "</ol></section>";
     });
@@ -275,11 +277,96 @@
     return h;
   }
 
+  /* ---------- 学习内容（assets/learn.js + 动图 assets/anims-*.js） ---------- */
+  var LEARN = window.LEARN || { days: {}, algos: {}, refs: [] };
+  var HAS_SA = !!window.SA;
+  function animIds(a) { return a ? [].concat(a) : []; }
+  function animHtml(a) { return HAS_SA ? animIds(a).map(function (id) { return '<div data-anim="' + esc(id) + '"></div>'; }).join("") : ""; }
+  function lcontent(n) { return LEARN.days[seqOf(n)] || null; }
+  function dayAnimCount(n) {
+    var L = lcontent(n), d = dayOf(n), c = 0;
+    if (L && L.bagu) L.bagu.points.forEach(function (p) { c += animIds(p.anim).length; });
+    if (L && L.micro && L.micro.anim) c += animIds(L.micro.anim).length;
+    if (d.type === "study" && LEARN.algos[d.algo.id]) c++;
+    return c;
+  }
+  function ltable(t) {
+    return '<div class="tblwrap"><table class="ltable"><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
+      t.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i === 0 ? "<th>" + c + "</th>" : "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
+  }
+  function baguBody(B) {
+    var h = '<div class="lone">💡 ' + B.one + "</div>";
+    B.points.forEach(function (pt, i) {
+      h += '<div class="kp"><h4><span class="kn">' + (i + 1) + "</span>" + esc(pt.h) + "</h4><ul>" + pt.li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + animHtml(pt.anim) + "</div>";
+    });
+    if (B.table) h += '<div class="l-h">📊 对比</div>' + ltable(B.table);
+    if (B.qa && B.qa.length) h += '<div class="l-h">🎤 面试追问（先自己答，再点开）</div><div class="qa">' + B.qa.map(function (x) { return "<details><summary>" + esc(x.q) + "</summary><p>" + x.a + "</p></details>"; }).join("") + "</div>";
+    if (B.pit && B.pit.length) h += '<div class="l-h">⚠️ 易错点</div><ul class="pit">' + B.pit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    if (B.terms && B.terms.length) h += '<div class="l-h">📖 本节名词</div><div class="tblwrap"><table class="ltable"><thead><tr><th>名词</th><th>大白话</th></tr></thead><tbody>' + B.terms.map(function (t) { return "<tr><td><b>" + esc(t[0]) + "</b></td><td>" + esc(t[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    return h;
+  }
+  function algoBody(a) {
+    var A = LEARN.algos[a.id];
+    if (!A) return '<p class="note">这道题的图解还在制作中。</p>';
+    var h = '<div class="l-h">🧠 思路</div><ul>' + A.idea.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    h += '<div class="cx">' + A.cx.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>";
+    h += animHtml(A.anim);
+    if (A.pit && A.pit.length) h += '<div class="l-h">⚠️ 易错点</div><ul class="pit">' + A.pit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    return h;
+  }
+  function microBody(M) {
+    var h = "";
+    if (M.resume) h += '<div class="lone">🗣️ 这是简历项目的追问，答案要来自你自己的项目。建议按 <b>做法 → 为什么这样做 → 考虑过的替代方案与取舍 → 结果/数据</b> 四步，1 分钟内讲完，再准备一个被追问的细节。</div>';
+    if (M.li) h += "<ul>" + M.li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    if (M.table) h += ltable(M.table);
+    h += animHtml(M.anim);
+    return h;
+  }
+  function sundayBody(n) {
+    var h = '<div class="lone">🔁 周日只复盘：每个点用自己的话讲 1 句，讲不出来的点开当天动图再看一遍。</div>', any = false;
+    for (var k = n - 6; k < n; k++) {
+      if (k < 1) continue;
+      var d = dayOf(k), L = lcontent(k);
+      if (d.type !== "study") continue;
+      any = true;
+      var anims = [];
+      if (L && L.bagu) L.bagu.points.forEach(function (p) { anims = anims.concat(animIds(p.anim)); });
+      if (LEARN.algos[d.algo.id]) anims.push(LEARN.algos[d.algo.id].anim);
+      h += '<div class="kp"><h4><span class="kn">第 ' + k + " 天</span>" + esc(d.bagu) + "</h4>" +
+        (L && L.bagu && L.bagu.qa && L.bagu.qa[0] ? '<p style="margin:4px 0">自测：' + esc(L.bagu.qa[0].q) + "</p>" : "") +
+        (anims.length && HAS_SA ? '<p class="note" style="margin:2px 0 6px">动图：' + anims.map(function (id) { return esc(SA.title(id)); }).join(" · ") + "</p>" : "") +
+        '<div class="btn-row"><a class="btn sm" href="#day/' + k + '">打开第 ' + k + " 天 →</a><span class=\"kind\">算法 " + esc(d.algo.id + " " + d.algo.title) + "</span></div></div>";
+    }
+    return any ? h : "";
+  }
+  function learnHtml(n) {
+    var d = dayOf(n), L = lcontent(n), h = "";
+    if (d.type === "sun") {
+      var sb = sundayBody(n);
+      if (!sb) return "";
+      return '<h2 class="sec" id="learn">本周复盘清单</h2><div class="learn"><div class="lcard learn-sec" style="--bc:var(--c-micro)">' + sb + "</div></div>";
+    }
+    var A = LEARN.algos[d.algo.id];
+    if (!L && !A) return '<h2 class="sec" id="learn">学习内容</h2><p class="note" style="margin-top:8px">这一天的图解讲解还在制作中（第 1–14 天已完成）。今天先按上面的任务学，题目链接和八股要点都在。</p>';
+    h += '<h2 class="sec" id="learn">学习内容 · 图解</h2><p class="note" style="margin-top:6px">每个知识点配一个可以播放、暂停、单步的动图，滚到它时会自动播放一次。</p><div class="learn">';
+    if (L && L.bagu) h += '<div class="lcard learn-sec" id="learn-bagu" style="--bc:var(--c-bagu)"><h3>' + esc(d.bagu) + " <small>八股 · " + SLOTS[1].min + " 分钟</small></h3>" + baguBody(L.bagu) + "</div>";
+    h += '<div class="lcard learn-sec" id="learn-algo" style="--bc:var(--c-algo)"><h3>' + algoLink(d.algo) + ' <small>' + (d.algo.kind === "redo" ? "限时重写 · " + SLOTS[2].min + " 分钟" : "算法 · " + SLOTS[2].min + " 分钟") + "</small></h3>" +
+      (d.algo.kind === "redo" ? '<p class="note" style="margin:0 0 4px">限时重写：先关掉下面的讲解自己写，写完再对照。</p>' : '<p class="note" style="margin:0 0 4px">先自己想 10 分钟再看动图。</p>') + algoBody(d.algo) + "</div>";
+    if (L && L.micro) h += '<div class="lcard learn-sec" id="learn-micro" style="--bc:var(--c-micro)"><h3>' + esc(d.micro) + " <small>小点 · " + SLOTS[3].min + " 分钟</small></h3>" + microBody(L.micro) + "</div>";
+    h += "</div>" + refsHtml();
+    return h;
+  }
+  function refsHtml() {
+    return '<p class="refs" style="margin-top:14px">参考与致敬（只借鉴交互形式，内容和图均为原创）：' + LEARN.refs.map(function (r) { return '<a href="' + esc(r[1]) + '" target="_blank" rel="noopener">' + esc(r[0]) + "</a>"; }).join(" · ") + "</p>";
+  }
+
   /* ---------- render & events ---------- */
   var VIEWS = { today: viewToday, checkin: viewCheckin, seq: viewSeq, p0: viewP0, gloss: viewGloss };
   function render() {
     if (!PLAN) return;
+    if (HAS_SA) SA.cleanup();
     $app.innerHTML = VIEWS[state.view]();
+    if (HAS_SA) SA.mountAll($app);
     Array.prototype.forEach.call(document.querySelectorAll("#tabs a"), function (a) {
       var on = a.getAttribute("data-v") === state.view;
       a.classList.toggle("on", on);
@@ -290,11 +377,12 @@
   }
   function go(view, day) {
     state.view = view; if (day != null) state.day = day;
-    var h = "#" + view + (view === "today" && state.day != null ? "/" + state.day : "");
+    var h = view === "today" && state.day != null ? "#day/" + state.day : "#" + view;
     if (location.hash !== h) location.hash = h; else render();
   }
   function route() {
     var m = (location.hash || "#today").slice(1).split("/");
+    if (m[0] === "day") m[0] = "today";
     state.view = VIEWS[m[0]] ? m[0] : "today";
     state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 ? +m[1] : null;
     render(); window.scrollTo(0, 0);
@@ -316,6 +404,8 @@
     var cur = state.day != null ? state.day : Math.max(1, nOf(todayIso()));
     if (act) {
       var t = todayIso();
+      if (act === "goto") { var tg = document.getElementById(el.getAttribute("data-target")); if (tg) tg.scrollIntoView({ block: "start" }); return; }
+      if (act === "p0anim") { toggleP0(el); return; }
       if (act === "full" || act === "min") { if (!override) { mark(t, act); render(); } }
       else if (act === "undo") { undo(t); render(); }
       else if (act === "prev") go("today", Math.max(1, cur - 1));
@@ -336,6 +426,18 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target.id === "jump") { var b = document.querySelector('[data-act="jump"]'); if (b) b.click(); }
   });
+
+  function toggleP0(btn) {
+    var n = +btn.getAttribute("data-n"), box = document.getElementById("p0a-" + n);
+    if (!box) return;
+    var open = box.hasAttribute("hidden");
+    if (open) {
+      if (!box.innerHTML) box.innerHTML = baguBody(LEARN.days[n].bagu) + '<p style="margin-top:12px"><a class="btn sm" href="#day/' + n + '">打开第 ' + n + " 天完整页面</a></p>";
+      box.removeAttribute("hidden"); SA.mountAll(box);
+    } else { box.setAttribute("hidden", ""); SA.cleanup(); }
+    btn.textContent = open ? "▲ 收起图解" : "▶ 展开图解";
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
 
   function doImport() {
     var txt = document.getElementById("io").value.trim();

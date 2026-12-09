@@ -61,3 +61,23 @@ python3 -m http.server 8765      # 然后打开 http://localhost:8765/
 ```bash
 grep -rniE "[0-9]{11}|@[a-z0-9.-]+\.[a-z]{2,}" . --exclude-dir=.git
 ```
+
+## 学习内容与动图（第 1–14 天已完成）
+
+每天页面 `#day/N`（旧链接 `#today/N` 仍可用）在任务卡片下面显示「学习内容 · 图解」。数据和代码分开放：
+
+| 文件 | 内容 |
+| --- | --- |
+| `assets/anim.js` | 动图框架 `SA`：帧数据 → SVG，播放/暂停/单步/拖动/倍速，键盘 ←/→/空格，进入视口自动播一次，尊重 `prefers-reduced-motion` |
+| `assets/anims-net.js` / `anims-os.js` / `anims-db.js` | 八股与小点的动图（网络 / 操作系统 / 数据库） |
+| `assets/anims-algo.js` | 算法动图：真跑一遍算法记录每一步，带 Python 代码行高亮和变量面板 |
+| `assets/learn.js` | `LEARN.days[序列第几天]`：bagu（一句话、知识点+动图 id、对比表、追问、易错点、名词）、micro；`LEARN.algos[题号]`：思路、复杂度、动图 id、易错点 |
+
+新增一天的内容：
+
+1. 在 `anims-*.js` 里 `SA.def("新id", { title, build() { return [{cap, svg, line?, vars?}] } })`，或者时序图直接写 `seq: { lanes, steps }`（参考 `tcp-3way`）。
+2. 在 `learn.js` 的 `days` 里按计划的序列天数加一项，`points[].anim` 填动图 id（可以是数组）；算法在 `algos` 里按题号加。
+3. 本地预览：`python3 -m http.server 8765`，打开 `http://localhost:8765/#day/N`；用 `/workspace/study-plan-shot-tool/alldays.mjs` 检查每天的动图数量和控制台错误。
+4. 八股 tab 会自动给有内容的知识点加「展开图解」，90 天列表会显示动图数量。
+
+简历相关的小点（BootAgent、评测框架、透明网关）只放答题框架和通用知识，不写项目细节。
