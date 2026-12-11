@@ -1,0 +1,61 @@
+/* 资讯期页面：外框沿用学习计划的绿格作业本风格（页头、标签、底栏），正文保留原日报的排版与配色，
+   保证图示和交互不失真。本文件在 news/assets/style.css（原日报样式）之后加载。
+   作业本的变量在这里用 sp- 前缀重新声明，避免和原日报样式里的 --ink / --paper 冲突。 */
+:root {
+  --sp-paper:#f2f6ee; --sp-sheet:#fbfdf8; --sp-line:#bcd6c0; --sp-line-2:#dbe8db;
+  --sp-ink:#18233f; --sp-ink-2:#4a5672; --sp-ink-3:#626d86;
+  --sp-serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Source Han Serif CN","Noto Serif SC",STSong,SimSun,serif;
+  --sp-sans:system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
+  --sp-w:920px; --sp-gut:20px; --sp-mast-h:54px; --sp-tab-h:0px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --sp-paper:#14201b; --sp-sheet:#1b2a24; --sp-line:#3b5548; --sp-line-2:#293b32;
+    --sp-ink:#e9efe7; --sp-ink-2:#b7c4b9; --sp-ink-3:#93a396;
+  }
+}
+html[data-theme="dark"] {
+  --sp-paper:#14201b; --sp-sheet:#1b2a24; --sp-line:#3b5548; --sp-line-2:#293b32;
+  --sp-ink:#e9efe7; --sp-ink-2:#b7c4b9; --sp-ink-3:#93a396;
+}
+
+body.news-edition { padding-bottom:var(--sp-tab-h); background:var(--sp-paper); font-family:var(--font); }
+body.news-edition .sp-mast { position:sticky; top:0; z-index:30; background:var(--sp-paper); border-bottom:1px solid var(--sp-line); backdrop-filter:none; }
+body.news-edition .sp-mast .mast-in { max-width:var(--sp-w); margin:0 auto; height:var(--sp-mast-h); padding:0 var(--sp-gut); display:flex; align-items:center; justify-content:flex-start; gap:16px; }
+body.news-edition .sp-brand { font-family:var(--sp-serif); font-weight:700; font-size:20px; letter-spacing:.1em; text-decoration:none; flex:none; display:block; line-height:normal; color:var(--sp-ink); }
+body.news-edition .tabs { display:flex; gap:2px; margin-left:auto; align-self:stretch; }
+body.news-edition .tabs a { display:flex; align-items:center; padding:0 13px; font-size:15px; color:var(--sp-ink-2); text-decoration:none; white-space:nowrap; border-radius:0; border:0; border-bottom:2px solid transparent; border-top:2px solid transparent; background:none; }
+body.news-edition .tabs a:hover { color:var(--sp-ink); background:none; }
+body.news-edition .tabs a.on { color:var(--sp-ink); font-weight:600; border-bottom-color:var(--sp-ink); background:none; }
+body.news-edition #theme-btn { flex:none; width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--sp-line); border-radius:4px; background:none; cursor:pointer; padding:0; color:var(--sp-ink); }
+body.news-edition #theme-btn:hover { border-color:var(--sp-ink-3); background:none; }
+body.news-edition #theme-btn svg { width:18px; height:18px; display:block; }
+@media (max-width:640px) {
+  :root { --sp-tab-h:calc(54px + env(safe-area-inset-bottom, 0px)); --sp-gut:16px; --sp-mast-h:50px; }
+  body.news-edition .tabs { position:fixed; left:0; right:0; bottom:0; z-index:30; margin:0; gap:0; height:var(--sp-tab-h); padding-bottom:env(safe-area-inset-bottom, 0px); background:var(--sp-paper); border-top:1px solid var(--sp-line); }
+  body.news-edition .tabs a { flex:1; justify-content:center; padding:0 2px; border-bottom:0; font-size:14px; }
+  body.news-edition .tabs a.on { border-top-color:var(--sp-ink); }
+  body.news-edition #theme-btn { margin-left:auto; }
+}
+body.news-edition .sp-foot { max-width:var(--sp-w); margin:0 auto; padding:20px var(--sp-gut) 40px; border-top:1px solid var(--sp-line); background:none; color:var(--sp-ink-3); font-size:13px; }
+body.news-edition .sp-foot .foot-in { max-width:none; margin:0; padding:0; font-size:13px; color:var(--sp-ink-3); }
+body.news-edition .sp-foot p { margin:0; }
+body.news-edition .sp-foot p + p { margin-top:4px; }
+body.news-edition .sp-foot a { color:inherit; }
+
+/* 期号条 */
+.news-bar { border-bottom:1px solid var(--sp-line); background:var(--sp-sheet); color:var(--sp-ink); font-family:var(--sp-sans); }
+.news-bar-in { max-width:var(--sp-w); margin:0 auto; padding:8px var(--sp-gut); display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:14px; }
+.news-bar a { text-decoration:none; color:var(--sp-ink-2); }
+.news-bar a:hover { color:var(--sp-ink); text-decoration:underline; }
+.news-bar-d { color:var(--sp-ink-3); font-size:13px; }
+.news-bar-sp { flex:1; }
+.news-open { font-size:13px; display:none; }
+html.embed .news-open { display:inline; }
+.news-wrap .pn { margin-bottom:8px; }
+
+/* 嵌在「资讯」标签的阅读框里时，隐藏重复的页头、底栏和“单独打开” */
+html.embed body.news-edition .sp-mast, html.embed body.news-edition .sp-foot { display:none; }
+html.embed body.news-edition { padding-bottom:0; }
+html.embed .news-wrap { padding-top:14px; }
+html.embed .news-bar { display:none; }

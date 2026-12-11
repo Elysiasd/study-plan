@@ -1,0 +1,238 @@
+{
+ "editions": [
+  {
+   "id": "daily-2026-12-11",
+   "kind": "daily",
+   "date": "2026-12-11",
+   "title": "每日资讯 · 2026-12-11",
+   "summary": "整理新加坡时间 12 月 10 日上午至 12 月 11 日上午约 24 小时内五个领域的要闻，并用 SM 占用对比图讲解 Flash-Decoding（Split-KV 解码注意力）。",
+   "learn": "Flash-Decoding",
+   "href": "news/editions/daily-2026-12-11.html"
+  },
+  {
+   "id": "daily-2026-12-10",
+   "kind": "daily",
+   "date": "2026-12-10",
+   "title": "每日资讯 · 2026-12-10",
+   "summary": "整理新加坡时间 12 月 9 日上午至 12 月 10 日上午约 24 小时内五个领域的要闻，并用可切换的调度时间线讲解 Chunked Prefill（分块预填充）与无停顿组批。",
+   "learn": "Chunked Prefill",
+   "href": "news/editions/daily-2026-12-10.html"
+  },
+  {
+   "id": "daily-2026-12-09",
+   "kind": "daily",
+   "date": "2026-12-09",
+   "title": "每日资讯 · 2026-12-09",
+   "summary": "整理北京时间 12 月 8 日上午至 12 月 9 日上午约 24 小时内五个领域的要闻，并用链路图、层间时间线和延迟对比讲解 KV Cache 的 SSD 分层卸载与两层前瞻预取。",
+   "learn": "KV Cache 的 SSD 分层卸载",
+   "href": "news/editions/daily-2026-12-09.html"
+  },
+  {
+   "id": "daily-2026-12-08",
+   "kind": "daily",
+   "date": "2026-12-08",
+   "title": "每日资讯 · 2026-12-08",
+   "summary": "整理北京时间 12 月 7 日上午至 12 月 8 日上午约 24 小时内五个领域的要闻，并用拓扑图、带宽对比和可切换的通信时间对比讲解 GPU 集群网络。",
+   "learn": "GPU 集群网络",
+   "href": "news/editions/daily-2026-12-08.html"
+  },
+  {
+   "id": "daily-2026-12-07",
+   "kind": "daily",
+   "date": "2026-12-07",
+   "title": "每日资讯 · 2026-12-07",
+   "summary": "整理北京时间 12 月 6 日上午至 12 月 7 日上午约 24 小时内五个领域的要闻，并用位宽图、数据流图和可交互的缩放误差对比讲解 FP8 混合精度训练。",
+   "learn": "FP8 混合精度训练",
+   "href": "news/editions/daily-2026-12-07.html"
+  },
+  {
+   "id": "daily-2026-12-06",
+   "kind": "daily",
+   "date": "2026-12-06",
+   "title": "每日资讯 · 2026-12-06",
+   "summary": "整理北京时间 12 月 5 日上午至 12 月 6 日上午约 24 小时内五个领域的要闻，并用可交互的显存对比图和时间线讲解激活重计算（全量与选择性）。",
+   "learn": "激活重计算",
+   "href": "news/editions/daily-2026-12-06.html"
+  },
+  {
+   "id": "daily-2026-12-05",
+   "kind": "daily",
+   "date": "2026-12-05",
+   "title": "每日资讯 · 2026-12-05",
+   "summary": "整理北京时间 12 月 4 日上午至 12 月 5 日上午约 24 小时内五个领域的要闻，并用可交互的 Roofline 图和融合前后 HBM 流量对比讲解 Roofline 模型与算子融合。",
+   "learn": "Roofline 模型与算子融合",
+   "href": "news/editions/daily-2026-12-05.html"
+  },
+  {
+   "id": "daily-2026-12-04",
+   "kind": "daily",
+   "date": "2026-12-04",
+   "title": "每日资讯 · 2026-12-04",
+   "summary": "整理北京时间 12 月 3 日上午至 12 月 4 日上午约 24 小时内五个领域的要闻，并用数据流图、通信/计算对比和显存对比讲解张量并行与序列并行。",
+   "learn": "张量并行与序列并行",
+   "href": "news/editions/daily-2026-12-04.html"
+  },
+  {
+   "id": "daily-2026-12-03",
+   "kind": "daily",
+   "date": "2026-12-03",
+   "title": "每日资讯 · 2026-12-03",
+   "summary": "整理北京时间 12 月 2 日上午至 12 月 3 日上午约 24 小时内五个领域的要闻，并用可交互的时间线、数据流图和量化示意讲解异步 Checkpoint 与弹性恢复。",
+   "learn": "异步 Checkpoint 与弹性恢复",
+   "href": "news/editions/daily-2026-12-03.html"
+  },
+  {
+   "id": "daily-2026-12-02",
+   "kind": "daily",
+   "date": "2026-12-02",
+   "title": "每日资讯 · 2026-12-02",
+   "summary": "整理北京时间 12 月 1 日上午至 12 月 2 日上午约 24 小时内五个领域的要闻，并用可交互的时间线与分桶示意讲解 CUDA Graph 如何消灭 decode 阶段的 kernel launch 开销。",
+   "learn": "CUDA Graph",
+   "href": "news/editions/daily-2026-12-02.html"
+  },
+  {
+   "id": "daily-2026-12-01",
+   "kind": "daily",
+   "date": "2026-12-01",
+   "title": "每日资讯 · 2026-12-01",
+   "summary": "整理北京时间 11 月 30 日上午至 12 月 1 日上午前后约 24 小时五个领域的要闻（少数为前两三日发生、本期首次收录的条目，已标日期），并用架构图、RL 步时间线和权重同步耗时对比讲解后训练 RL 中 Rollout 与 Trainer 的权重同步和调度。",
+   "learn": "RL 后训练的 Rollout ⇄ Trainer 权重同步与调度",
+   "href": "news/editions/daily-2026-12-01.html"
+  },
+  {
+   "id": "daily-2026-11-30",
+   "kind": "daily",
+   "date": "2026-11-30",
+   "title": "每日资讯 · 2026-11-30",
+   "summary": "整理北京时间 11 月 29 日上午至 11 月 30 日上午前后约 24 小时五个领域的要闻（少数为前两三日发布、本期首次收录的条目，已标日期），并用交互式环形分块图和计算/通信时间线讲解数据并行训练中的 Ring AllReduce 与梯度分桶重叠。",
+   "learn": "Ring AllReduce 与梯度分桶重叠",
+   "href": "news/editions/daily-2026-11-30.html"
+  },
+  {
+   "id": "weekly-2026-11-30",
+   "kind": "weekly",
+   "date": "2026-11-30",
+   "title": "每周资讯 · 2026年11月30日–12月6日",
+   "summary": "整理北京时间 2026 年 11 月 30 日周一至 12 月 6 日周日，AI、科技、政治、人文与游戏五个领域的一周要闻，回顾本周七期「AI每日一学」，用 AI Infra 链路全景图串联，附专业名词讲解表。",
+   "learn": "",
+   "href": "news/editions/weekly-2026-11-30.html"
+  },
+  {
+   "id": "daily-2026-11-29",
+   "kind": "daily",
+   "date": "2026-11-29",
+   "title": "每日资讯 · 2026-11-29",
+   "summary": "整理北京时间 11 月 28 日上午至 11 月 29 日上午约 24 小时内五个领域的要闻，并用可交互的环形图、分块矩阵和计算/通信时间线讲解长上下文训练中的上下文并行（Ring Attention）。",
+   "learn": "上下文并行与 Ring Attention",
+   "href": "news/editions/daily-2026-11-29.html"
+  },
+  {
+   "id": "daily-2026-11-28",
+   "kind": "daily",
+   "date": "2026-11-28",
+   "title": "每日资讯 · 2026-11-28",
+   "summary": "整理北京时间 11 月 27 日上午至 11 月 28 日上午约 24 小时内五个领域的要闻，并用可交互的调度时间线讲解流水线并行的气泡优化：GPipe、1F1B、Interleaved 1F1B 与 Zero Bubble。",
+   "learn": "流水线并行与气泡优化",
+   "href": "news/editions/daily-2026-11-28.html"
+  },
+  {
+   "id": "daily-2026-11-27",
+   "kind": "daily",
+   "date": "2026-11-27",
+   "title": "每日资讯 · 2026-11-27",
+   "summary": "整理北京时间 11 月 26 日上午至 11 月 27 日上午约 24 小时内五个领域的要闻，并用交互示意图讲解 MoE 专家并行的 All-to-All 通信与负载均衡，附专业名词表。",
+   "learn": "MoE All-to-All 与负载均衡",
+   "href": "news/editions/daily-2026-11-27.html"
+  },
+  {
+   "id": "daily-2026-11-26",
+   "kind": "daily",
+   "date": "2026-11-26",
+   "title": "每日资讯 · 2026-11-26",
+   "summary": "整理北京时间 11 月 25 日上午至 11 月 26 日上午约 24 小时内五个领域的要闻，并用交互示意图讲解 GPU 算子层的 FlashAttention，附专业名词表。",
+   "learn": "FlashAttention",
+   "href": "news/editions/daily-2026-11-26.html"
+  },
+  {
+   "id": "daily-2026-11-25",
+   "kind": "daily",
+   "date": "2026-11-25",
+   "title": "每日资讯 · 2026-11-25",
+   "summary": "整理北京时间 11 月 24 日上午至 11 月 25 日上午约 24 小时内五个领域的要闻，并用可切换的示意图讲解分布式训练中的 ZeRO / FSDP 分片，附专业名词表。",
+   "learn": "ZeRO / FSDP",
+   "href": "news/editions/daily-2026-11-25.html"
+  },
+  {
+   "id": "daily-2026-11-24",
+   "kind": "daily",
+   "date": "2026-11-24",
+   "title": "每日资讯 · 2026-11-24",
+   "summary": "整理新加坡时间 11 月 23 日上午至 11 月 24 日上午约 24 小时内五个领域的要闻，并用示意图讲解推理服务中的量化与低精度推理，附专业名词表。",
+   "learn": "量化与低精度推理",
+   "href": "news/editions/daily-2026-11-24.html"
+  },
+  {
+   "id": "daily-2026-11-23",
+   "kind": "daily",
+   "date": "2026-11-23",
+   "title": "每日资讯 · 2026-11-23",
+   "summary": "整理新加坡时间 11 月 22 日上午至 11 月 23 日上午约 24 小时内五个领域的要闻，并用示意图讲解推理服务 Decode 阶段的投机解码，附专业名词表。",
+   "learn": "投机解码",
+   "href": "news/editions/daily-2026-11-23.html"
+  },
+  {
+   "id": "weekly-2026-11-23",
+   "kind": "weekly",
+   "date": "2026-11-23",
+   "title": "每周资讯 · 2026年11月23日–29日",
+   "summary": "整理北京时间 2026 年 11 月 23 日周一至 29 日周日，AI、科技、政治、人文与游戏五个领域的一周要闻，回顾本周七期「AI每日一学」，用 AI Infra 链路全景图串联，附专业名词讲解表。",
+   "learn": "",
+   "href": "news/editions/weekly-2026-11-23.html"
+  },
+  {
+   "id": "daily-2026-11-22",
+   "kind": "daily",
+   "date": "2026-11-22",
+   "title": "每日资讯 · 2026-11-22",
+   "summary": "整理新加坡时间 11 月 21 日上午至 11 月 22 日上午约 24 小时内五个领域的要闻，并用示意图讲解推理服务中的前缀缓存与 RadixAttention，附专业名词表。",
+   "learn": "前缀缓存与 RadixAttention",
+   "href": "news/editions/daily-2026-11-22.html"
+  },
+  {
+   "id": "daily-2026-11-21",
+   "kind": "daily",
+   "date": "2026-11-21",
+   "title": "每日资讯 · 2026-11-21",
+   "summary": "整理新加坡时间 11 月 20 日上午至 11 月 21 日上午约 24 小时内五个领域的要闻，并用示意图讲解推理服务中的 Prefill-Decode 分离，附专业名词表。",
+   "learn": "Prefill-Decode 分离",
+   "href": "news/editions/daily-2026-11-21.html"
+  },
+  {
+   "id": "daily-2026-11-20",
+   "kind": "daily",
+   "date": "2026-11-20",
+   "title": "每日资讯 · 2026-11-20",
+   "summary": "整理新加坡时间 11 月 19 日下午至 11 月 20 日上午约 24 小时内五个领域的要闻，并用示意图讲解 LLM 推理服务中的 Continuous Batching 与 PagedAttention，附专业名词表。",
+   "learn": "Continuous Batching 与 PagedAttention",
+   "href": "news/editions/daily-2026-11-20.html"
+  },
+  {
+   "id": "daily-2026-11-19",
+   "kind": "daily",
+   "date": "2026-11-19",
+   "title": "每日资讯 · 2026-11-19",
+   "summary": "整理新加坡时间 11 月 18 日下午至 11 月 19 日下午约 24 小时内，AI、科技、政治、人文与游戏五个领域的重要动态，并附一则关于测试时计算的 AI 每日一学。",
+   "learn": "测试时计算",
+   "href": "news/editions/daily-2026-11-19.html"
+  },
+  {
+   "id": "weekly-2026-11-16",
+   "kind": "weekly",
+   "date": "2026-11-16",
+   "title": "每周资讯 · 2026年11月16日–22日",
+   "summary": "整理新加坡时间 2026 年 11 月 16 日周一至 22 日周日，AI、科技、政治、人文与游戏五个领域的一周要闻，回顾本周已刊出的「AI每日一学」，并用 AI Infra 链路全景图说明它们的位置与关联，附专业名词讲解表。",
+   "learn": "",
+   "href": "news/editions/weekly-2026-11-16.html"
+  }
+ ]
+}
