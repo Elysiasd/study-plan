@@ -3,8 +3,8 @@
   var LS_KEY = "studyplan.checkins.v1";
   var TZ = "Asia/Shanghai";
   var DAY = 86400000;
-  var PLAN = null, REPO = {}, REPO_OK = true;
-  var state = { view: "today", day: null, mod: null, q: "" };
+  var PLAN = null, REPO = {}, REPO_OK = true, NEWS = [];
+  var state = { view: "today", day: null, mod: null, q: "", news: null };
   var $app = document.getElementById("app");
 
   /* ---------- helpers ---------- */
@@ -190,7 +190,7 @@
     h += '<div class="daynav"><button class="btn sm" data-act="prev" type="button"' + (n <= 1 ? " disabled" : "") + '>前一天</button><button class="btn sm" data-act="next" type="button">后一天</button>' +
       (isToday || pre ? "" : '<button class="btn sm primary" data-act="today" type="button">回到今天</button>') +
       '<span class="jump"><input id="jump" type="number" min="1" inputmode="numeric" placeholder="第几天" aria-label="跳到第几天"><button class="btn sm" data-act="jump" type="button">跳转</button></span></div>';
-    h += punchPanel(n, isToday) + lesson(n) + learnHtml(n);
+    h += punchPanel(n, isToday) + lesson(n) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : "") + learnHtml(n);
     h += '<h2 class="sec">这一天在 ' + PLAN.cycle + ' 天里的位置</h2><section class="overview" aria-label="' + PLAN.cycle + ' 天总览">' + dayGrid({ tint: true, head: "week", attr: "data-day", sel: n }) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (isToday ? "" : '<li><i class="sel"></i>正在看的这天</li>') + '</ul><div class="overview-act"><span class="note">一列是一周，从周一到周日。点格子打开那一天。</span></div></section>';
     return h;
   }
@@ -361,7 +361,7 @@
   }
 
   /* ---------- render & events ---------- */
-  var VIEWS = { today: viewToday, checkin: viewCheckin, seq: viewSeq, p0: viewP0, gloss: viewGloss };
+  var VIEWS = { today: viewToday, checkin: viewCheckin, seq: viewSeq, p0: viewP0, gloss: viewGloss, news: function () { return window.NewsTab ? NewsTab.view(state.news) : '<p class="loading">资讯模块未加载。</p>'; } };
   function render() {
     if (!PLAN) return;
     if (HAS_SA) SA.cleanup();
@@ -385,6 +385,7 @@
     if (m[0] === "day") m[0] = "today";
     state.view = VIEWS[m[0]] ? m[0] : "today";
     state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 ? +m[1] : null;
+    state.news = state.view === "news" && m[1] && /^(daily|weekly)-\d{4}-\d{2}-\d{2}$/.test(m[1]) ? m[1] : null;
     render(); window.scrollTo(0, 0);
   }
   window.addEventListener("hashchange", route);
@@ -468,8 +469,11 @@
   Promise.all([
     j("data/plan.json"),
     j("data/checkins.json").catch(function () { REPO_OK = false; return { days: [] }; }),
+    j("data/news.json").catch(function () { return { editions: [] }; }),
   ]).then(function (r) {
     PLAN = r[0];
+    NEWS = (r[2] && r[2].editions) || [];
+    if (window.NewsTab) NewsTab.init(NEWS, function () { return state; });
     (r[1].days || []).forEach(function (x) { if (x && x.date && RANK[x.level] && (RANK[x.level] > (RANK[REPO[x.date]] || 0))) REPO[x.date] = x.level; });
     route();
   }).catch(function (e) { $app.innerHTML = '<p class="loading">加载失败：' + esc(e.message) + "。刷新页面再试。</p>"; });

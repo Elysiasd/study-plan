@@ -81,3 +81,40 @@ grep -rniE "[0-9]{11}|@[a-z0-9.-]+\.[a-z]{2,}" . --exclude-dir=.git
 4. 八股 tab 会自动给有内容的知识点加「展开图解」，90 天列表会显示动图数量。
 
 简历相关的小点（BootAgent、评测框架、透明网关）只放答题框架和通用知识，不写项目细节。
+
+## 资讯（每日资讯日报、每周资讯、「AI每日一学」）
+
+「资讯」标签：`https://elysiasd.github.io/study-plan/#news`；某一期：`#news/daily-2026-12-11`、`#news/weekly-2026-11-30`。
+「今天」页的任务列表下面有「今日资讯」入口（当天没有日报时显示最新一期）。
+
+| 路径 | 内容 |
+| --- | --- |
+| `news/content/<daily\|weekly>-YYYY-MM-DD.tsx` | 原始 Canvas 源码（周报日期 = 所汇总那一周的周一） |
+| `news/build/kit.tsx` | 静态版 `grok/canvas` 组件库（来自 daily-news 站点的构建工具） |
+| `news/build/build.mjs` | 构建：源码 → `news/editions/*.html`、`news/assets/js/*`、`data/news.json` |
+| `news/editions/<id>.html` | 每一期的独立页面，带作业本页头和标签；也被「资讯」标签用 iframe 嵌入 |
+| `news/assets/style.css` | 原日报样式（正文、图示） |
+| `news/assets/news.css` | 作业本风格的页头、期号条；嵌入时隐藏重复的页头 |
+| `data/news.json` | 期列表（标题、摘要、「AI每日一学」主题），「资讯」标签读取它 |
+| `assets/news-tab.js` | 「资讯」标签的归档、筛选、阅读框，以及今天页的入口 |
+
+### 加入新一期
+
+1. 用 `ReadCanvas` 读取那一期的 Canvas，并写入文件（`write_to_file: true`），记下路径 `<SRC>`。
+2. 运行：
+
+```bash
+cd /workspace/study-plan-site
+scripts/add-news.sh daily 2026-12-12 "<SRC>"          # 日报，日期与标题一致
+scripts/add-news.sh weekly 2026-12-07 "<SRC>"         # 周报，日期用那一周的周一
+```
+
+脚本会：`git pull --rebase --autostash` → 去掉包裹行后存为 `news/content/<kind>-<date>.tsx` → 构建 → 隐私检查（手机号、邮箱）→ 提交 → 推送 `main`。
+成功输出 `pushed: daily 2026-12-12`；没有变化输出 `nothing changed`。`--no-push` 只提交不推送。同一期再运行一次即覆盖（修订）。
+只重新构建：`scripts/add-news.sh --rebuild`。
+
+3. 验证：`curl -s -o /dev/null -w "%{http_code}" https://elysiasd.github.io/study-plan/news/editions/daily-2026-12-12.html` 返回 200。
+
+- 构建失败多半是新一期用了 `news/build/kit.tsx` 里没有的组件，补上同名组件再运行，不要推送半成品。
+- 这一步不会改动任何例行任务；日报、周报例行任务目前不会自动调用这个脚本。
+- 资讯页面跟随学习计划的主题（`studyplan.theme`），只在点主题按钮时写入该键；不读写打卡记录 `studyplan.checkins.v1`。
