@@ -1,6 +1,15 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-12",
+   "kind": "daily",
+   "date": "2026-12-12",
+   "title": "每日资讯 · 2026-12-12",
+   "summary": "整理北京时间 12 月 11 日上午至 12 月 12 日上午约 24 小时内五个领域的要闻，并用机制图、路径切换和显存对比讲解 MLA（多头潜在注意力）如何压缩 KV Cache。",
+   "learn": "MLA",
+   "href": "news/editions/daily-2026-12-12.html"
+  },
+  {
    "id": "daily-2026-12-11",
    "kind": "daily",
    "date": "2026-12-11",
