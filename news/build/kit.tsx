@@ -472,3 +472,18 @@ export function Bars(props: { bars: { label: string; value: number; display: str
     </div>
   );
 }
+
+export function ProsCons(props: { prosHeading?: string; consHeading?: string; pros: ReactNode[]; cons: ReactNode[] }) {
+  const col = (heading: string | undefined, items: ReactNode[], kind: string) => (
+    <div className={"proscons-col " + kind}>
+      {heading ? <h4 className="proscons-head">{heading}</h4> : null}
+      <ul>{items.map((x, i) => <li key={i}>{x}</li>)}</ul>
+    </div>
+  );
+  return (
+    <div className="proscons">
+      {col(props.prosHeading || "优点", props.pros || [], "pros")}
+      {col(props.consHeading || "缺点", props.cons || [], "cons")}
+    </div>
+  );
+}

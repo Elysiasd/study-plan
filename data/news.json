@@ -1,6 +1,15 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-13",
+   "kind": "daily",
+   "date": "2026-12-13",
+   "title": "每日资讯 · 2026-12-13",
+   "summary": "整理北京时间 12 月 12 日上午至 12 月 13 日上午约 24 小时内五个领域的要闻，并用链路图、数据流和可切换的块对齐示意，讲解 MoE 推理中的 Grouped GEMM 与专家计算内核。",
+   "learn": "Grouped GEMM",
+   "href": "news/editions/daily-2026-12-13.html"
+  },
+  {
    "id": "daily-2026-12-12",
    "kind": "daily",
    "date": "2026-12-12",

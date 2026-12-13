@@ -59,3 +59,13 @@ html.embed body.news-edition .sp-mast, html.embed body.news-edition .sp-foot { d
 html.embed body.news-edition { padding-bottom:0; }
 html.embed .news-wrap { padding-top:14px; }
 html.embed .news-bar { display:none; }
+
+/* ProsCons：左右两栏的收益 / 代价对照 */
+.proscons { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+.proscons-col { border: 1px solid var(--line, #d8d3c4); border-radius: 8px; padding: 10px 14px; }
+.proscons-head { margin: 0 0 6px; font-size: 15px; }
+.proscons-col ul { margin: 0; padding-left: 1.2em; }
+.proscons-col li { margin: 4px 0; }
+.proscons-col.pros .proscons-head::before { content: "✓ "; }
+.proscons-col.cons .proscons-head::before { content: "△ "; }
+@media (max-width: 640px) { .proscons { grid-template-columns: 1fr; } }
