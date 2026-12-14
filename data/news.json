@@ -73,6 +73,15 @@
    "href": "news/editions/daily-2026-12-07.html"
   },
   {
+   "id": "weekly-2026-12-07",
+   "kind": "weekly",
+   "date": "2026-12-07",
+   "title": "每周资讯 · 2026年12月7日–13日",
+   "summary": "五个领域各挑本周最重要的约 5 条，配时间轴、主题热度与市场跌幅对比；末尾用 AI Infra 链路全景图串起本周七期「AI每日一学」，并附本周专业名词讲解表。",
+   "learn": "",
+   "href": "news/editions/weekly-2026-12-07.html"
+  },
+  {
    "id": "daily-2026-12-06",
    "kind": "daily",
    "date": "2026-12-06",
