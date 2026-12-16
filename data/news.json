@@ -1,6 +1,15 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-16",
+   "kind": "daily",
+   "date": "2026-12-16",
+   "title": "每日资讯 · 2026-12-16",
+   "summary": "整理北京时间 12 月 15 日上午至 12 月 16 日上午约 24 小时内五个领域的要闻，并用链路图、批次分组示意和三种做法的数据流对比，讲解多 LoRA 服务与 SGMV 内核。",
+   "learn": "多 LoRA 服务",
+   "href": "news/editions/daily-2026-12-16.html"
+  },
+  {
    "id": "daily-2026-12-15",
    "kind": "daily",
    "date": "2026-12-15",
