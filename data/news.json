@@ -1,6 +1,15 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-17",
+   "kind": "daily",
+   "date": "2026-12-17",
+   "title": "每日资讯 · 2026-12-17",
+   "summary": "整理北京时间 12 月 16 日上午至 12 月 17 日上午约 24 小时内五个领域的要闻，并用布局切换图和两种 gather 缓冲对比，讲解注意力数据并行（DP Attention）。",
+   "learn": "DP Attention",
+   "href": "news/editions/daily-2026-12-17.html"
+  },
+  {
    "id": "daily-2026-12-16",
    "kind": "daily",
    "date": "2026-12-16",
