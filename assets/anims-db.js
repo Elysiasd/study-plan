@@ -154,10 +154,10 @@
         for (var i = 0; i < st.n; i++) {
           var v = V[i], depth = st.n - 1 - i, y = depth === 0 ? 62 : 110 + depth * 56;
           var cls = depth === 0 ? (v.un ? "f-o" : "f-a") : "f-mut";
-          s += H.g(v.id, 210, y, H.rect(-160, -18, 320, 36, "bx " + cls, 6) + H.text(-140, 0, "id=1", "xs mono", "start") + H.text(-80, 0, "name='" + v.name + "'", "sm mono b", "start") + H.text(20, 0, "trx_id=" + v.trx, "xs mono b", "start") + H.text(100, 0, i === 0 ? "roll_ptr=∅" : "roll_ptr ↓", "xs mono", "start"), { from: depth === 0 ? "translate(210px,20px)" : null });
+          s += H.g(v.id, 210, y, H.rect(-160, -18, 320, 36, "bx " + cls, 6) + H.text(-140, 0, "id=1", "xs mono", "start") + H.text(-80, 0, "name='" + v.name + "'", "sm mono b", "start") + H.text(8, 0, "trx_id=" + v.trx, "xs mono b", "start") + H.text(84, 0, i === 0 ? "roll_ptr=∅" : "roll_ptr ↓", "xs mono", "start"), { from: depth === 0 ? "translate(210px,20px)" : null });
           if (i > 0) { var y2 = (depth + 1 === 1 ? 110 + 56 : 110 + (depth + 1) * 56); s += '<g data-k="lk' + v.id + '">' + H.arrow(340, y + 18, 340, y2 - 18, "c-p", true) + "</g>"; }
         }
-        if (st.n === 3) s += txt("un", 380, 62, "未提交", "xs b c-o");
+        if (st.n === 3) s += txt("un", 397, 62, "未提交", "xs b c-o");
         return { cap: st.cap, svg: s, t: st.t };
       });
     },

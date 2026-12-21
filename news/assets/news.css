@@ -1,3 +1,4 @@
+@import url("../../assets/fonts/reading.css");
 /* 资讯期页面：外框沿用学习计划的绿格作业本风格（页头、标签、底栏），正文保留原日报的排版与配色，
    保证图示和交互不失真。本文件在 news/assets/style.css（原日报样式）之后加载。
    作业本的变量在这里用 sp- 前缀重新声明，避免和原日报样式里的 --ink / --paper 冲突。 */
@@ -78,3 +79,11 @@ html.embed .news-wrap{padding-top:24px}.brief section{padding:22px 0;border-top:
 .lab{background:var(--sub);padding:16px;border-radius:14px}.lab small{display:block;color:var(--ink2);margin:12px 0}.plot{display:flex;align-items:end;gap:clamp(2px,.5vw,8px);height:126px;justify-content:space-evenly;border-bottom:1px solid var(--rule2)}.plot span{flex:1;max-width:76px;position:relative;background:var(--accent);border-radius:4px 4px 0 0}.plot b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px}.quiz{padding:12px 0;border-bottom:1px solid var(--rule)}.quiz summary{font-weight:600;cursor:pointer}.quiz p{padding-top:8px}
 @media(max-width:630px){.plot:has(:nth-child(10)) span:not(:first-child,:nth-last-child(-n+2)) b{display:none}.plot:has(:nth-child(10)) span:nth-last-child(2) b{transform:translate(-95%,-4px)}.plot:has(:nth-child(10)) span:last-child b{transform:translate(-35%,-18px)}.seg-btn{padding:7px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Shared type and scale for both historical and JSON briefings. */
+:root { --font:var(--reading-sans,system-ui),sans-serif; }
+.news-wrap {max-width:1040px; font-size:var(--reading-size); line-height:1.88; letter-spacing:.012em;}
+.news-wrap .page-summary,.news-wrap .row-detail,.news-wrap .callout {font-size:1em;max-width:none}
+.news-wrap .row-title,.news-wrap .brief h2 {font-size:1.17em;font-weight:600}
+.news-wrap .page-head h1 {font-size:clamp(23px,1.7em,36px);text-wrap:balance;font-weight:640;line-height:1.48;letter-spacing:0}
+@media(max-width:600px){.news-wrap .page-head h1{font-size:1.35em}}

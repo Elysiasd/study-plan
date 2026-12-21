@@ -179,6 +179,59 @@
       ['项目与 AI', d.micro, 5]
     ];
   }
+  // Keep the active lesson and animation mounted while changing the reading layout.
+  var sizeKey = 'studyplan.readingSize', fontSize = 17;
+  try {
+    var savedSize = Number(localStorage.getItem(sizeKey));
+    if (Number.isInteger(savedSize) && savedSize >= 15 && savedSize <= 23) fontSize = savedSize;
+  } catch (e) {}
+  function syncReading() {
+    var tools = $app.querySelector('.read-tools');
+    if (!tools) return;
+    document.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    var frame = document.getElementById('nw-iframe');
+    if (frame && frame.contentDocument) frame.contentDocument.documentElement.style.setProperty('--reading-size', fontSize + 'px');
+    tools.querySelector('[data-read="smaller"]').disabled = fontSize <= 15;
+    tools.querySelector('[data-read="larger"]').disabled = fontSize >= 23;
+    tools.querySelector('[data-read="reset"]').textContent = fontSize;
+    var focus = document.body.classList.contains('reading-only');
+    var btn = tools.querySelector('[data-read="focus"]');
+    btn.setAttribute('aria-pressed', String(focus));
+    btn.title = focus ? '退出专注阅读（Esc）' : '专注阅读';
+    btn.setAttribute('aria-label', btn.title);
+    btn.querySelector('path').setAttribute('d', focus ? 'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6' : 'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6');
+  }
+  function mountReading() {
+    var bar = $app.querySelector('#reading .panel-title, .nw-read-bar');
+    if (!bar) return;
+    bar.insertAdjacentHTML('beforeend', '<div class="read-tools" role="group" aria-label="阅读设置">' +
+      '<button data-read="smaller" aria-label="缩小字号" title="缩小字号">A−</button>' +
+      '<button data-read="reset" aria-label="恢复默认字号 17" title="恢复默认字号 17"></button>' +
+      '<button data-read="larger" aria-label="放大字号" title="放大字号">A+</button>' +
+      '<button data-read="focus"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path/></svg></button></div>');
+    syncReading();
+  }
+  function toggleReading() {
+    var enabled = document.body.classList.toggle('reading-only');
+    syncReading();
+    var reader = document.getElementById('reading');
+    if (reader && !enabled && matchMedia('(max-width:960px)').matches) reader.scrollIntoView({block:'start',behavior:'instant'});
+    else if (reader) window.scrollTo({top:0,behavior:'instant'});
+  }
+  $app.addEventListener('load', function(e){if (e.target.id === 'nw-iframe') syncReading();}, true);
+  $app.addEventListener('click', function(e){
+    var button = e.target.closest('[data-read]');
+    if (!button) return;
+    var action = button.dataset.read;
+    if (action === 'focus') { toggleReading(); return; }
+    fontSize = action === 'reset' ? 17 : fontSize + (action === 'larger' ? 1 : -1);
+    syncReading();
+    try { localStorage.setItem(sizeKey,String(fontSize)); } catch(e) {}
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && document.body.classList.contains('reading-only')) toggleReading();
+  });
+
   function detail(n, i) {
     var d = dayOf(n), item = tasks(n)[i], L = lcontent(n) || {}, body = '';
     if (d.type === 'sun') body = sundayBody(n);
@@ -207,6 +260,7 @@
     state.step = index;
     $app.querySelectorAll('.step').forEach(function(b){b.setAttribute('aria-pressed', +b.dataset.step === index);});
     reader.innerHTML = detail(n,index);
+    mountReading();
     reader.scrollTop = 0;
     if (HAS_SA) { SA.cleanup(); SA.mountAll(reader); }
     reader.focus({preventScroll:true});
@@ -362,6 +416,7 @@
     if (!PLAN) return;
     $app.dataset.view = state.view;
     $app.innerHTML = VIEWS[state.view]();
+    mountReading();
     if (HAS_SA) SA.cleanup();
     var issue = state.news && NEWS.find(function(e){return e.id===state.news;});
     document.title = (issue ? issue.title : ($app.querySelector('h1') || $app).textContent.slice(0,30)) + ' · 学习计划';
@@ -380,6 +435,7 @@
     if (location.hash !== h) location.hash = h; else render();
   }
   function route() {
+    document.body.classList.remove('reading-only');
     var m = (location.hash || "#today").slice(1).split("/");
     if (m[0] === "day") m[0] = "today";
     state.step = 1;

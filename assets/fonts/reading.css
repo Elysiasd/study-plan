@@ -1,0 +1,15 @@
+/* Noto Sans SC 2.004, subset under the SIL OFL (see OFL.txt). */
+@font-face {
+  font-family: "Study SC";
+  src: url("./study-sc.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+3000-9FFF, U+FF01-FFEF;
+}
+:root {
+  --reading-sans:
+    "Study SC", "Segoe UI Variable Text", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", "PingFang SC", "Noto Sans SC", "Noto Sans CJK SC",
+    "Microsoft YaHei", sans-serif;
+  --reading-size: 17px;
+}

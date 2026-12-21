@@ -1,6 +1,6 @@
 :root {
-  --side: clamp(204px, 16vw, 264px);
-  --gut: clamp(20px, 2.6vw, 52px);
+  --side: clamp(192px, 13vw, 220px);
+  --gut: clamp(16px, 1.75vw, 32px);
   --w: 1120px;
   --wash: #f7f8fc;
   --soft: #eff2fb;
@@ -176,7 +176,7 @@ body {
   border-color: var(--ink-3);
 }
 .wrap[data-view="today"] {
-  max-width: 1620px;
+  max-width: 1740px;
   padding-top: 20px;
 }
 .desk-head {
@@ -214,7 +214,7 @@ body {
   background: var(--soft);
   border-radius: 12px;
   color: var(--blue);
-  font-weight: 650;
+  font-weight: 600;
   font-size: 15px;
   padding-top: 6px;
 }
@@ -242,8 +242,8 @@ body {
 }
 .desk {
   display: grid;
-  grid-template-columns: minmax(332px, 37%) minmax(0, 1fr);
-  height: clamp(720px, calc(100dvh - 112px), 1080px);
+  grid-template-columns: clamp(280px, 27%, 344px) minmax(0, 1fr);
+  height: clamp(540px, calc(100dvh - 100px), 1240px);
   border: 1px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
@@ -272,7 +272,7 @@ body {
   height: 54px;
   background: var(--sheet);
   font-size: 15px;
-  font-weight: 650;
+  font-weight: 600;
   border-bottom: 1px solid var(--line-2);
 }
 .panel-title span,
@@ -285,7 +285,7 @@ body {
 }
 .steps {
   margin: auto 0;
-  padding: 22px clamp(20px, 2vw, 36px);
+  padding: 20px clamp(15px, 1.25vw, 22px);
   list-style: none;
 }
 .steps li + li {
@@ -342,7 +342,7 @@ body {
 }
 .step strong {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 520;
   line-height: 1.55;
   margin-top: 6px;
   display: -webkit-box;
@@ -357,12 +357,15 @@ body {
   margin: 0;
   border: 0;
   border-top: 1px solid var(--line);
-  padding: 14px 20px;
+  padding: 12px 14px;
+}
+.punch-row {
+  gap: 8px;
 }
 .punch .btn {
   font-size: 13px;
   min-height: 34px;
-  padding: 4px 12px;
+  padding: 4px 10px;
 }
 .punch-state {
   font-size: 14px;
@@ -388,8 +391,13 @@ body {
 }
 .nw-today {
   font-size: 13px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 6px 10px;
+}
+.nw-today .nw-learn {
+  overflow-wrap: anywhere;
 }
 .nw-today-t {
   display: none;
@@ -410,22 +418,28 @@ body {
   outline: none;
 }
 #reading .lcard {
-  margin: 0;
+  max-width: 58em;
+  margin: 0 auto;
   border: none;
-  padding: clamp(18px, 2.1vw, 38px);
-  font-size: 15px;
+  padding: clamp(16px, 1.85vw, 36px);
+  font-size: var(--reading-size);
+  line-height: 1.88;
+  letter-spacing: 0.012em;
   overflow-wrap: anywhere;
 }
 .lcard h2 {
   margin: 0 0 18px;
-  font-size: clamp(19px, 1.6vw, 24px);
+  font-size: 1.36em;
+  font-weight: 620;
+  letter-spacing: 0;
   line-height: 1.5;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .lcard > p {
   margin: 12px 0;
 }
 .lone {
+  font-size: inherit;
   border-radius: 10px;
   background: var(--soft);
   padding: 14px 16px;
@@ -681,4 +695,193 @@ body {
 
 .nw-hero[hidden] {
   display: none;
+}
+
+/* Reading controls and proportional text inside the lesson, not the navigation. */
+#reading .panel-title {
+  justify-content: flex-start;
+  gap: 12px;
+}
+.read-tools {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  flex: none;
+}
+.read-tools button {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  min-width: 33px;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  font: 500 14px/1 var(--sans);
+  color: var(--ink-2);
+  padding: 0 6px;
+}
+.read-tools button:hover:not(:disabled),
+.read-tools button[aria-pressed="true"] {
+  background: var(--soft);
+  color: var(--blue);
+}
+.read-tools button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+.read-tools [data-read="reset"] {
+  font-size: 13px;
+  background: var(--wash);
+  font-variant-numeric: tabular-nums;
+}
+.read-tools [data-read="focus"] {
+  margin-left: 5px;
+}
+#reading .kp h4 {
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.65;
+}
+#reading .kp li {
+  margin: 0.32em 0;
+}
+#reading .kp {
+  margin-top: 1.15em;
+  padding-top: 1em;
+}
+#reading .lcard b {
+  font-weight: 600;
+}
+#reading .l-h,
+#reading .sa-h,
+#reading .sa-cap,
+#reading .ltable {
+  font-size: 0.94em;
+}
+#reading .sa-cap {
+  line-height: 1.8;
+}
+#reading .ltable th {
+  font-size: 0.94em;
+}
+#reading .sa-code {
+  font-size: max(14px, 0.84em);
+  line-height: 1.7;
+  letter-spacing: 0;
+}
+#reading .sa-var,
+#reading .cx span {
+  font-size: max(13px, 0.8em);
+}
+.nw-read-bar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  background: var(--paper);
+  padding: 8px 0;
+}
+.nw-read-t {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 80px;
+}
+.nw-read-nav {
+  margin-left: 0;
+}
+@media (min-width: 961px) and (max-height: 810px) {
+  .steps {
+    padding-block: 14px;
+  }
+  .step {
+    padding: 8px 12px;
+  }
+  .steps li + li {
+    margin-top: 13px;
+  }
+  .steps li + li::before {
+    height: 13px;
+  }
+  .step strong {
+    margin-top: 3px;
+  }
+  .wrap[data-view="today"] {
+    padding-top: 12px;
+  }
+  .desk-head {
+    margin-bottom: 12px;
+  }
+  .desk {
+    height: max(480px, calc(100dvh - 86px));
+  }
+}
+@media (max-width: 760px) {
+  #reading .panel-title {
+    font-size: 14px;
+    gap: 6px;
+    padding-inline: 12px;
+  }
+  #reading .panel-title span {
+    display: none;
+  }
+  #reading .panel-title {
+    height: auto;
+    min-height: 46px;
+  }
+  .read-tools button {
+    min-width: 30px;
+    height: 36px;
+  }
+  .nw-read-bar {
+    position: static;
+  }
+  .nw-read-nav {
+    order: 1;
+    width: 100%;
+  }
+  .nw-read-nav .btn {
+    flex: 1;
+  }
+}
+/* Focus is a layout change, not a rerender: no lost scroll or reset animations. */
+body.reading-only {
+  padding: 0;
+}
+.reading-only :is(.mast, .desk-head, .path, .progress-head, .overview, .foot) {
+  display: none;
+}
+.reading-only .wrap[data-view="today"] {
+  max-width: none;
+  padding: 0;
+}
+.reading-only .desk {
+  display: block;
+  border: 0;
+  border-radius: 0;
+  height: auto;
+}
+.reading-only #reading {
+  height: 100dvh;
+  border: 0;
+}
+.reading-only #reading .panel-title {
+  position: sticky;
+  top: 0;
+  max-width: 1080px;
+  margin: auto;
+  background: var(--sheet);
+}
+.reading-only .nw-read-bar {
+  position: sticky;
+  top: 0;
+}
+@media (max-width: 760px) {
+  .reading-only .nw-read-nav {
+    display: none;
+  }
+}
+.reading-only .wrap:has(.nw-frame) {
+  padding-top: 0;
 }

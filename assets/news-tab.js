@@ -85,6 +85,8 @@
     if (!e) return;
     var bar = document.querySelector(".nw-read-bar"); if (!bar) return;
     var tmp = document.createElement("div"); tmp.innerHTML = reader(e);
+    var tools = bar.querySelector('.read-tools');
+    if (tools) tmp.firstChild.appendChild(tools);
     bar.parentNode.replaceChild(tmp.firstChild, bar);
     document.title = e.title + " · 学习计划";
   }
@@ -125,6 +127,11 @@
         }
         var ro = f.contentWindow.ResizeObserver;
         if (ro) new ro(function () { fit(f); }).observe(f.contentDocument.body);
+        f.contentDocument.addEventListener('keydown', function(ev) {
+          if (ev.key === 'Escape' && document.body.classList.contains('reading-only')) {
+            document.querySelector('[data-read="focus"]').click();
+          }
+        });
         // 目录锚点：在 iframe 内滚动，而不是让外层页面跳转
         f.contentDocument.addEventListener("click", function (ev) {
           var link = ev.target.closest('a[href]');
@@ -135,7 +142,12 @@
           if (!a) return;
           var id = decodeURIComponent(a.getAttribute("href").slice(1));
           var t = id && f.contentDocument.getElementById(id);
-          if (t) { ev.preventDefault(); window.scrollBy(0, f.getBoundingClientRect().top + t.getBoundingClientRect().top - 68); }
+          if (t) {
+            ev.preventDefault();
+            var bar = document.querySelector('.nw-read-bar');
+            var sticky = getComputedStyle(bar).position === 'sticky' ? bar : document.querySelector('.mast');
+            window.scrollBy(0, f.getBoundingClientRect().top + t.getBoundingClientRect().top - sticky.offsetHeight - 12);
+          }
         });
       } catch (e) {}
       setTimeout(function () { fit(f); }, 300);
