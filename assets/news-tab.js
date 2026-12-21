@@ -16,6 +16,12 @@
   function wd(iso) { return "周" + WD[new Date(utc(iso)).getUTCDay()]; }
   function kindName(k) { return k === "weekly" ? "周报" : "日报"; }
   function when(e) { return e.kind === "weekly" ? md(e.date) + "–" + md(addIso(e.date, 6)) : md(e.date) + " " + wd(e.date); }
+  function editionUrl(e) { return esc(e.href + (e.updatedAt ? '?v=' + encodeURIComponent(e.updatedAt) : '')); }
+  function updated(e) {
+    if (!e.updatedAt) return '';
+    var stamp = e.updatedAt.slice(0,10) === e.date ? e.updatedAt.slice(11,16) : e.updatedAt.slice(5,16).replace('T',' ');
+    return '<time class="nw-stamp" datetime="' + esc(e.updatedAt) + '">' + esc(stamp) + ' 更新</time>';
+  }
   function byKind(k) { return EDS.filter(function (e) { return e.kind === k; }); }
   function find(id) { for (var i = 0; i < EDS.length; i++) if (EDS[i].id === id) return EDS[i]; return null; }
 
@@ -32,10 +38,10 @@
 
   function archive() {
     var d = byKind("daily"), w = byKind("weekly");
-    var h = '<header class="page-head"><h1>每日资讯</h1><p class="lede">每天一期日报（AI、科技、政治、人文、游戏）加一节「AI每日一学」，每周一一期周报。共 ' + d.length + " 期日报、" + w.length + ' 期周报，最新的排在最前。点一期在本页阅读。</p></header>';
+    var h = '<header class="page-head"><h1>每日资讯</h1><p class="lede">重点追踪 AI 进展，兼顾科技、政治、人文与游戏。每日一学，周一回顾。共 ' + d.length + " 期日报、" + w.length + ' 期周报。本站更新时间为北京时间。</p></header>';
     if (!EDS.length) return h + '<p class="loading">没有读到资讯，请刷新重试。</p>';
     h += '<div class="nw-latest">';
-    if (d[0]) h += '<a class="nw-hero" href="#news/' + esc(d[0].id) + '"><span class="nw-meta"><span class="nw-kind daily">最新日报</span><time>' + esc(when(d[0])) + '</time></span><b>' + esc(d[0].title) + "</b>" + (d[0].learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(d[0].learn) + "</span>" : "") + "</a>";
+    if (d[0]) h += '<a class="nw-hero" href="#news/' + esc(d[0].id) + '"><span class="nw-meta"><span class="nw-kind daily">最新日报</span><time>' + esc(when(d[0])) + '</time>' + updated(d[0]) + '</span><b>' + esc(d[0].title) + "</b>" + (d[0].learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(d[0].learn) + "</span>" : "") + "</a>";
     if (w[0]) h += '<a class="nw-hero" href="#news/' + esc(w[0].id) + '"><span class="nw-meta"><span class="nw-kind weekly">最新周报</span><time>' + esc(when(w[0])) + '</time></span><b>' + esc(w[0].title) + '</b><span class="nw-learn">回顾本周「AI每日一学」</span></a>';
     h += "</div>";
     h += '<div class="nw-filter" role="group" aria-label="按类型筛选">' +
@@ -68,9 +74,9 @@
       '<span class="nw-read-nav">' +
       (older ? '<a class="btn sm" href="#news/' + esc(older.id) + '" title="' + esc(older.title) + '">← 上一期</a>' : '<button class="btn sm" type="button" disabled>← 上一期</button>') +
       (newer ? '<a class="btn sm" href="#news/' + esc(newer.id) + '" title="' + esc(newer.title) + '">下一期 →</a>' : '<button class="btn sm" type="button" disabled>下一期 →</button>') +
-      '<a class="btn sm" href="' + esc(e.href) + '" target="_blank" rel="noopener">单独打开 ↗</a>' +
+      '<a class="btn sm" href="' + editionUrl(e) + '" target="_blank" rel="noopener">单独打开 ↗</a>' +
       "</span></div>";
-    h += '<div class="nw-frame"><iframe id="nw-iframe" src="' + esc(e.href) + '" title="' + esc(e.title) + '" loading="eager"></iframe></div>';
+    h += '<div class="nw-frame"><iframe id="nw-iframe" src="' + editionUrl(e) + '" title="' + esc(e.title) + '" loading="eager"></iframe></div>';
     return h;
   }
 
@@ -165,8 +171,10 @@
     if (e) { label = (isToday ? "今日资讯" : "这一天的资讯"); target = e; }
     else if (isToday && d[0]) { label = "最新一期资讯"; target = d[0]; }
     else return "";
-    return '<a class="nw-today" href="#news/' + esc(target.id) + '"><span class="nw-today-k">' + label + '</span><span class="nw-today-t">' + esc(target.title) + "</span>" +
-      (target.learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(target.learn) + "</span>" : "") + '<span class="nw-today-go">阅读 →</span></a>';
+    return '<a class="nw-today" href="#news/' + esc(target.id) + '"><span class="nw-today-k">' + label + '</span>' +
+      (target.date === iso ? updated(target) : '<time>' + md(target.date) + '</time>') +
+      '<span class="nw-today-go">阅读 →</span><span class="nw-today-t">' + esc(target.title) + '</span>' +
+      (target.learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(target.learn) + '</span>' : '') + '</a>';
   }
 
   window.NewsTab = {

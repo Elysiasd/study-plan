@@ -4,10 +4,13 @@ type Briefing = {
   title: string;
   summary: string;
   learn: string;
+  updatedAt?: string;
   stories: {
     category: string;
     title: string;
     text: string;
+    detail?: string;
+    related?: { source: string; url: string };
     source: string;
     url: string;
     date: string;
@@ -33,6 +36,12 @@ export default function Brief({ issue }: { issue: Briefing }) {
   const max = Math.max(...lesson.examples.flatMap((x) => x.values));
   return (
     <Page title={issue.title} summary={issue.summary}>
+      {issue.updatedAt && (
+        <time className="edition-time" dateTime={issue.updatedAt}>
+          本站更新 · {issue.updatedAt.slice(0, 16).replace("T", " ")}
+          （北京时间）
+        </time>
+      )}
       <Segmented
         options={["全部", ...new Set(stories.map((x) => x.category)), "一学"]}
         value={tab}
@@ -45,13 +54,24 @@ export default function Brief({ issue }: { issue: Briefing }) {
             <section key={x.url}>
               <div className="byline">
                 <b>{x.category}</b>
-                <time>{x.date}</time>
+                <time dateTime={x.date}>原文 {x.date}</time>
                 <a href={x.url} target="_blank" rel="noopener noreferrer">
                   {x.source} ↗
                 </a>
               </div>
               <h2>{x.title}</h2>
               <p>{x.text}</p>
+              {x.detail && <p>{x.detail}</p>}
+              {x.related && (
+                <a
+                  className="story-source"
+                  href={x.related.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {x.related.source} ↗
+                </a>
+              )}
             </section>
           ))}
       </div>

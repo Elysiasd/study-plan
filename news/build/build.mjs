@@ -6,6 +6,7 @@
 // notebook header/tabs and follow the study site's theme key "studyplan.theme".
 import { build } from "esbuild";
 import fs from "node:fs";
+import { createHash } from "node:crypto";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
@@ -23,13 +24,17 @@ const editions = files.map((f) => {
   const [kind, date] = [id.split("-")[0], id.slice(id.indexOf("-") + 1)];
   const src = fs.readFileSync(P("content", f), "utf8");
   if (f.endsWith('.json')) {
-    const {title,summary,learn,stories,lesson,review} = JSON.parse(src);
+    const {title,summary,learn,stories,lesson,review,updatedAt} = JSON.parse(src);
     const end = kind === 'weekly' ? addDays(date,6) : date;
+    const earliest = kind === 'weekly' ? date : addDays(date,-1);
+    if (kind === 'daily' && date > '2026-12-21' && !updatedAt) throw Error(`Missing Beijing update time: ${f}`);
+    if (updatedAt && (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}\+08:00$/.test(updatedAt) || !Number.isFinite(Date.parse(updatedAt)) || updatedAt.slice(0,10)<date)) throw Error(`Invalid update time: ${f}`);
+    if (new Set(stories.map(s=>s.url)).size!==stories.length) throw Error(`Duplicate story URL: ${f}`);
     if (addDays(date,0)!==date || !title || !summary || !stories?.length || !lesson?.examples?.length ||
         (kind==='weekly' ? (new Date(date).getUTCDay()!==1 || review?.length!==7) : !learn) ||
-        ![...stories,lesson].every(x=>new URL(x.url).protocol==='https:') ||
-        stories.some(x=>!x.source || !x.text || !x.title || !x.date || x.date>end || addDays(x.date,0)!==x.date)) throw Error(`Invalid edition: ${f}`);
-    return {id,kind,date,title,summary,learn,file:f,href:`news/editions/${id}.html`};
+        ![...stories,lesson,...stories.map(s=>s.related).filter(Boolean)].every(x=>new URL(x.url).protocol==='https:') ||
+        stories.some(x=>!x.source || !x.text || !x.title || !x.date || x.date<earliest || x.date>end || addDays(x.date,0)!==x.date)) throw Error(`Invalid edition: ${f}`);
+    return {id,kind,date,title,summary,learn,updatedAt,file:f,href:`news/editions/${id}.html`};
   }
   const title = (src.match(/<Page[\s\S]*?\btitle="([^"]+)"/) || [])[1] || id;
   const summary = (src.match(/<Page[\s\S]*?\bsummary="([^"]+)"/) || [])[1] || "";
@@ -52,6 +57,7 @@ fs.rmSync(TMP, { recursive: true, force: true });
 fs.mkdirSync(TMP, { recursive: true });
 fs.rmSync(P("assets", "js"), { recursive: true, force: true });
 const common = {
+  absWorkingDir: ROOT,
   bundle: true, jsx: "automatic", loader: { ".tsx": "tsx" }, logLevel: "warning",
   alias: { "grok/canvas": P("build", "kit.tsx") },
   define: { "process.env.NODE_ENV": '"production"' },
@@ -162,6 +168,9 @@ for (const f of fs.readdirSync(P("editions"))) if (f.endsWith(".html")) fs.unlin
 
 function editionPage(e) {
   const html = ssr.render(e.id);
+  const version = e.file.endsWith(".json")
+    ? "?v=" + createHash("sha256").update(fs.readFileSync(P("assets", "js", `${e.id}.js`))).digest("hex").slice(0,12)
+    : "";
   const same = editions.filter((x) => x.kind === e.kind);
   const i = same.findIndex((x) => x.id === e.id);
   const newer = same[i - 1], older = same[i + 1];
@@ -174,7 +183,7 @@ function editionPage(e) {
   return shell({
     title: `${e.title} · 学习计划`, desc: e.summary,
     body: `${top}<main class="wrap news-wrap"><div id="root">${html}</div>${nav}</main><noscript><p class="wrap">交互图示与筛选需要启用 JavaScript；正文已可阅读。</p></noscript>`,
-    script: `<script type="module" src="../assets/js/${e.id}.js"></script>`,
+    script: `<script type="module" src="../assets/js/${e.id}.js${version}"></script>`,
   });
 }
 for (const e of editions) fs.writeFileSync(P("editions", `${e.id}.html`), editionPage(e));
@@ -189,7 +198,7 @@ fs.writeFileSync(P("editions", "index.html"), `<!DOCTYPE html>
 
 // manifest read by the 「资讯」 tab and the 「今天」 page
 const manifest = {
-  editions: editions.map(({ id, kind, date, title, summary, learn, href }) => ({ id, kind, date, title, summary, learn, href })),
+  editions: editions.map(({ id, kind, date, title, summary, learn, href, updatedAt }) => ({ id, kind, date, title, summary, learn, href, updatedAt })),
 };
 fs.mkdirSync(path.join(ROOT, "data"), { recursive: true });
 fs.writeFileSync(path.join(ROOT, "data", "news.json"), JSON.stringify(manifest, null, 1) + "\n");

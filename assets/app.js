@@ -544,16 +544,29 @@
     if (e.key==='studyplan.theme') appearance(e.newValue);
     if (e.key===LS_KEY && state.view!=='news') render();
   });
+  var lastNewsCheck = Date.now();
   function rollover(){
-    if (!override && PLAN && todayIso() !== currentDate) {
+    if (override || !PLAN || document.hidden) return;
+    var changedDay = todayIso() !== currentDate;
+    if (changedDay) {
       currentDate = todayIso();
       if (state.view === 'today' && !state.day) state.step=1;
       if (['today','checkin','seq'].includes(state.view)) render();
-      j('data/news.json').then(function(r){
-        NEWS = r.editions; if (window.NewsTab) NewsTab.init(NEWS);
-        if (state.view==='today' || (state.view==='news' && !state.news)) render();
-      }).catch(function(){});
     }
+    if (!changedDay && Date.now() - lastNewsCheck < 15 * 60000) return;
+    lastNewsCheck = Date.now();
+    j('data/news.json').then(function(r){
+      if (!window.NewsTab || !r.editions?.length || JSON.stringify(r.editions) === JSON.stringify(NEWS)) return;
+      NEWS = r.editions;
+      NewsTab.init(NEWS);
+      // Update the headline without interrupting a lesson or an open article.
+      if (state.view === 'today') {
+        var path = $app.querySelector('.path');
+        var iso = isoOfN(+$app.querySelector('.desk').dataset.n);
+        path.querySelector('.nw-today')?.remove();
+        path.insertAdjacentHTML('beforeend', NewsTab.todayCard(iso, iso === currentDate));
+      } else if (state.view === 'news' && !state.news) render();
+    }).catch(function(){});
   }
   setInterval(rollover,60000);
   document.addEventListener('visibilitychange',rollover);

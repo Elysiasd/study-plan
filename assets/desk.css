@@ -399,8 +399,32 @@ body {
 .nw-today .nw-learn {
   overflow-wrap: anywhere;
 }
+.nw-today-t,
+.nw-today .nw-learn {
+  grid-column: 1 / -1;
+}
 .nw-today-t {
-  display: none;
+  line-height: 1.5;
+  font-weight: 540;
+}
+.nw-today-go {
+  grid-column: 3;
+}
+.nw-today time,
+.nw-stamp {
+  font-size: 12px;
+  color: var(--ink-3);
+}
+.nw-hero .nw-meta {
+  flex-wrap: wrap;
+}
+.nw-stamp {
+  margin-left: auto;
+}
+@media (min-width: 961px) and (max-height: 820px) {
+  .nw-today .nw-learn {
+    display: none;
+  }
 }
 .nw-today .nw-learn,
 .nw-today-go {

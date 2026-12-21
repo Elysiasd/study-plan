@@ -87,3 +87,6 @@ html.embed .news-wrap{padding-top:24px}.brief section{padding:22px 0;border-top:
 .news-wrap .row-title,.news-wrap .brief h2 {font-size:1.17em;font-weight:600}
 .news-wrap .page-head h1 {font-size:clamp(23px,1.7em,36px);text-wrap:balance;font-weight:640;line-height:1.48;letter-spacing:0}
 @media(max-width:600px){.news-wrap .page-head h1{font-size:1.35em}}
+.edition-time,.story-source{display:block;font-size:14px;color:var(--ink2);margin-top:10px}
+.story-source{color:var(--accent);width:fit-content;text-underline-offset:3px}
+.brief p+p{margin-top:.8em}

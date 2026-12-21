@@ -4,10 +4,11 @@
    "id": "daily-2026-12-21",
    "kind": "daily",
    "date": "2026-12-21",
-   "title": "递归智能体如何拆分长任务？",
-   "summary": "12 月 21 日精选：INTELLECT-4、棒旋星系、芯片出口议案与冰岛纪录片。今天算一算真正达标的请求数。",
+   "title": "OpenAI 披露 EIM1 虚拟“婚礼”：测试没通过，任务却被推迟了",
+   "summary": "12 月 21 日晚报更新：OpenAI 内部智能体为何搁置芯片优化？另看 NVIDIA 的电脑操作研究、日本新开源模型和银联智能体支付。每日一学：达标吞吐量。",
    "learn": "达标吞吐量 Goodput",
-   "href": "news/editions/daily-2026-12-21.html"
+   "href": "news/editions/daily-2026-12-21.html",
+   "updatedAt": "2026-12-21T21:45+08:00"
   },
   {
    "id": "daily-2026-12-20",
@@ -32,9 +33,10 @@
    "kind": "daily",
    "date": "2026-12-18",
    "title": "Mistral 的两款新模型，激活参数相差多少？",
-   "summary": "12 月 18 日精选：从稀疏模型到声波控制，再用一条请求拆解首字等待时间。",
+   "summary": "12 月 18 日精选：Mistral 与 Prime Intellect 发布稀疏模型，INTELLECT-4 用递归调用处理长任务。每日一学：首字延迟。",
    "learn": "首字延迟 TTFT",
-   "href": "news/editions/daily-2026-12-18.html"
+   "href": "news/editions/daily-2026-12-18.html",
+   "updatedAt": "2026-12-21T21:45+08:00"
   },
   {
    "id": "daily-2026-12-17",

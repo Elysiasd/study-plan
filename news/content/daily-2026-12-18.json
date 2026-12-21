@@ -1,6 +1,6 @@
 {
   "title": "Mistral 的两款新模型，激活参数相差多少？",
-  "summary": "12 月 18 日精选：从稀疏模型到声波控制，再用一条请求拆解首字等待时间。",
+  "summary": "12 月 18 日精选：Mistral 与 Prime Intellect 发布稀疏模型，INTELLECT-4 用递归调用处理长任务。每日一学：首字延迟。",
   "learn": "首字延迟 TTFT",
   "stories": [
     {
@@ -10,6 +10,14 @@
       "date": "2026-12-18",
       "url": "https://www.marktechpost.com/2026/12/18/mistral-5-flash-nano-open-weight-moe/",
       "source": "MarkTechPost"
+    },
+    {
+      "category": "人工智能",
+      "title": "Prime Intellect 公布 INTELLECT-4",
+      "text": "Prime Intellect 发布了总参数 2840 亿、每个 token 激活约 130 亿参数的混合专家模型。它在训练时就练习把长任务拆成多个子问题，交给独立上下文处理后再取回结果。衡量整项任务的延迟时，要把子调用也算进去。",
+      "date": "2026-12-18",
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "source": "Prime Intellect"
     },
     {
       "category": "科技",
@@ -72,5 +80,6 @@
     "answer": "按这里的定义不算。压测要明确计时起点和什么算有效输出，否则两个客户端报出的首字延迟不可比。",
     "reference": "NVIDIA · LLM 性能指标",
     "url": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html"
-  }
+  },
+  "updatedAt": "2026-12-21T21:45+08:00"
 }
