@@ -1,6 +1,42 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-21",
+   "kind": "daily",
+   "date": "2026-12-21",
+   "title": "递归智能体如何拆分长任务？",
+   "summary": "12 月 21 日精选：INTELLECT-4、棒旋星系、芯片出口议案与冰岛纪录片。今天算一算真正达标的请求数。",
+   "learn": "达标吞吐量 Goodput",
+   "href": "news/editions/daily-2026-12-21.html"
+  },
+  {
+   "id": "daily-2026-12-20",
+   "kind": "daily",
+   "date": "2026-12-20",
+   "title": "先改提示词，还是直接微调？",
+   "summary": "12 月 20 日精选：模型优化实验、电子阅读器与一年的日落。用两组样本看尾延迟。",
+   "learn": "尾延迟 P95",
+   "href": "news/editions/daily-2026-12-20.html"
+  },
+  {
+   "id": "daily-2026-12-19",
+   "kind": "daily",
+   "date": "2026-12-19",
+   "title": "实时语音模型如何一边交谈，一边等工具返回？",
+   "summary": "12 月 19 日精选：语音前台与后台任务、土卫六探测、游戏改编。今天看生成中途的停顿。",
+   "learn": "逐词延迟与 TPOT",
+   "href": "news/editions/daily-2026-12-19.html"
+  },
+  {
+   "id": "daily-2026-12-18",
+   "kind": "daily",
+   "date": "2026-12-18",
+   "title": "Mistral 的两款新模型，激活参数相差多少？",
+   "summary": "12 月 18 日精选：从稀疏模型到声波控制，再用一条请求拆解首字等待时间。",
+   "learn": "首字延迟 TTFT",
+   "href": "news/editions/daily-2026-12-18.html"
+  },
+  {
    "id": "daily-2026-12-17",
    "kind": "daily",
    "date": "2026-12-17",
@@ -35,6 +71,15 @@
    "summary": "整理北京时间 12 月 13 日上午至 12 月 14 日上午约 24 小时内五个领域的要闻，并用链路图、编号公式和可切换的 rank 映射图，讲解分布式训练中的 3D 并行与进程组映射。",
    "learn": "3D 并行",
    "href": "news/editions/daily-2026-12-14.html"
+  },
+  {
+   "id": "weekly-2026-12-14",
+   "kind": "weekly",
+   "date": "2026-12-14",
+   "title": "12 月 14–20 日周报 · 从多卡调度到用户等待",
+   "summary": "这一周的七节课串起一个问题：GPU 更忙了，为什么用户反而等得更久？",
+   "learn": "",
+   "href": "news/editions/weekly-2026-12-14.html"
   },
   {
    "id": "daily-2026-12-13",

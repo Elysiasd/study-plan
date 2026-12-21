@@ -69,3 +69,12 @@ html.embed .news-bar { display:none; }
 .proscons-col.pros .proscons-head::before { content: "✓ "; }
 .proscons-col.cons .proscons-head::before { content: "△ "; }
 @media (max-width: 640px) { .proscons { grid-template-columns: 1fr; } }
+
+/* Shared reading surface for archived and current editions. */
+:root {--bg:#f7f8fc;--paper:#fff;--sub:#f1f4fb;--ink:#1b2135;--ink2:#495571;--ink3:#636e86;--rule:#dfe4f0;--rule2:#d2daec;--accent:#4057b1;--accent-sub:#edf1ff;--sp-serif:var(--font)}
+html[data-theme=dark]{--bg:#111522;--paper:#191f30;--sub:#252e45;--ink:#edf1ff;--ink2:#c0c9df;--ink3:#a2afcc;--rule:#39445c;--rule2:#47536b;--accent:#a0b6ff;--accent-sub:#252e45}
+html[data-theme]{--sp-paper:var(--paper);--sp-ink:var(--ink);--sp-ink-2:var(--ink2);--sp-ink-3:var(--ink3);--sp-line:var(--rule);--line:var(--rule)}
+html.embed .news-wrap{padding-top:24px}.brief section{padding:22px 0;border-top:1px solid var(--rule)}.brief h2{font-size:19px;line-height:1.5;margin:9px 0 6px}.brief p,.quiz p{color:var(--ink2);line-height:1.85;margin:0}.byline{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink3);flex-wrap:wrap}.byline b,.byline a,.sec p a{color:var(--accent)}.byline a{margin-left:auto;text-decoration:none}.byline a:hover{text-decoration:underline}
+.lab{background:var(--sub);padding:16px;border-radius:14px}.lab small{display:block;color:var(--ink2);margin:12px 0}.plot{display:flex;align-items:end;gap:clamp(2px,.5vw,8px);height:126px;justify-content:space-evenly;border-bottom:1px solid var(--rule2)}.plot span{flex:1;max-width:76px;position:relative;background:var(--accent);border-radius:4px 4px 0 0}.plot b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:12px}.quiz{padding:12px 0;border-bottom:1px solid var(--rule)}.quiz summary{font-weight:600;cursor:pointer}.quiz p{padding-top:8px}
+@media(max-width:630px){.plot:has(:nth-child(10)) span:not(:first-child,:nth-last-child(-n+2)) b{display:none}.plot:has(:nth-child(10)) span:nth-last-child(2) b{transform:translate(-95%,-4px)}.plot:has(:nth-child(10)) span:last-child b{transform:translate(-35%,-18px)}.seg-btn{padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

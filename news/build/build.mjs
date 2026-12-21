@@ -17,16 +17,32 @@ const require = createRequire(import.meta.url);
 const TMP = P("build", ".tmp");
 
 /* ── 1. discover editions ── */
-const files = fs.readdirSync(P("content")).filter((f) => /^(daily|weekly)-\d{4}-\d{2}-\d{2}\.tsx$/.test(f));
+const files = fs.readdirSync(P("content")).filter((f) => /^(daily|weekly)-\d{4}-\d{2}-\d{2}\.(tsx|json)$/.test(f));
 const editions = files.map((f) => {
-  const id = f.replace(/\.tsx$/, "");
+  const id = f.replace(/\.(tsx|json)$/, "");
   const [kind, date] = [id.split("-")[0], id.slice(id.indexOf("-") + 1)];
   const src = fs.readFileSync(P("content", f), "utf8");
+  if (f.endsWith('.json')) {
+    const {title,summary,learn,stories,lesson,review} = JSON.parse(src);
+    const end = kind === 'weekly' ? addDays(date,6) : date;
+    if (addDays(date,0)!==date || !title || !summary || !stories?.length || !lesson?.examples?.length ||
+        (kind==='weekly' ? (new Date(date).getUTCDay()!==1 || review?.length!==7) : !learn) ||
+        ![...stories,lesson].every(x=>new URL(x.url).protocol==='https:') ||
+        stories.some(x=>!x.source || !x.text || !x.title || !x.date || x.date>end || addDays(x.date,0)!==x.date)) throw Error(`Invalid edition: ${f}`);
+    return {id,kind,date,title,summary,learn,file:f,href:`news/editions/${id}.html`};
+  }
   const title = (src.match(/<Page[\s\S]*?\btitle="([^"]+)"/) || [])[1] || id;
   const summary = (src.match(/<Page[\s\S]*?\bsummary="([^"]+)"/) || [])[1] || "";
   const learn = (src.match(/label: "AI 每日一学：([^"]+)"/) || [])[1] || "";
   return { id, kind, date, title, summary, learn, file: f, href: `news/editions/${id}.html` };
 }).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.kind < b.kind ? -1 : 1));
+const ids = new Set(editions.map(e=>e.id));
+if (ids.size !== editions.length) throw Error('Duplicate edition id');
+for (const e of editions.filter(e=>e.file.endsWith('.json'))) {
+  for (const entry of JSON.parse(fs.readFileSync(P('content',e.file))).review || []) {
+    if (!ids.has(entry.id)) throw Error(`Unknown edition: ${entry.id}`);
+  }
+}
 if (!editions.length) throw new Error("no news/content/*.tsx editions found");
 const dailies = editions.filter((e) => e.kind === "daily");
 const weeklies = editions.filter((e) => e.kind === "weekly");
@@ -39,13 +55,21 @@ const common = {
   bundle: true, jsx: "automatic", loader: { ".tsx": "tsx" }, logLevel: "warning",
   alias: { "grok/canvas": P("build", "kit.tsx") },
   define: { "process.env.NODE_ENV": '"production"' },
-  nodePaths: [P("node_modules"), "/workspace/study-news-merge/node_modules"],
+  nodePaths: [P("node_modules")],
 };
+// JSON editions use one shared React template; legacy TSX editions remain unchanged.
+for (const e of editions) {
+  e.entry = P('content',e.file);
+  if (!e.file.endsWith('.json')) continue;
+  e.entry = path.join(TMP,`${e.id}.tsx`);
+  fs.writeFileSync(e.entry,`import Brief from '../Brief';import issue from '../../content/${e.file}';
+    export default function Edition(){return <Brief issue={issue}/>}`);
+}
 const entries = {};
 for (const e of editions) {
   const f = path.join(TMP, `client-${e.id}.tsx`);
   fs.writeFileSync(f, `import { hydrateRoot } from "react-dom/client";
-import C from ${JSON.stringify(P("content", e.file))};
+import C from ${JSON.stringify(e.entry)};
 hydrateRoot(document.getElementById("root")!, <C />);\n`);
   entries[e.id] = f;
 }
@@ -53,7 +77,7 @@ await build({ ...common, entryPoints: entries, outdir: P("assets", "js"), format
 
 const ssrEntry = path.join(TMP, "ssr.tsx");
 fs.writeFileSync(ssrEntry, `import { renderToString } from "react-dom/server";
-${editions.map((e, i) => `import C${i} from ${JSON.stringify(P("content", e.file))};`).join("\n")}
+${editions.map((e, i) => `import C${i} from ${JSON.stringify(e.entry)};`).join("\n")}
 const map: Record<string, any> = { ${editions.map((e, i) => `${JSON.stringify(e.id)}: C${i}`).join(", ")} };
 export function render(id: string) { const C = map[id]; return renderToString(<C />); }\n`);
 await build({ ...common, entryPoints: [ssrEntry], outfile: path.join(TMP, "ssr.cjs"), format: "cjs", platform: "node" });

@@ -1,27 +1,26 @@
-/* 浅色 = 绿格作业本 + 蓝黑墨水；深色 = 黑板 + 粉笔。红色只用于批改记号（打卡勾、今天）。 */
 :root {
   color-scheme:light;
-  --paper:#f2f6ee; --sheet:#fbfdf8; --line:#bcd6c0; --line-2:#dbe8db;
-  --ink:#18233f; --ink-2:#4a5672; --ink-3:#626d86; --red:#c9291f;
+  --paper:#fff; --sheet:#fff; --line:#dfe4f0; --line-2:#e9edf6;
+  --ink:#191e30; --ink-2:#4a5672; --ink-3:#626d86; --red:#c9291f;
   --g-base:#2b5ea6; --g-eng:#0c727c; --g-llm:#7647ad; --g-app:#8f5508; --g-rev:#5c677a;
   --easy:#1c6f45; --medium:#8a5a0b; --hard:#b0261d;
-  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC","Source Han Serif CN","Noto Serif SC",STSong,SimSun,serif;
+  --serif:var(--sans);
   --sans:system-ui,-apple-system,"PingFang SC","HarmonyOS Sans SC","MiSans","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei UI","Microsoft YaHei",sans-serif;
   --w:920px; --gut:20px; --mast-h:54px; --tab-h:0px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme:dark;
-    --paper:#14201b; --sheet:#1b2a24; --line:#3b5548; --line-2:#293b32;
-    --ink:#e9efe7; --ink-2:#b7c4b9; --ink-3:#93a396; --red:#ff8d7e;
+    --paper:#111522; --sheet:#191f30; --line:#39445c; --line-2:#29334a;
+    --ink:#edf1ff; --ink-2:#c0c9df; --ink-3:#a2afcc; --red:#ff8d7e;
     --g-base:#8fb8f2; --g-eng:#6fd0cf; --g-llm:#c6a6f3; --g-app:#f0bf70; --g-rev:#a9b3bf;
     --easy:#7fd6a4; --medium:#f0bf70; --hard:#ff8d7e;
   }
 }
 html[data-theme="dark"] {
   color-scheme:dark;
-  --paper:#14201b; --sheet:#1b2a24; --line:#3b5548; --line-2:#293b32;
-  --ink:#e9efe7; --ink-2:#b7c4b9; --ink-3:#93a396; --red:#ff8d7e;
+  --paper:#111522; --sheet:#191f30; --line:#39445c; --line-2:#29334a;
+  --ink:#edf1ff; --ink-2:#c0c9df; --ink-3:#a2afcc; --red:#ff8d7e;
   --g-base:#8fb8f2; --g-eng:#6fd0cf; --g-llm:#c6a6f3; --g-app:#f0bf70; --g-rev:#a9b3bf;
   --easy:#7fd6a4; --medium:#f0bf70; --hard:#ff8d7e;
 }
@@ -35,25 +34,6 @@ a:hover { text-decoration-color:currentColor; }
 button, input, textarea, select { font:inherit; color:inherit; }
 :focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 p { margin:0; }
-
-/* 页头与导航 */
-.mast { position:sticky; top:0; z-index:30; background:var(--paper); border-bottom:1px solid var(--line); }
-.mast-in { max-width:var(--w); margin:0 auto; height:var(--mast-h); padding:0 var(--gut); display:flex; align-items:center; gap:16px; }
-.brand { font-family:var(--serif); font-weight:700; font-size:20px; letter-spacing:.1em; text-decoration:none; flex:none; }
-.tabs { display:flex; gap:2px; margin-left:auto; align-self:stretch; }
-.tabs a { display:flex; align-items:center; padding:0 13px; font-size:15px; color:var(--ink-2); text-decoration:none; white-space:nowrap; border-bottom:2px solid transparent; border-top:2px solid transparent; }
-.tabs a:hover { color:var(--ink); }
-.tabs a.on { color:var(--ink); font-weight:600; border-bottom-color:var(--ink); }
-#theme-btn { flex:none; width:36px; height:36px; display:grid; place-items:center; border:1px solid var(--line); border-radius:4px; background:none; cursor:pointer; }
-#theme-btn:hover { border-color:var(--ink-3); }
-#theme-btn svg { width:18px; height:18px; display:block; }
-@media (max-width:640px) {
-  :root { --tab-h:calc(54px + env(safe-area-inset-bottom, 0px)); --gut:16px; --mast-h:50px; }
-  .tabs { position:fixed; left:0; right:0; bottom:0; z-index:30; margin:0; gap:0; height:var(--tab-h); padding-bottom:env(safe-area-inset-bottom, 0px); background:var(--paper); border-top:1px solid var(--line); }
-  .tabs a { flex:1; justify-content:center; padding:0; border-bottom:0; }
-  .tabs a.on { border-top-color:var(--ink); }
-  #theme-btn { margin-left:auto; }
-}
 
 .wrap { max-width:var(--w); margin:0 auto; padding:28px var(--gut) 48px; min-height:70vh; }
 .loading, .muted { color:var(--ink-3); }
@@ -160,8 +140,6 @@ textarea.io { display:block; width:100%; min-height:96px; padding:10px; border:1
 .ioerr.ok { color:var(--easy); }
 
 /* 今天 */
-.day-head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:16px 28px; }
-.day-head h1 { font-size:clamp(34px,9vw,48px); line-height:1.15; }
 .daynav { margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
 .jump { margin-left:auto; display:inline-flex; gap:6px; }
 .jump input { width:88px; min-height:34px; padding:0 8px; border:1px solid var(--line); border-radius:4px; background:var(--sheet); font-size:14px; }
@@ -170,25 +148,8 @@ textarea.io { display:block; width:100%; min-height:96px; padding:10px; border:1
 .punch-state { font-size:17px; font-weight:700; }
 .punch-state .tick { margin:0 8px 0 0; }
 .punch .punch-row + .note { margin-top:10px; }
-.ruler { position:relative; margin-top:30px; padding-top:17px; display:flex; border-bottom:2px solid var(--ink); font-size:13px; line-height:1.4; }
-.ruler span { position:relative; min-width:0; padding:5px 0 7px 6px; border-left:1px solid var(--ink); white-space:nowrap; }
-.ruler span:last-of-type { border-right:1px solid var(--ink); }
-.ruler b { position:absolute; top:-17px; left:0; transform:translateX(-50%); font-weight:400; font-size:11px; color:var(--ink-3); font-variant-numeric:tabular-nums; }
-.ruler span:first-child b { transform:none; }
-.ruler b.end { top:0; left:auto; right:0; transform:none; }
-.lesson { margin:30px 0 0; padding:0; list-style:none; border-top:2px solid var(--ink); }
-.ruler + .lesson { margin-top:0; border-top:0; }
-.lesson li { display:grid; grid-template-columns:78px minmax(0,1fr); gap:0 22px; padding:16px 0 17px; border-bottom:1px solid var(--line); }
-.lesson .dur { padding-top:2px; font-size:13px; color:var(--ink-3); font-variant-numeric:tabular-nums; }
-.lesson h3 { margin:0; display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; font-size:14px; font-weight:700; }
-.lesson h3 small { font-size:12.5px; font-weight:400; color:var(--ink-3); }
-.lesson p { margin-top:4px; max-width:38em; overflow-wrap:anywhere; }
-.lesson p.main { font-family:var(--serif); font-weight:700; font-size:19px; line-height:1.55; }
-.lesson p.tags { margin-top:8px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
-.lesson p.go { margin-top:12px; }
 .diff { font-size:13px; font-weight:700; }
 .diff.EASY { color:var(--easy); } .diff.MEDIUM { color:var(--medium); } .diff.HARD { color:var(--hard); }
-@media (max-width:760px) { .lesson li { grid-template-columns:58px minmax(0,1fr); gap:0 12px; } }
 .sq.sel { box-shadow:inset 0 0 0 2px var(--ink); z-index:1; }
 .keys i.sel { box-shadow:inset 0 0 0 2px var(--ink); border-color:var(--ink); }
 .sq.sun:not(.tint), .keys i.sun { background:color-mix(in srgb,var(--line) 50%,var(--sheet)); }

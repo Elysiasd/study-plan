@@ -4,7 +4,7 @@
   var TZ = "Asia/Shanghai";
   var DAY = 86400000;
   var PLAN = null, REPO = {}, REPO_OK = true, NEWS = [];
-  var state = { view: "today", day: null, mod: null, q: "", news: null };
+  var state = { step: 1, view: "today", day: null, mod: null, q: "", news: null };
   var $app = document.getElementById("app");
 
   /* ---------- helpers ---------- */
@@ -15,12 +15,20 @@
   function addIso(iso, n) { return isoUtc(utc(iso) + n * DAY); }
   function wdIso(iso) { return new Date(utc(iso)).getUTCDay(); }
   var WD = ["日", "一", "二", "三", "四", "五", "六"];
-  var override = (location.search.match(/[?&]today=(\d{4}-\d{2}-\d{2})/) || [])[1] || null;
+  function validDate(iso) { return typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso) && isoUtc(utc(iso)) === iso; }
+  var preview = new URLSearchParams(location.search).get('today');
+  var override = validDate(preview) && preview >= '2026-01-01' && preview < '2051-01-01' ? preview : null;
   function todayIso() {
     if (override) return override;
-    var parts = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-    return parts; // en-CA => YYYY-MM-DD
+    var parts = new Intl.DateTimeFormat('en', {timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+    var date = {};
+    parts.forEach(function(part){date[part.type]=part.value;});
+    return date.year + '-' + date.month + '-' + date.day;
   }
+  function validRecord(date,level) {
+    return validDate(date) && date >= PLAN.start && date <= currentDate && (level === 'min' || level === 'full');
+  }
+  var currentDate = override ? new Date(Date.now()+8*3600000).toISOString().slice(0,10) : todayIso();
   function nOf(iso) { return Math.round((utc(iso) - utc(PLAN.start)) / DAY) + 1; }
   function isoOfN(n) { return addIso(PLAN.start, n - 1); }
   function seqOf(n) { return ((n - 1) % PLAN.cycle) + 1; }
@@ -41,7 +49,7 @@
   var GNAME = { base: "基础", eng: "语言与工程", llm: "大模型", app: "应用", rev: "周日复盘" };
   var DIFF = { EASY: "简单", MEDIUM: "中等", HARD: "困难" };
   var KIND = { "new": "新题", redo: "限时重写", again: "重做" };
-  var SLOTS = [{ name: "复习", min: 5 }, { name: "八股", min: 15 }, { name: "算法", min: 20 }, { name: "小点", min: 5 }];
+  var MAX_DAY = 9000;
   function isRev(mod) { return mod.indexOf("复习") === 0; }
   function gc(mod) { return "--gc:" + GCOL[groupOf(mod)]; }
   function modTag(mod) { return '<span class="mod" style="' + gc(mod) + '">' + esc(mod) + "</span>"; }
@@ -57,11 +65,14 @@
     try {
       var o = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
       var out = {};
-      Object.keys(o).forEach(function (k) { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && (o[k] === "full" || o[k] === "min")) out[k] = o[k]; });
+      Object.keys(o).forEach(function (k) { if (validRecord(k,o[k])) out[k] = o[k]; });
       return out;
     } catch (e) { return {}; }
   }
-  function writeLocal(o) { try { localStorage.setItem(LS_KEY, JSON.stringify(o)); } catch (e) {} }
+  function writeLocal(o) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(o)); return true; }
+    catch (e) { throw new Error('此浏览器无法保存，请检查网站存储权限或剩余空间。'); }
+  }
   var RANK = { min: 1, full: 2 };
   function levelOf(iso) {
     var l = readLocal()[iso], r = REPO[iso], a = RANK[l] || 0, b = RANK[r] || 0;
@@ -109,7 +120,8 @@
   // o.tint 按主题上色；o.head 列头用周次（week）还是月份（month）；o.attr 是格子上的跳转属性；o.sel 是正在看的第 N 天。
   function dayGrid(o) {
     var t = todayIso(), start = PLAN.start, end = isoOfN(PLAN.cycle), dates = allDates();
-    if (dates.length && dates[dates.length - 1] > end) end = dates[dates.length - 1];
+    if (o.head === "month" && t > end) end = t;
+    if (o.head === "month" && dates.length && dates[dates.length - 1] > end) end = dates[dates.length - 1];
     var gridStart = addIso(start, -((wdIso(start) + 6) % 7)), gridEnd = addIso(end, (7 - wdIso(end)) % 7);
     var weeks = Math.round((utc(gridEnd) - utc(gridStart)) / DAY + 1) / 7;
     var head = "", cells = "", lastM = -1;
@@ -147,52 +159,58 @@
     if (override) return '<section class="sheet punch"><p class="note">预览模式（?today=' + esc(override) + "），不能打卡。</p></section>";
     if (!isToday) return "";
     var local = readLocal()[iso];
-    var status = lv === 2 ? tick(2, true) + "今天已完整打卡" : lv === 1 ? tick(1, true) + "今天已按最低标准打卡" : "今天还没打卡";
+    var status = lv === 2 ? tick(2, true) + "今天已完整打卡" : lv === 1 ? tick(1, true) + "今天已按最低标准" : "今日待打卡";
     var btns = "";
     if (lv < 2) btns += '<button class="btn primary" type="button" data-act="full">' + (sun ? "完成复盘打卡" : "完成打卡") + "</button>";
-    if (!sun && lv < 1) btns += '<button class="btn" type="button" data-act="min">最低标准打卡</button>';
+    if (!sun && lv < 1) btns += '<button class="btn" type="button" data-act="min">最低标准</button>';
     if (local) btns += '<button class="btn sm" type="button" data-act="undo">撤销今天的打卡</button>';
-    var note = (sun ? "" : "最低标准是复习加八股或算法任意一项，约 " + PLAN.minutes.min + " 分钟。") + "点按钮只保存在这个浏览器里；在聊天里回复「打卡」会同步到仓库，换设备也能看到。";
+    var note = (sun ? "" : "最低标准：复习 + 八股或算法任选一项。") + "网页打卡仅存本机。";
     if (REPO[iso] && !local) note += "这一天的记录已同步到仓库，要撤销请在聊天里说。";
     return '<section class="sheet punch" aria-label="今天的打卡"><div class="punch-row"><p class="punch-state">' + status + '</p><div class="btn-row">' + btns + '</div></div><p class="note">' + note + "</p></section>";
   }
 
-  function ruler() {
-    var at = 0, h = "", label = [];
-    SLOTS.forEach(function (s) { h += '<span style="flex:' + s.min + '"><b>' + at + "</b>" + s.name + "</span>"; label.push(s.name + " " + s.min); at += s.min; });
-    return '<div class="ruler" role="img" aria-label="一节课 ' + at + " 分钟：" + label.join("、") + '">' + h + '<b class="end">' + at + "</b></div>";
+  function tasks(n) {
+    var d = dayOf(n);
+    if (d.type === 'sun') return [['周日复盘', d.sun, PLAN.minutes.sun]];
+    return [
+      ['昨日复习', reviewText(n).replace(/^复习昨天[^：]*：(?:回顾：)?/, ''), 5],
+      ['面试八股 · ' + d.mod, d.bagu, 15],
+      ['算法练习', d.algo.id + '. ' + d.algo.title, 20],
+      ['项目与 AI', d.micro, 5]
+    ];
   }
-
-  function lesson(n) {
-    var d = dayOf(n), rd = roundOf(n), L = lcontent(n);
-    function row(min, title, body) { return '<li><span class="dur">' + min + " 分钟</span><div><h3>" + title + "</h3>" + body + "</div></li>"; }
-    if (d.type === "sun") {
-      return '<ol class="lesson">' + row(PLAN.minutes.sun, "周日复盘", "<p>" + esc(d.sun) + '</p><p class="note">周日不学新内容，只复盘。漏掉的周日不会断开连续打卡。</p>') + "</ol>";
-    }
-    var a = d.algo;
-    var hint = a.kind === "redo" ? "限时重写：不看提示和旧代码，15 分钟内重新写一遍，再对照思路检查有没有遗漏。" : a.kind === "again" ? "重做：口述思路，再独立写一遍。" : "先自己想 10–12 分钟，想不出再看题解。";
-    var tags = '<span class="diff ' + esc(a.diff) + '">' + (DIFF[a.diff] || esc(a.diff)) + "</span>" + kindTag(a) + (a.kind !== "new" && a.solved ? '<span class="kind">你已通过</span>' : "");
-    return ruler() + '<ol class="lesson">' +
-      row(SLOTS[0].min, "复习昨天", "<p>" + esc(reviewText(n)) + "</p>") +
-      row(SLOTS[1].min, "八股" + modTag(d.mod) + (rd > 1 && !isRev(d.mod) ? "<small>复习轮</small>" : ""), '<p class="main">' + esc(d.bagu) + "</p>" + (L && L.bagu ? '<p class="go"><button class="btn sm" type="button" data-act="goto" data-target="learn-bagu">看图解讲解 ↓</button></p>' : "")) +
-      row(SLOTS[2].min, "算法", '<p class="main">' + algoLink(a) + '</p><p class="tags">' + tags + '</p><p class="note">' + hint + '</p><p class="go btn-row"><a class="btn sm" href="' + esc(a.url) + '" target="_blank" rel="noopener">去 leetcode.cn 做题</a>' + (LEARN.algos[a.id] ? '<button class="btn sm" type="button" data-act="goto" data-target="learn-algo">看动图题解 ↓</button>' : "") + "</p>") +
-      row(SLOTS[3].min, "小点<small>大模型、Agent、项目追问</small>", "<p>" + esc(d.micro) + "</p>" + (L && L.micro ? '<p class="go"><button class="btn sm" type="button" data-act="goto" data-target="learn-micro">看讲解 ↓</button></p>' : "")) +
-      "</ol>";
+  function detail(n, i) {
+    var d = dayOf(n), item = tasks(n)[i], L = lcontent(n) || {}, body = '';
+    if (d.type === 'sun') body = sundayBody(n);
+    else if (i === 0) body = '<p>先合上笔记，试着用自己的话讲一遍。再对照昨天的内容，找出一个没讲清楚的地方。</p>' + (n > 1 ? '<a class="btn sm" href="#day/' + (n - 1) + '">查看昨天的任务 ↗</a>' : '');
+    else if (i === 1) body = L.bagu ? baguBody(L.bagu) : '<p>用一个例子解释原理，再说明适用场景和局限。详细讲解待补充。</p>';
+    else if (i === 2) {
+      var a = d.algo;
+      body = '<p class="tags"><span class="diff ' + a.diff + '">' + DIFF[a.diff] + '</span> ' + kindTag(a) + (a.solved ? ' · 已通过' : '') + '</p><p>' + (a.kind === 'redo' ? '先不看旧代码，限时 15 分钟重写，再对照题解。' : '先独立思考 10 分钟，再对照思路和边界条件。') + '</p><a class="btn sm primary" href="' + esc(a.url) + '" target="_blank" rel="noopener">去 LeetCode 做题 ↗</a>' + algoBody(a);
+    } else body = L.micro ? microBody(L.micro) : '<p>试着用一分钟说明做法、取舍和验证方式。详细讲解待补充。</p>';
+    return '<div class="panel-title">' + esc(item[0]) + '<span>' + item[2] + ' 分钟</span></div><article class="lcard"><h2>' + esc(item[1]) + '</h2>' + body + (i < tasks(n).length - 1 ? '<button class="btn sm advance" data-step="' + (i+1) + '">下一项 · ' + esc(tasks(n)[i+1][0]) + ' →</button>' : '') + '</article>';
   }
-
   function viewToday() {
-    var t = todayIso(), tn = nOf(t), pre = tn < 1;
-    var n = state.day != null ? state.day : Math.max(1, tn);
-    var d = dayOf(n), iso = isoOfN(n), rd = roundOf(n), isToday = iso === t, sun = d.type === "sun", M = PLAN.minutes;
-    var st = streaks(t), tot = totals();
-    var sub = md(iso) + " 周" + WD[wdIso(iso)] + (isToday ? "，今天" : "") + "。" + esc(d.mod) + "，" + (sun ? M.sun + " 分钟" : "约 " + M.study + " 分钟") + (rd > 1 ? "，第 " + rd + " 轮（序列第 " + seqOf(n) + " 天）" : "") + "。";
-    var h = '<header class="page-head day-head"><div><h1>第 ' + n + ' 天</h1><p class="lede">' + sub + (pre ? "计划从 " + md(PLAN.start) + " 开始，这里先预览第 1 天。" : "") + '</p></div><dl class="figs">' + fig("连续打卡", st.cur) + fig("累计打卡", tot.total) + "</dl></header>";
-    h += '<div class="daynav"><button class="btn sm" data-act="prev" type="button"' + (n <= 1 ? " disabled" : "") + '>前一天</button><button class="btn sm" data-act="next" type="button">后一天</button>' +
-      (isToday || pre ? "" : '<button class="btn sm primary" data-act="today" type="button">回到今天</button>') +
-      '<span class="jump"><input id="jump" type="number" min="1" inputmode="numeric" placeholder="第几天" aria-label="跳到第几天"><button class="btn sm" data-act="jump" type="button">跳转</button></span></div>';
-    h += punchPanel(n, isToday) + lesson(n) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : "") + learnHtml(n);
-    h += '<h2 class="sec">这一天在 ' + PLAN.cycle + ' 天里的位置</h2><section class="overview" aria-label="' + PLAN.cycle + ' 天总览">' + dayGrid({ tint: true, head: "week", attr: "data-day", sel: n }) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (isToday ? "" : '<li><i class="sel"></i>正在看的这天</li>') + '</ul><div class="overview-act"><span class="note">一列是一周，从周一到周日。点格子打开那一天。</span></div></section>';
+    var t = todayIso(), n = state.day || Math.max(1,nOf(t)), d = dayOf(n), iso = isoOfN(n), isToday = iso === t;
+    var items = tasks(n), active = items.length === 1 ? 0 : state.step;
+    var h = '<header class="desk-head"><div class="day-label"><span class="calendar-icon">' + iso.slice(-2) + '</span><div><h1>' + (isToday ? '今日学习' : '学习计划') + ' <span>第 ' + n + ' 天</span></h1><p>' + iso.slice(0,4) + ' 年 ' + md(iso) + ' · 周' + WD[wdIso(iso)] + ' · ' + d.minutes + ' 分钟' + (roundOf(n)>1 ? ' · 第 '+roundOf(n)+' 轮' : '') + '</p></div></div>';
+    h += '<div class="daynav"><button class="btn sm" data-act="prev" aria-label="前一天" title="前一天"' + (n<=1?' disabled':'') + '>←</button>' + (!isToday ? '<button class="btn sm" data-act="today">今天</button>' : '') + '<button class="btn sm" data-act="next" aria-label="后一天" title="后一天"'+(n>=MAX_DAY?' disabled':'')+'>→</button><span class="jump"><input id="jump" type="number" min="1" max="'+MAX_DAY+'" inputmode="numeric" placeholder="第几天" aria-label="跳到第几天"><button class="btn sm" data-act="jump">跳转</button></span></div></header>';
+    h += '<div class="desk" data-n="'+n+'"><section class="path"><div class="panel-title">学习路径<span>' + items.length + ' 项任务</span></div><ol class="steps">' + items.map(function(x,i){
+      return '<li><button class="step" data-step="'+i+'" aria-controls="reading" aria-pressed="'+(active===i)+'"><span class="step-meta"><b>'+p2(i+1)+'</b>'+esc(x[0])+'<small>'+x[2]+' 分钟</small></span><strong>'+esc(x[1])+'</strong></button></li>';
+    }).join('') + '</ol>' + punchPanel(n,isToday) + (window.NewsTab ? NewsTab.todayCard(iso,isToday) : '') + '</section><section id="reading" aria-label="任务详情" tabindex="-1">'+detail(n,active)+'</section></div>';
+    h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">'+fig('连续打卡',streaks(t).cur)+fig('累计打卡',totals().total)+'</dl></div><section class="overview" aria-label="90 天总览">'+dayGrid({tint:true,head:'week',attr:'data-day',sel:n})+'<ul class="keys">'+groupKeys()+MARK_KEYS+(!isToday?'<li><i class="sel"></i>正在查看</li>':'')+'</ul></section>';
     return h;
+  }
+  function selectStep(index) {
+    var reader = document.getElementById('reading');
+    var n = +reader.closest('.desk').dataset.n;
+    state.step = index;
+    $app.querySelectorAll('.step').forEach(function(b){b.setAttribute('aria-pressed', +b.dataset.step === index);});
+    reader.innerHTML = detail(n,index);
+    reader.scrollTop = 0;
+    if (HAS_SA) { SA.cleanup(); SA.mountAll(reader); }
+    reader.focus({preventScroll:true});
+    if (matchMedia('(max-width: 960px)').matches || reader.getBoundingClientRect().top < 0) reader.scrollIntoView({block:'start'});
   }
 
   /* ---------- 打卡 ---------- */
@@ -201,7 +219,7 @@
     var h = '<header class="page-head"><h1>打卡日历</h1><p class="lede">周日也算一天，漏掉的周日不会断开连续打卡。今天还没打卡不算断。</p></header>';
     h += '<dl class="figs wide">' + fig("当前连续", st.cur) + fig("最长连续", st.best) + fig("累计打卡", tot.total) + fig("其中完整打卡", tot.full) + "</dl>";
     h += '<section class="overview" aria-label="打卡日历">' + dayGrid({ head: "month", attr: "data-day" }) + '<ul class="keys">' + MARK_KEYS + '<li><i class="sun"></i>周日，漏了不断连续</li></ul><div class="overview-act"><span class="note">一列是一周，从周一到周日。点格子打开那一天的任务。</span></div></section>';
-    h += '<h2 class="sec">同步状态</h2><p>仓库记录 <b>' + nr + "</b> 天，本浏览器记录 <b>" + nl + "</b> 天。" + (REPO_OK ? "" : "仓库记录读取失败，刷新页面再试。") + '</p><p class="note">点按钮只保存在这个浏览器里；在聊天里回复「打卡」会同步到仓库，换设备也能看到。</p>';
+    h += '<h2 class="sec">同步状态</h2><p>仓库记录 <b>' + nr + "</b> 天，本浏览器记录 <b>" + nl + "</b> 天。" + (REPO_OK ? "" : "仓库记录读取失败，刷新页面再试。") + '</p><p class="note">网页打卡仅存本机。</p>';
     h += '<details class="fold" id="io-box"><summary>导出或导入本浏览器的打卡</summary><div><p class="note">导出后把这段 JSON 贴到聊天里即可同步到仓库；换浏览器时也可以在这里导入。</p><textarea class="io" id="io" spellcheck="false" aria-label="打卡 JSON"></textarea><div class="btn-row"><button class="btn sm" data-act="export" type="button">导出本地记录</button><button class="btn sm" data-act="copy" type="button">复制</button><button class="btn sm primary" data-act="import" type="button">导入并合并</button></div><p class="ioerr" id="ioerr" role="status"></p></div></details>';
     return h;
   }
@@ -252,7 +270,7 @@
       items.forEach(function (x) {
         var d = x.d, Lb = LEARN.days[d.n] && LEARN.days[d.n].bagu, na = 0;
         if (Lb) Lb.points.forEach(function (p) { na += animIds(p.anim).length; });
-        h += '<li class="p0" data-day="' + d.n + '" style="' + gc(d.mod) + '"><span class="p0-n">' + x.i + '</span><p class="p0-t">' + esc(d.bagu) + '</p><div class="p0-m"><a href="#day/' + d.n + '">第 ' + d.n + " 天</a>，" + md(d.date) + "<br>算法 " + esc(d.algo.id + ". " + d.algo.title) + " " + kindTag(d.algo) + (Lb ? ' <span class="kind">▶ ' + na + " 个动图</span>" : "") + "</div></li>";
+        h += '<li class="p0" data-day="' + d.n + '" style="' + gc(d.mod) + '"><span class="p0-n">' + x.i + '</span><p class="p0-t">' + esc(d.bagu) + '</p><div class="p0-m"><a href="#day/' + d.n + '">第 ' + d.n + " 天</a>，" + md(d.date) + "<br>算法 " + esc(d.algo.id + ". " + d.algo.title) + " " + kindTag(d.algo) + (na ? ' <span class="kind">▶ ' + na + " 个动图</span>" : "") + "</div></li>";
         if (Lb && HAS_SA) h += '<li class="p0-x"><button class="btn sm" type="button" data-act="p0anim" data-n="' + d.n + '" aria-expanded="false">▶ 展开图解</button><div class="p0-anim" id="p0a-' + d.n + '" hidden></div></li>';
       });
       h += "</ol></section>";
@@ -287,7 +305,7 @@
     var L = lcontent(n), d = dayOf(n), c = 0;
     if (L && L.bagu) L.bagu.points.forEach(function (p) { c += animIds(p.anim).length; });
     if (L && L.micro && L.micro.anim) c += animIds(L.micro.anim).length;
-    if (d.type === "study" && LEARN.algos[d.algo.id]) c++;
+    if (d.type === "study" && LEARN.algos[d.algo.id]) c += animIds(LEARN.algos[d.algo.id].anim).length;
     return c;
   }
   function ltable(t) {
@@ -295,35 +313,35 @@
       t.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i === 0 ? "<th>" + c + "</th>" : "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
   function baguBody(B) {
-    var h = '<div class="lone">💡 ' + B.one + "</div>";
+    var h = '<div class="lone">' + B.one + "</div>";
     B.points.forEach(function (pt, i) {
       h += '<div class="kp"><h4><span class="kn">' + (i + 1) + "</span>" + esc(pt.h) + "</h4><ul>" + pt.li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + animHtml(pt.anim) + "</div>";
     });
-    if (B.table) h += '<div class="l-h">📊 对比</div>' + ltable(B.table);
-    if (B.qa && B.qa.length) h += '<div class="l-h">🎤 面试追问（先自己答，再点开）</div><div class="qa">' + B.qa.map(function (x) { return "<details><summary>" + esc(x.q) + "</summary><p>" + x.a + "</p></details>"; }).join("") + "</div>";
-    if (B.pit && B.pit.length) h += '<div class="l-h">⚠️ 易错点</div><ul class="pit">' + B.pit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
-    if (B.terms && B.terms.length) h += '<div class="l-h">📖 本节名词</div><div class="tblwrap"><table class="ltable"><thead><tr><th>名词</th><th>大白话</th></tr></thead><tbody>' + B.terms.map(function (t) { return "<tr><td><b>" + esc(t[0]) + "</b></td><td>" + esc(t[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
+    if (B.table) h += '<div class="l-h">对比</div>' + ltable(B.table);
+    if (B.qa && B.qa.length) h += '<div class="l-h">面试追问（先自己答，再点开）</div><div class="qa">' + B.qa.map(function (x) { return "<details><summary>" + esc(x.q) + "</summary><p>" + x.a + "</p></details>"; }).join("") + "</div>";
+    if (B.pit && B.pit.length) h += '<div class="l-h">易错点</div><ul class="pit">' + B.pit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    if (B.terms && B.terms.length) h += '<div class="l-h">本节名词</div><div class="tblwrap"><table class="ltable"><thead><tr><th>名词</th><th>大白话</th></tr></thead><tbody>' + B.terms.map(function (t) { return "<tr><td><b>" + esc(t[0]) + "</b></td><td>" + esc(t[1]) + "</td></tr>"; }).join("") + "</tbody></table></div>";
     return h;
   }
   function algoBody(a) {
     var A = LEARN.algos[a.id];
     if (!A) return '<p class="note">这道题的图解还在制作中。</p>';
-    var h = '<div class="l-h">🧠 思路</div><ul>' + A.idea.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    var h = '<div class="l-h">思路</div><ul>' + A.idea.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
     h += '<div class="cx">' + A.cx.map(function (x) { return "<span>" + esc(x) + "</span>"; }).join("") + "</div>";
     h += animHtml(A.anim);
-    if (A.pit && A.pit.length) h += '<div class="l-h">⚠️ 易错点</div><ul class="pit">' + A.pit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
+    if (A.pit && A.pit.length) h += '<div class="l-h">易错点</div><ul class="pit">' + A.pit.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
     return h;
   }
   function microBody(M) {
     var h = "";
-    if (M.resume) h += '<div class="lone">🗣️ 这是简历项目的追问，答案要来自你自己的项目。建议按 <b>做法 → 为什么这样做 → 考虑过的替代方案与取舍 → 结果/数据</b> 四步，1 分钟内讲完，再准备一个被追问的细节。</div>';
+    if (M.resume) h += '<div class="lone">这是简历项目的追问，答案要来自你自己的项目。建议按 <b>做法 → 为什么这样做 → 考虑过的替代方案与取舍 → 结果/数据</b> 四步，1 分钟内讲完，再准备一个被追问的细节。</div>';
     if (M.li) h += "<ul>" + M.li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>";
     if (M.table) h += ltable(M.table);
     h += animHtml(M.anim);
     return h;
   }
   function sundayBody(n) {
-    var h = '<div class="lone">🔁 周日只复盘：每个点用自己的话讲 1 句，讲不出来的点开当天动图再看一遍。</div>', any = false;
+    var h = '<div class="lone">周日只复盘：每个点用自己的话讲 1 句，讲不出来的点开当天动图再看一遍。</div>', any = false;
     for (var k = n - 6; k < n; k++) {
       if (k < 1) continue;
       var d = dayOf(k), L = lcontent(k);
@@ -331,7 +349,7 @@
       any = true;
       var anims = [];
       if (L && L.bagu) L.bagu.points.forEach(function (p) { anims = anims.concat(animIds(p.anim)); });
-      if (LEARN.algos[d.algo.id]) anims.push(LEARN.algos[d.algo.id].anim);
+      if (LEARN.algos[d.algo.id]) anims = anims.concat(animIds(LEARN.algos[d.algo.id].anim));
       h += '<div class="kp"><h4><span class="kn">第 ' + k + " 天</span>" + esc(d.bagu) + "</h4>" +
         (L && L.bagu && L.bagu.qa && L.bagu.qa[0] ? '<p style="margin:4px 0">自测：' + esc(L.bagu.qa[0].q) + "</p>" : "") +
         (anims.length && HAS_SA ? '<p class="note" style="margin:2px 0 6px">动图：' + anims.map(function (id) { return esc(SA.title(id)); }).join(" · ") + "</p>" : "") +
@@ -339,33 +357,14 @@
     }
     return any ? h : "";
   }
-  function learnHtml(n) {
-    var d = dayOf(n), L = lcontent(n), h = "";
-    if (d.type === "sun") {
-      var sb = sundayBody(n);
-      if (!sb) return "";
-      return '<h2 class="sec" id="learn">本周复盘清单</h2><div class="learn"><div class="lcard learn-sec" style="--bc:var(--c-micro)">' + sb + "</div></div>";
-    }
-    var A = LEARN.algos[d.algo.id];
-    if (!L && !A) return '<h2 class="sec" id="learn">学习内容</h2><p class="note" style="margin-top:8px">这一天的图解讲解还在制作中（第 1–14 天已完成）。今天先按上面的任务学，题目链接和八股要点都在。</p>';
-    h += '<h2 class="sec" id="learn">学习内容 · 图解</h2><p class="note" style="margin-top:6px">每个知识点配一个可以播放、暂停、单步的动图，滚到它时会自动播放一次。</p><div class="learn">';
-    if (L && L.bagu) h += '<div class="lcard learn-sec" id="learn-bagu" style="--bc:var(--c-bagu)"><h3>' + esc(d.bagu) + " <small>八股 · " + SLOTS[1].min + " 分钟</small></h3>" + baguBody(L.bagu) + "</div>";
-    h += '<div class="lcard learn-sec" id="learn-algo" style="--bc:var(--c-algo)"><h3>' + algoLink(d.algo) + ' <small>' + (d.algo.kind === "redo" ? "限时重写 · " + SLOTS[2].min + " 分钟" : "算法 · " + SLOTS[2].min + " 分钟") + "</small></h3>" +
-      (d.algo.kind === "redo" ? '<p class="note" style="margin:0 0 4px">限时重写：先关掉下面的讲解自己写，写完再对照。</p>' : '<p class="note" style="margin:0 0 4px">先自己想 10 分钟再看动图。</p>') + algoBody(d.algo) + "</div>";
-    if (L && L.micro) h += '<div class="lcard learn-sec" id="learn-micro" style="--bc:var(--c-micro)"><h3>' + esc(d.micro) + " <small>小点 · " + SLOTS[3].min + " 分钟</small></h3>" + microBody(L.micro) + "</div>";
-    h += "</div>" + refsHtml();
-    return h;
-  }
-  function refsHtml() {
-    return '<p class="refs" style="margin-top:14px">参考与致敬（只借鉴交互形式，内容和图均为原创）：' + LEARN.refs.map(function (r) { return '<a href="' + esc(r[1]) + '" target="_blank" rel="noopener">' + esc(r[0]) + "</a>"; }).join(" · ") + "</p>";
-  }
-
-  /* ---------- render & events ---------- */
   var VIEWS = { today: viewToday, checkin: viewCheckin, seq: viewSeq, p0: viewP0, gloss: viewGloss, news: function () { return window.NewsTab ? NewsTab.view(state.news) : '<p class="loading">资讯模块未加载。</p>'; } };
   function render() {
     if (!PLAN) return;
-    if (HAS_SA) SA.cleanup();
+    $app.dataset.view = state.view;
     $app.innerHTML = VIEWS[state.view]();
+    if (HAS_SA) SA.cleanup();
+    var issue = state.news && NEWS.find(function(e){return e.id===state.news;});
+    document.title = (issue ? issue.title : ($app.querySelector('h1') || $app).textContent.slice(0,30)) + ' · 学习计划';
     if (HAS_SA) SA.mountAll($app);
     Array.prototype.forEach.call(document.querySelectorAll("#tabs a"), function (a) {
       var on = a.getAttribute("data-v") === state.view;
@@ -383,10 +382,11 @@
   function route() {
     var m = (location.hash || "#today").slice(1).split("/");
     if (m[0] === "day") m[0] = "today";
-    state.view = VIEWS[m[0]] ? m[0] : "today";
-    state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 ? +m[1] : null;
+    state.step = 1;
+    state.view = Object.prototype.hasOwnProperty.call(VIEWS,m[0]) ? m[0] : "today";
+    state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 && +m[1] <= MAX_DAY ? +m[1] : null;
     state.news = state.view === "news" && m[1] && /^(daily|weekly)-\d{4}-\d{2}-\d{2}$/.test(m[1]) ? m[1] : null;
-    render(); window.scrollTo(0, 0);
+    render(); window.scrollTo({top:0,behavior:"instant"});
   }
   window.addEventListener("hashchange", route);
 
@@ -394,6 +394,8 @@
 
   document.addEventListener("click", function (e) {
     if (e.target.closest("a")) return;
+    var step = e.target.closest('[data-step]');
+    if (step) { selectStep(+step.dataset.step); return; }
     var el = e.target.closest("[data-act],[data-goto],[data-day],[data-mod]");
     if (!el || !PLAN) return;
     if (el.hasAttribute("data-goto")) {
@@ -405,18 +407,27 @@
     var cur = state.day != null ? state.day : Math.max(1, nOf(todayIso()));
     if (act) {
       var t = todayIso();
-      if (act === "goto") { var tg = document.getElementById(el.getAttribute("data-target")); if (tg) tg.scrollIntoView({ block: "start" }); return; }
+
       if (act === "p0anim") { toggleP0(el); return; }
-      if (act === "full" || act === "min") { if (!override) { mark(t, act); render(); } }
-      else if (act === "undo") { undo(t); render(); }
+      if (act === "full" || act === "min" || act === "undo") {
+        if (override) return;
+        if (t !== currentDate) { currentDate = t; render(); return; }
+        try { if (act === 'undo') undo(t); else mark(t,act); }
+        catch (err) { document.querySelector('.punch .note').textContent=err.message; return; }
+        document.querySelector('.punch').outerHTML = punchPanel(cur,true);
+        document.querySelector('.progress-head .figs').innerHTML = fig('连续打卡',streaks(t).cur)+fig('累计打卡',totals().total);
+        document.querySelector('.grid90').outerHTML = dayGrid({tint:true,head:'week',attr:'data-day',sel:cur});
+      }
       else if (act === "prev") go("today", Math.max(1, cur - 1));
       else if (act === "next") go("today", cur + 1);
       else if (act === "today") { state.day = null; go("today"); if (location.hash === "#today") render(); }
-      else if (act === "jump") { var v = parseInt(document.getElementById("jump").value, 10); if (v >= 1) go("today", v); }
+      else if (act === "jump") { var v = parseInt(document.getElementById("jump").value, 10); if (document.getElementById("jump").reportValidity() && v >= 1 && v <= MAX_DAY) go("today", v); }
       else if (act === "export") { document.getElementById("io").value = JSON.stringify({ note: "本浏览器的打卡记录", days: Object.keys(readLocal()).sort().map(function (k) { return { date: k, level: readLocal()[k] }; }) }, null, 1); say(""); }
       else if (act === "copy") {
         var ta = document.getElementById("io"); if (!ta.value) document.querySelector('[data-act="export"]').click();
-        ta.select(); try { navigator.clipboard.writeText(ta.value); say("已复制", true); } catch (x) { document.execCommand && document.execCommand("copy"); }
+        ta.select();
+        if (navigator.clipboard) navigator.clipboard.writeText(ta.value).then(function(){say('已复制',true);},function(){say('复制失败，请手动复制选中的内容。');});
+        else say('请手动复制选中的内容。');
       } else if (act === "import") doImport();
       return;
     }
@@ -447,7 +458,7 @@
       if (!Array.isArray(arr)) throw new Error("需要 {\"days\":[{\"date\":\"YYYY-MM-DD\",\"level\":\"full|min\"}]}");
       var loc = readLocal(), n = 0;
       arr.forEach(function (x) {
-        if (!x || !/^\d{4}-\d{2}-\d{2}$/.test(x.date) || !RANK[x.level]) throw new Error("无效记录：" + JSON.stringify(x));
+        if (!x || !validRecord(x.date, x.level)) throw new Error("无效记录：" + JSON.stringify(x));
         if (!loc[x.date] || RANK[x.level] > RANK[loc[x.date]]) { loc[x.date] = x.level; n++; }
       });
       writeLocal(loc); render();
@@ -456,13 +467,40 @@
     } catch (x) { say("导入失败：" + x.message); }
   }
 
-  document.getElementById("theme-btn").addEventListener("click", function () {
-    var cur = document.documentElement.getAttribute("data-theme");
-    var sysDark = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
-    var next = (cur || (sysDark ? "dark" : "light")) === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", next);
-    try { localStorage.setItem("studyplan.theme", next); } catch (e) {}
+  var collapse = document.getElementById('collapse');
+  collapse.onclick = function(){
+    var slim = document.body.classList.toggle('slim');
+    collapse.setAttribute('aria-expanded',String(!slim));
+    collapse.setAttribute('aria-label',slim?'展开侧栏':'折叠侧栏');
+  };
+  function appearance(mode) {
+    if (mode === 'dark' || mode === 'light') document.documentElement.dataset.theme = mode;
+    else { mode='auto'; document.documentElement.removeAttribute('data-theme'); }
+    document.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed',b.dataset.mode===mode); });
+  }
+  appearance(document.documentElement.dataset.theme);
+  document.querySelector('.appearance').onclick = function(e){
+    var b = e.target.closest('[data-mode]'); if(!b) return;
+    appearance(b.dataset.mode);
+    try { if(b.dataset.mode==='auto') localStorage.removeItem('studyplan.theme'); else localStorage.setItem('studyplan.theme',b.dataset.mode); } catch(e) {}
+  };
+  window.addEventListener('storage',function(e){
+    if (e.key==='studyplan.theme') appearance(e.newValue);
+    if (e.key===LS_KEY && state.view!=='news') render();
   });
+  function rollover(){
+    if (!override && PLAN && todayIso() !== currentDate) {
+      currentDate = todayIso();
+      if (state.view === 'today' && !state.day) state.step=1;
+      if (['today','checkin','seq'].includes(state.view)) render();
+      j('data/news.json').then(function(r){
+        NEWS = r.editions; if (window.NewsTab) NewsTab.init(NEWS);
+        if (state.view==='today' || (state.view==='news' && !state.news)) render();
+      }).catch(function(){});
+    }
+  }
+  setInterval(rollover,60000);
+  document.addEventListener('visibilitychange',rollover);
 
   /* ---------- boot ---------- */
   function j(url) { return fetch(url + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
@@ -474,7 +512,7 @@
     PLAN = r[0];
     NEWS = (r[2] && r[2].editions) || [];
     if (window.NewsTab) NewsTab.init(NEWS, function () { return state; });
-    (r[1].days || []).forEach(function (x) { if (x && x.date && RANK[x.level] && (RANK[x.level] > (RANK[REPO[x.date]] || 0))) REPO[x.date] = x.level; });
+    (r[1].days || []).forEach(function (x) { if (x && validRecord(x.date,x.level) && (RANK[x.level] > (RANK[REPO[x.date]] || 0))) REPO[x.date] = x.level; });
     route();
   }).catch(function (e) { $app.innerHTML = '<p class="loading">加载失败：' + esc(e.message) + "。刷新页面再试。</p>"; });
 })();

@@ -25,7 +25,7 @@
       '<span class="nw-meta"><span class="nw-kind ' + e.kind + '">' + kindName(e.kind) + '</span><time datetime="' + esc(e.date) + '">' + esc(when(e)) + "</time>" +
       (latest ? '<span class="nw-new">最新</span>' : "") + "</span>" +
       '<span class="nw-title">' + esc(e.title) + "</span>" +
-      (e.learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(e.learn) + "</span>" : (e.kind === "weekly" ? '<span class="nw-learn">回顾本周「AI每日一学」· AI Infra 链路全景图</span>' : "")) +
+      (e.learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(e.learn) + "</span>" : (e.kind === "weekly" ? '<span class="nw-learn">本周 AI 每日一学回顾</span>' : "")) +
       (e.summary ? '<span class="nw-sum">' + esc(e.summary) + "</span>" : "") +
       "</a></li>";
   }
@@ -33,7 +33,7 @@
   function archive() {
     var d = byKind("daily"), w = byKind("weekly");
     var h = '<header class="page-head"><h1>每日资讯</h1><p class="lede">每天一期日报（AI、科技、政治、人文、游戏）加一节「AI每日一学」，每周一一期周报。共 ' + d.length + " 期日报、" + w.length + ' 期周报，最新的排在最前。点一期在本页阅读。</p></header>';
-    if (!EDS.length) return h + '<p class="loading">暂时没有资讯。</p>';
+    if (!EDS.length) return h + '<p class="loading">没有读到资讯，请刷新重试。</p>';
     h += '<div class="nw-latest">';
     if (d[0]) h += '<a class="nw-hero" href="#news/' + esc(d[0].id) + '"><span class="nw-meta"><span class="nw-kind daily">最新日报</span><time>' + esc(when(d[0])) + '</time></span><b>' + esc(d[0].title) + "</b>" + (d[0].learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(d[0].learn) + "</span>" : "") + "</a>";
     if (w[0]) h += '<a class="nw-hero" href="#news/' + esc(w[0].id) + '"><span class="nw-meta"><span class="nw-kind weekly">最新周报</span><time>' + esc(when(w[0])) + '</time></span><b>' + esc(w[0].title) + '</b><span class="nw-learn">回顾本周「AI每日一学」</span></a>';
@@ -53,6 +53,7 @@
   }
 
   function applyFilter(root) {
+    Array.prototype.forEach.call(root.querySelectorAll('.nw-hero'), function (el) { el.hidden = filter !== 'all' && !el.querySelector('.'+filter); });
     Array.prototype.forEach.call(root.querySelectorAll(".nw-item"), function (li) { li.hidden = filter !== "all" && li.getAttribute("data-kind") !== filter; });
     Array.prototype.forEach.call(root.querySelectorAll(".nw-month"), function (s) { s.hidden = !s.querySelector(".nw-item:not([hidden])"); });
     Array.prototype.forEach.call(root.querySelectorAll(".nw-f"), function (b) { var on = b.getAttribute("data-nwf") === filter; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
@@ -104,14 +105,16 @@
   function fit(f) {
     try {
       var doc = f.contentDocument; if (!doc || !doc.body) return;
-      var hgt = Math.max(doc.body.scrollHeight, doc.documentElement.scrollHeight);
+      var hgt = Math.ceil(doc.body.getBoundingClientRect().height);
       if (hgt > 0) f.style.height = (hgt + 2) + "px";
     } catch (e) {}
   }
   function mountReader() {
     var f = document.getElementById("nw-iframe");
     if (!f) return;
-    f.addEventListener("load", function () {
+    function attach() {
+      if (!f.contentDocument || !f.contentDocument.querySelector(".news-wrap") || f._attached === f.contentDocument) return;
+      f._attached = f.contentDocument;
       syncTheme(f); fit(f);
       try {
         var m = f.contentWindow.location.pathname.match(/\/((?:daily|weekly)-\d{4}-\d{2}-\d{2})\.html$/);
@@ -124,15 +127,21 @@
         if (ro) new ro(function () { fit(f); }).observe(f.contentDocument.body);
         // 目录锚点：在 iframe 内滚动，而不是让外层页面跳转
         f.contentDocument.addEventListener("click", function (ev) {
-          var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+          var link = ev.target.closest('a[href]');
+          if (!link || link.target || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+          var issue = link.getAttribute('href').match(/^((?:daily|weekly)-\d{4}-\d{2}-\d{2})\.html$/);
+          if (issue && find(issue[1])) { ev.preventDefault(); location.hash='news/'+issue[1]; return; }
+          var a = link.matches('a[href^="#"]') && link;
           if (!a) return;
           var id = decodeURIComponent(a.getAttribute("href").slice(1));
           var t = id && f.contentDocument.getElementById(id);
-          if (t) { ev.preventDefault(); t.scrollIntoView({ block: "start" }); }
+          if (t) { ev.preventDefault(); window.scrollBy(0, f.getBoundingClientRect().top + t.getBoundingClientRect().top - 68); }
         });
       } catch (e) {}
       setTimeout(function () { fit(f); }, 300);
-    });
+    }
+    f.addEventListener('load',attach);
+    attach();
   }
 
   /* ---------- 今天页的入口 ---------- */
@@ -144,7 +153,7 @@
     if (e) { label = (isToday ? "今日资讯" : "这一天的资讯"); target = e; }
     else if (isToday && d[0]) { label = "最新一期资讯"; target = d[0]; }
     else return "";
-    return '<a class="nw-today" href="#news/' + esc(target.id) + '"><span class="nw-today-k">📰 ' + label + '</span><span class="nw-today-t">' + esc(target.title) + "</span>" +
+    return '<a class="nw-today" href="#news/' + esc(target.id) + '"><span class="nw-today-k">' + label + '</span><span class="nw-today-t">' + esc(target.title) + "</span>" +
       (target.learn ? '<span class="nw-learn">AI 每日一学 · ' + esc(target.learn) + "</span>" : "") + '<span class="nw-today-go">阅读 →</span></a>';
   }
 

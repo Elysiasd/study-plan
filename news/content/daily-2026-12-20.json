@@ -1,0 +1,110 @@
+{
+  "title": "先改提示词，还是直接微调？",
+  "summary": "12 月 20 日精选：模型优化实验、电子阅读器与一年的日落。用两组样本看尾延迟。",
+  "learn": "尾延迟 P95",
+  "stories": [
+    {
+      "category": "人工智能",
+      "title": "Google Research 探索自动选择优化路线",
+      "text": "据 MarkTechPost，实验系统 Model Specializer 能在提示词优化和监督微调之间选择路线，并审核评估指标。验证这类工具，关键是留出它从未用于调参的测试样本。",
+      "date": "2026-12-20",
+      "url": "https://www.marktechpost.com/2026/12/19/oogle-research-model-specializer-agentic-llm-fine-tuning/",
+      "source": "MarkTechPost"
+    },
+    {
+      "category": "科技",
+      "title": "小屏阅读器也会令人分心",
+      "text": "TechCrunch 试用了 Xteink X4 Classic，肯定其便携性，但指出应用商店也会吸引注意力。专注阅读取决于设备提供哪些入口，不仅取决于屏幕大小。",
+      "date": "2026-12-20",
+      "url": "https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free/",
+      "source": "TechCrunch"
+    },
+    {
+      "category": "政治",
+      "title": "为平等发声的人，动力从哪里来？",
+      "text": "联合国新闻以 Marcela de Jesús Natalia 为主角，把公共议题落到个人经历上。她将同理心视为自己推动公平和包容的动力。",
+      "date": "2026-12-20",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169026",
+      "source": "联合国新闻"
+    },
+    {
+      "category": "人文",
+      "title": "在一张图里看加州一整年的日落",
+      "text": "NASA 的每日天文图把不同季节的日落并置。先找地平线上落日最偏北和最偏南的位置，再看看中间各个月份的间距是否相同。",
+      "date": "2026-12-20",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-20-solstice-a-year-of-california-sunsets/",
+      "source": "NASA"
+    },
+    {
+      "category": "游戏",
+      "title": "《英雄联盟》的 ARAM Mayhem 为什么吸引人？",
+      "text": "PC Gamer 把目光放在这个变体模式的热度上。与其只看一场对局的胜负，不妨观察随机强化如何让同一位英雄在两场比赛里产生不同玩法。",
+      "date": "2026-12-20",
+      "url": "https://www.pcgamer.com/games/moba/dang-league-of-legends-players-sure-do-love-aram-mayehm/",
+      "source": "PC Gamer"
+    }
+  ],
+  "lesson": {
+    "heading": "尾延迟 P95",
+    "intro": "把 20 条请求从快到慢排好。这里用最近秩法：向上取整 20 × 0.95，读第 19 条。不同监控系统的插值口径可能不同。",
+    "unit": "20 条有序请求的耗时（毫秒）",
+    "examples": [
+      {
+        "label": "一次慢请求",
+        "values": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          600
+        ],
+        "result": "第 19 条是 100 ms，最大值是 600 ms。"
+      },
+      {
+        "label": "两次慢请求",
+        "values": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          550,
+          600
+        ],
+        "result": "最大值没变，但第 19 条升到 550 ms。"
+      }
+    ],
+    "question": "能把两台机器的 P95 直接求平均吗？",
+    "answer": "不能。两台机器的请求数和分布可能不同。合并原始样本后重算，或者合并边界一致的直方图桶再估算。",
+    "reference": "Prometheus · 直方图与分位数",
+    "url": "https://prometheus.io/docs/practices/histograms/"
+  }
+}

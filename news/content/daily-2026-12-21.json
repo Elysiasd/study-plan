@@ -1,0 +1,74 @@
+{
+  "title": "递归智能体如何拆分长任务？",
+  "summary": "12 月 21 日精选：INTELLECT-4、棒旋星系、芯片出口议案与冰岛纪录片。今天算一算真正达标的请求数。",
+  "learn": "达标吞吐量 Goodput",
+  "stories": [
+    {
+      "category": "人工智能",
+      "title": "Prime Intellect 公布 INTELLECT-4",
+      "text": "该团队介绍了一个采用混合专家架构的开放权重模型，训练时便引入递归调用。主任务可以把子问题交给独立上下文处理，再取回结果。评估时要把这些调用的时间也算进去。",
+      "date": "2026-12-21",
+      "url": "https://www.primeintellect.ai/blog/intellect-4",
+      "source": "Prime Intellect"
+    },
+    {
+      "category": "科技",
+      "title": "NGC 1365 的旋臂从哪里开始？",
+      "text": "NASA 的每日天文图展示了棒旋星系 NGC 1365。沿着中心的亮棒向两端看，再追踪向外弯曲的旋臂，便能理解“棒旋”这个名字。",
+      "date": "2026-12-21",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-21-ngc-1365-the-great-barred-spiral-galaxy/",
+      "source": "NASA"
+    },
+    {
+      "category": "政治",
+      "title": "美国参议院通过新的芯片出口管制议案",
+      "text": "据 TechCrunch 报道，议案在参议院过关，仍需关注众议院后续审议。现阶段不能把这一步等同于新限制已经生效。",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "source": "TechCrunch"
+    },
+    {
+      "category": "人文",
+      "title": "护理员镜头里的雷克雅未克养老院",
+      "text": "Variety 评介纪录片《The Ground Beneath Our Feet》。导演 Yrsa Roca Fannberg 也是片中养老院的护理员，两年的拍摄让照料者与被照料者的日常关系成为叙事中心。",
+      "date": "2026-12-21",
+      "url": "https://variety.com/2026/film/reviews/the-ground-beneath-our-feet-review-1236973287/",
+      "source": "Variety"
+    },
+    {
+      "category": "游戏",
+      "title": "把拼词速度变成即时战略资源",
+      "text": "PC Gamer 介绍了《Towers of Babble》的体验：拼出的词能伤害敌人。熟悉的词汇量在实时压力下变成另一种资源，长词和快速出手之间产生了取舍。",
+      "date": "2026-12-21",
+      "url": "https://www.pcgamer.com/games/towers-of-babble-impressions-2026/",
+      "source": "PC Gamer"
+    }
+  ],
+  "lesson": {
+    "heading": "达标吞吐量 Goodput",
+    "intro": "两组测试各跑 10 秒，要求首字不超过 500 ms，且每条请求的 TPOT 不超过 50 ms。这里只统计同时满足两项且成功完成的请求，除以测试时长。",
+    "unit": "完成请求数、其中达标数（条）",
+    "examples": [
+      {
+        "label": "常规并发",
+        "values": [
+          80,
+          75
+        ],
+        "result": "吞吐 8 条/秒，达标 7.5 条/秒。"
+      },
+      {
+        "label": "提高并发",
+        "values": [
+          110,
+          66
+        ],
+        "result": "吞吐升至 11 条/秒，达标量反而降至 6.6 条/秒。"
+      }
+    ],
+    "question": "两个指标各有 95% 的请求达标，同时达标的比例一定是 95% 吗？",
+    "answer": "不一定。两组不达标请求若完全不重叠，同时达标的只有 90%。需要按同一个请求 ID 联合判断。",
+    "reference": "DistServe 论文",
+    "url": "https://arxiv.org/abs/2401.09670"
+  }
+}

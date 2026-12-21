@@ -1,0 +1,78 @@
+{
+  "title": "实时语音模型如何一边交谈，一边等工具返回？",
+  "summary": "12 月 19 日精选：语音前台与后台任务、土卫六探测、游戏改编。今天看生成中途的停顿。",
+  "learn": "逐词延迟与 TPOT",
+  "stories": [
+    {
+      "category": "人工智能",
+      "title": "Meta 推出 Muse Realtime Voice",
+      "text": "据 MarkTechPost，这个语音到语音模型可在后台智能体处理任务时继续与人交谈。系统需要区分一句即时回应和真正的执行结果，避免把“正在查”说成“已查到”。",
+      "date": "2026-12-19",
+      "url": "https://www.marktechpost.com/2026/12/18/meta-muse-realtime-voice-speech-to-speech/",
+      "source": "MarkTechPost"
+    },
+    {
+      "category": "科技",
+      "title": "NASA 为“蜻蜓号”装上测量元素的仪器",
+      "text": "NASA 披露，伽马射线和中子光谱仪已于 11 月下旬完成集成。旋翼飞行器仍在地球上组装，未来的探测目标是土星的卫星泰坦。",
+      "date": "2026-12-19",
+      "url": "https://science.nasa.gov/directorates/smd/nasas-dragonfly-gears-up-to-probe-titan-element-by-element/",
+      "source": "NASA"
+    },
+    {
+      "category": "政治",
+      "title": "EFF 要求让用户选择是否使用 AI 搜索",
+      "text": "数字权利组织 EFF 呼吁 Google 开放关闭 AI 功能的选项，还推出浏览器扩展，帮助用户移除 Google 和 Bing 搜索里的生成式摘要。",
+      "date": "2026-12-19",
+      "url": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/",
+      "source": "TechCrunch"
+    },
+    {
+      "category": "人文",
+      "title": "当影像不能自证，谁来承担核实成本？",
+      "text": "联合国新闻梳理了伪造视频和冒名发言的案例。伪造者只需做出一段貌似可信的片段，被冒名者却可能需要寻找原始记录、证人和传播时间线。",
+      "date": "2026-12-19",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169022",
+      "source": "联合国新闻"
+    },
+    {
+      "category": "游戏",
+      "title": "《光环》拍电影，《魔兽》开发电视剧",
+      "text": "Xbox 与 Skydance 扩大合作，分别为两个系列开发不同长度的叙事作品。公告说的是开发计划，尚不能据此推断上映时间。",
+      "date": "2026-12-19",
+      "url": "https://news.xbox.com/en-us/2026/12/18/expanding-the-worlds-of-halo-and-warcraft-with-skydance/",
+      "source": "Xbox Wire"
+    }
+  ],
+  "lesson": {
+    "heading": "逐词延迟与 TPOT",
+    "intro": "假设每次只收到一个 token。5 个 token 之间只有 4 段间隔；首字之后的总耗时除以 4，就是这条请求的平均每输出 token 耗时。",
+    "unit": "相邻输出的 4 段间隔（毫秒）",
+    "examples": [
+      {
+        "label": "均匀输出",
+        "values": [
+          50,
+          50,
+          50,
+          50
+        ],
+        "result": "200 ÷ 4 = 50 ms。四次等待一样长。"
+      },
+      {
+        "label": "中途停顿",
+        "values": [
+          10,
+          10,
+          170,
+          10
+        ],
+        "result": "均值仍是 50 ms，但最长的一段达 170 ms。平均值掩盖了卡顿。"
+      }
+    ],
+    "question": "只输出 1 个 token 怎么算？",
+    "answer": "没有相邻间隔，单次 TPOT 应标为不适用，不能把首字等待当成生成间隔。",
+    "reference": "NVIDIA · LLM 性能指标",
+    "url": "https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html"
+  }
+}

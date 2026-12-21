@@ -1,12 +1,26 @@
 # 维护说明
 
-站点没有构建步骤：`index.html` + `assets/` + `data/*.json`，推送到 `main` 后 GitHub Pages 约 1 分钟内更新。
-本仓库不使用 GitHub Actions（令牌没有 workflow 权限）；Pages 来源是 `main` 分支根目录，带 `.nojekyll`。
+GitHub Pages 从 `main` 根目录发布。主站是静态文件，资讯有构建步骤。以下命令从仓库根目录执行。
+
+## 日常维护（北京时间）
+
+1. 核对 Git 远端及工作区，干净时才快进同步。检查 `data/news.json`，从上次更新后第一期开始补缺，不重复覆盖。禁止根据日期自动填写打卡。
+2. 每日新增 `news/content/daily-YYYY-MM-DD.json`，参考 `daily-2026-12-21.json`。选取最近约 24 小时的 AI、科技、政治、人文和游戏资讯；补历史日期时用当时已发表的来源。逐项查证，优先第一手来源，注明按北京时间换算的报道日期和原文链接，区分事实与评论。查不到就明确留缺，不编造。配一节不同主题的 AI 每日一学、可切换示例和自测。模板见 `news/build/Brief.tsx`，不用 Canvas。
+3. 周一另加上周一日期命名的 `weekly-YYYY-MM-DD.json`，总结上一完整自然周，review 按日期链接七期日报。旧版 TSX 仍可构建，不能与 JSON 同名。
+4. 查看 `data/plan.json`，保持未来七天学习讲解、算法和动图有覆盖。仅在必要时改脚本；若更新了主站 JS 或 CSS，记得更新 `index.html` 对应资源版本。
+5. 首次或依赖变化运行 `npm ci --prefix news --no-audit --no-fund`，之后运行：
+
+```bash
+npm run build --prefix news
+node scripts/verify-site.mjs "$(TZ=Asia/Shanghai date +%F)"
+git diff --check
+```
+
+6. 检查首页、日报、周报、动图、窄屏与深色模式。只提交已核对的源文件、`data/news.json`、`news/editions` 与 `news/assets/js` 的对应变化，检查隐私后正常推送 `main`，不强推。核对 Pages 构建的 commit、线上清单与新一期正文。未上线不要报告已发布。
 
 ## 记录打卡（用户在聊天里说「打卡」时）
 
 ```bash
-cd /workspace/study-plan-site
 scripts/checkin.sh DATE LEVEL [--no-push]
 ```
 
@@ -22,7 +36,7 @@ scripts/checkin.sh 2026-12-09 min        # 补记 12-09 最低标准
 scripts/checkin.sh 2026-12-09 none       # 撤销 12-09
 ```
 
-脚本会：`git pull --rebase` → 更新 `data/checkins.json` → 镜像到 `/workspace/study/checkins.json` → `git commit` → `git push origin main`。
+脚本会：`git pull --rebase` → 更新 `data/checkins.json` → 可选镜像到 `CHECKIN_MIRROR` 指定的文件 → `git commit` → `git push origin main`。
 成功输出 `pushed: DATE LEVEL`；没有变化输出 `nothing changed`。`--no-push` 只提交不推送（测试用）。
 
 用户从网页「导出」贴来的 JSON（`{"days":[{"date","level"}]}`）：逐条对每个日期运行一次 `checkin.sh` 即可。
@@ -37,11 +51,10 @@ scripts/checkin.sh 2026-12-09 none       # 撤销 12-09
 2. 运行：
 
 ```bash
-cd /workspace/study-plan-site
 git pull --rebase origin main
 node scripts/extract-plan.mjs "<SRC>"      # 生成 data/plan.json
 node scripts/verify-plan.mjs               # 90 天、日期、星期、链接校验，必须输出 OK
-git add -A && git commit -m "plan: refresh from canvas" && git push origin main
+git add data/plan.json && git commit -m "plan: refresh from canvas" && git push origin main
 ```
 
 3. 若报 `data/lc-slugs.json 缺少题号 N`：在该文件里补一条 `"N": {"slug": "...", "title": "中文题名", "diff": "EASY|MEDIUM|HARD", "solved": false}`（slug 即 leetcode.cn 题目网址里的名字），再重新运行。已做过的题 `solved: true`（来源：`/workspace/study/leetcode-solved.md`）。
@@ -62,9 +75,9 @@ python3 -m http.server 8765      # 然后打开 http://localhost:8765/
 grep -rniE "[0-9]{11}|@[a-z0-9.-]+\.[a-z]{2,}" . --exclude-dir=.git
 ```
 
-## 学习内容与动图（第 1–14 天已完成）
+## 学习内容与动图
 
-每天页面 `#day/N`（旧链接 `#today/N` 仍可用）在任务卡片下面显示「学习内容 · 图解」。数据和代码分开放：
+每天页面 `#day/N`（旧链接 `#today/N` 仍可用）选择任务后在右侧或下方显示对应讲解。数据和代码分开放：
 
 | 文件 | 内容 |
 | --- | --- |
@@ -77,7 +90,7 @@ grep -rniE "[0-9]{11}|@[a-z0-9.-]+\.[a-z]{2,}" . --exclude-dir=.git
 
 1. 在 `anims-*.js` 里 `SA.def("新id", { title, build() { return [{cap, svg, line?, vars?}] } })`，或者时序图直接写 `seq: { lanes, steps }`（参考 `tcp-3way`）。
 2. 在 `learn.js` 的 `days` 里按计划的序列天数加一项，`points[].anim` 填动图 id（可以是数组）；算法在 `algos` 里按题号加。
-3. 本地预览：`python3 -m http.server 8765`，打开 `http://localhost:8765/#day/N`；用 `/workspace/study-plan-shot-tool/alldays.mjs` 检查每天的动图数量和控制台错误。
+3. 本地预览：`python3 -m http.server 8765`，打开 `http://localhost:8765/#day/N`；用 `node scripts/verify-site.mjs` 校验动图注册和帧生成，并检查浏览器控制台错误。
 4. 八股 tab 会自动给有内容的知识点加「展开图解」，90 天列表会显示动图数量。
 
 简历相关的小点（BootAgent、评测框架、透明网关）只放答题框架和通用知识，不写项目细节。
@@ -98,13 +111,12 @@ grep -rniE "[0-9]{11}|@[a-z0-9.-]+\.[a-z]{2,}" . --exclude-dir=.git
 | `data/news.json` | 期列表（标题、摘要、「AI每日一学」主题），「资讯」标签读取它 |
 | `assets/news-tab.js` | 「资讯」标签的归档、筛选、阅读框，以及今天页的入口 |
 
-### 加入新一期
+### 旧版 Canvas 导入（仅维护历史格式时使用）
 
 1. 用 `ReadCanvas` 读取那一期的 Canvas，并写入文件（`write_to_file: true`），记下路径 `<SRC>`。
 2. 运行：
 
 ```bash
-cd /workspace/study-plan-site
 scripts/add-news.sh daily 2026-12-12 "<SRC>"          # 日报，日期与标题一致
 scripts/add-news.sh weekly 2026-12-07 "<SRC>"         # 周报，日期用那一周的周一
 ```

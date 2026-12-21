@@ -3,13 +3,17 @@
 90 天、每天约 45 分钟（周日 10 分钟）、只抓 P0 的学习计划站点。纯静态，部署在 GitHub Pages。
 
 - 线上：https://elysiasd.github.io/study-plan/
-- 页面：今天（自动按北京时间选第 N 天）· 打卡日历 · 90 天序列（可按周筛选）· P0 八股 · 名词讲解表
+- 页面：今天（自动按北京时间选第 N 天）· 打卡日历 · 90 天序列（按周分组）· P0 八股 · 名词讲解表 · 每日资讯与周报
 
 ## 结构
 
 ```
 index.html              单页应用入口
-assets/style.css        样式（亮/暗自动适配，手机优先）
+assets/style.css        基础样式、图解与动图
+assets/desk.css         学习工作区与导航（浅色、深色、跟随系统）
+news/content/           日报、周报源文件（JSON 及历史 TSX）
+news/build/             静态生成与互动模板
+scripts/verify-site.mjs  站点校验，可传北京时间日期检查更新缺口
 assets/app.js           渲染、打卡、导入导出
 data/plan.json          90 天计划（由计划页源码生成）
 data/checkins.json      打卡记录（由 scripts/checkin.sh 维护）
@@ -26,4 +30,4 @@ PUBLISH.md              维护说明
 - 在聊天里回复「打卡」：由助手运行 `scripts/checkin.sh` 写入 `data/checkins.json` 并推送，换设备也能看到。
 - 页面会把仓库记录和本浏览器记录合并显示；「导出 / 导入」可在浏览器之间搬运本地记录。
 
-站点是公开的：只放计划、刷题清单和打卡日历，不含任何联系方式。
+站点是公开的：只放学习内容、公开资讯和经确认的打卡记录，不含任何联系方式。
