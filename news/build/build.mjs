@@ -5,6 +5,7 @@
 // Adapted from the daily-news site build: same kit (news/build/kit.tsx), but pages use the study-plan
 // notebook header/tabs and follow the study site's theme key "studyplan.theme".
 import { build } from "esbuild";
+import "../../assets/terms.js";
 import fs from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
@@ -58,8 +59,8 @@ fs.mkdirSync(TMP, { recursive: true });
 fs.rmSync(P("assets", "js"), { recursive: true, force: true });
 const common = {
   absWorkingDir: ROOT,
-  bundle: true, jsx: "automatic", loader: { ".tsx": "tsx" }, logLevel: "warning",
-  alias: { "grok/canvas": P("build", "kit.tsx") },
+  bundle: true, jsx: "automatic", jsxImportSource:"study", loader: { ".tsx": "tsx" }, logLevel: "warning",
+  alias: { "study/jsx-runtime": P("build","terms-runtime.js"), "grok/canvas": P("build", "kit.tsx") },
   define: { "process.env.NODE_ENV": '"production"' },
   nodePaths: [P("node_modules")],
 };
@@ -147,6 +148,7 @@ ${THEME_BOOT}
 <link rel="icon" href="${ICON}">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/news.css">
+<link rel="stylesheet" href="../../assets/lookup.css?v=1">
 </head>
 <body class="news-edition">
 ${mast()}
@@ -158,6 +160,8 @@ ${body}
   </div>
 </footer>
 <script>${THEME_JS}</script>
+<script src="../../assets/terms.js?v=1"></script>
+<script src="../../assets/lookup.js?v=1"></script>
 ${script || ""}
 </body>
 </html>`;
@@ -168,9 +172,7 @@ for (const f of fs.readdirSync(P("editions"))) if (f.endsWith(".html")) fs.unlin
 
 function editionPage(e) {
   const html = ssr.render(e.id);
-  const version = e.file.endsWith(".json")
-    ? "?v=" + createHash("sha256").update(fs.readFileSync(P("assets", "js", `${e.id}.js`))).digest("hex").slice(0,12)
-    : "";
+  const version = "?v=" + createHash("sha256").update(fs.readFileSync(P("assets", "js", `${e.id}.js`))).digest("hex").slice(0,12);
   const same = editions.filter((x) => x.kind === e.kind);
   const i = same.findIndex((x) => x.id === e.id);
   const newer = same[i - 1], older = same[i + 1];

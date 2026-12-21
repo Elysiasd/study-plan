@@ -336,16 +336,16 @@
   /* ---------- 名词 ---------- */
   function glossMatch() {
     var q = state.q.trim().toLowerCase();
-    return PLAN.glossary.filter(function (g) { return !q || (g.term + g.plain + g.where).toLowerCase().indexOf(q) >= 0; });
+    return PLAN.glossary.filter(function (g) { return !q || ([g.term,g.aliases,g.full,g.plain,g.example,g.where].join(" ")).toLowerCase().indexOf(q) >= 0; });
   }
   function glossRows(rows) {
     if (!rows.length) return '<tr><td colspan="3" class="muted">没有匹配的名词。试试英文缩写，或者更短的关键词。</td></tr>';
     return rows.map(function (g) { return "<tr><td>" + esc(g.term) + "</td><td>" + esc(g.plain) + "</td><td>" + esc(g.where) + "</td></tr>"; }).join("");
   }
   function viewGloss() {
-    var h = '<header class="page-head"><h1>专业名词讲解表</h1><p class="lede">每个名词一句大白话，共 ' + PLAN.glossary.length + " 条。</p></header>";
+    var h = '<header class="page-head"><h1>专业名词讲解表</h1><p class="lede">悬停虚线词查看释义，点击固定。可搜索中文、缩写和英文全称。共 ' + PLAN.glossary.length + " 条。</p></header>";
     h += '<input class="search" id="gq" type="search" placeholder="搜索名词，例如 MVCC" value="' + esc(state.q) + '" aria-label="搜索名词">';
-    h += '<table class="gloss"><thead><tr><th scope="col">名词</th><th scope="col">大白话</th><th scope="col">出现在</th></tr></thead><tbody id="gbody">' + glossRows(glossMatch()) + "</tbody></table>";
+    h += '<table class="gloss"><thead><tr><th scope="col">名词</th><th scope="col">释义</th><th scope="col">主题</th></tr></thead><tbody id="gbody">' + glossRows(glossMatch()) + "</tbody></table>";
     return h;
   }
 
@@ -579,6 +579,12 @@
     j("data/news.json").catch(function () { return { editions: [] }; }),
   ]).then(function (r) {
     PLAN = r[0];
+    if (window.StudyTerms) {
+      // The generated plan also lists combined terms such as “MQA / GQA”.
+      // Give each concept its own row, keeping plan-specific vocabulary.
+      const local = PLAN.glossary.filter(g=>!StudyTerms.lookup(g.term) && !g.term.includes(' / '));
+      PLAN.glossary = StudyTerms.entries.concat(local);
+    }
     NEWS = (r[2] && r[2].editions) || [];
     if (window.NewsTab) NewsTab.init(NEWS, function () { return state; });
     (r[1].days || []).forEach(function (x) { if (x && validRecord(x.date,x.level) && (RANK[x.level] > (RANK[REPO[x.date]] || 0))) REPO[x.date] = x.level; });

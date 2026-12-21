@@ -4,6 +4,25 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import "./verify-plan.mjs";
+import "../assets/terms.js";
+const terms = globalThis.StudyTerms;
+const matched = (text) => {
+  const found = [];
+  terms.split(text, (entry) => found.push(entry.term));
+  return found;
+};
+for (const entry of terms.entries) {
+  assert.ok(entry.plain && entry.full && entry.example, entry.term);
+  if (entry.url) assert.equal(new URL(entry.url).protocol, "https:");
+  for (const name of entry.aliases.split(",")) {
+    assert.equal(terms.lookup(name), entry, `ambiguous term: ${name}`);
+    assert.deepEqual(matched(name), [entry.term], `unmatched alias: ${name}`);
+  }
+}
+assert.deepEqual(
+  matched("HTTP/2、KV  Cache、B+树、ReAct、React、SELECT、Golang、BootAgent"),
+  ["HTTP/2", "KV Cache", "B+ 树", "ReAct", "Go"],
+);
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const read = (file) => fs.readFileSync(file, "utf8");
 const { editions } = JSON.parse(read("data/news.json"));
@@ -14,6 +33,14 @@ assert.equal(byId.size, editions.length, "duplicate issue");
 for (const e of editions) {
   const html = read(e.href);
   assert.ok(html.includes(`../assets/js/${e.id}.js`), e.id);
+  assert.ok(
+    html.includes("assets/lookup.js") && html.includes("assets/terms.js"),
+    e.id,
+  );
+  if (e.learn)
+    assert.ok(matched(e.learn).length, `Add a term for ${e.learn} (${e.id})`);
+  for (const [, name] of html.matchAll(/data-term="([^"]+)"/g))
+    assert.ok(terms.lookup(name), name);
   assert.ok(fs.statSync(`news/assets/js/${e.id}.js`).size > 0);
   assert.ok(e.title && e.summary && (e.kind === "weekly" || e.learn), e.id);
   const source = ["json", "tsx"].filter((ext) =>
@@ -42,6 +69,7 @@ for (const file of read("index.html").matchAll(
 }
 const { LEARN, SA } = ctx;
 for (const d of days.filter((d) => d.type === "study")) {
+  assert.ok(matched(d.bagu).length, `No term for day ${d.n}`);
   const lesson = LEARN.days[d.n],
     algo = LEARN.algos[d.algo.id];
   if (cutoff && d.date <= cutoff)
@@ -57,5 +85,7 @@ console.log(
   editions.length,
   "editions;",
   Object.keys(SA.reg).length,
-  "animations",
+  "animations;",
+  terms.entries.length,
+  "terms",
 );

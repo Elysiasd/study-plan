@@ -10,6 +10,8 @@ GitHub Pages 从 `main` 根目录发布。主站是静态文件，资讯有构�
    每日新增 `news/content/daily-YYYY-MM-DD.json`，参考 `daily-2026-12-21.json`。选取最近约 24 小时的 AI、科技、政治、人文和游戏资讯；补历史日期时用当时已发表的来源。逐项查证，优先第一手来源，`date` 记录所链原文标注的发布日期（精确时间可换算北京时间，只有日期则沿用原文），`updatedAt` 填本站实际更新的北京时间，格式 YYYY-MM-DDTHH:mm+08:00。区分事件、首次公开和转述的时间，不把新转载当新发布。重要事件附 `related: {source,url}` 作交叉引用，可用 `detail` 说明背景和证据边界。区分事实与评论。查不到就明确留缺，不编造。配一节不同主题的 AI 每日一学、可切换示例和自测。模板见 `news/build/Brief.tsx`，不用 Canvas。
 3. 周一另加上周一日期命名的 `weekly-YYYY-MM-DD.json`，总结上一完整自然周，review 按日期链接七期日报。旧版 TSX 仍可构建，不能与 JSON 同名。
 4. 查看 `data/plan.json`，保持未来七天学习讲解、算法和动图有覆盖。仅在必要时改脚本；若更新了主站 JS 或 CSS，记得更新 `index.html` 对应资源版本。
+   **术语查词**：新增课程、日报和周报时，核对技术名词，特别是“每日一学”标题与正文缩写。编辑 `assets/terms.js`，每条含规范名和别名（英文逗号分隔）、全称、准确定义、具体例子和参考链接键；没有可靠链接时用 `-`，不要编造引用或用同形缩写覆盖已有词。英文短词注意大小写。主站由 `assets/lookup.js` 标注，资讯由 `news/build/terms-runtime.js` 统一生成服务端和客户端标记，不手改生成物。改词库时同步更新 `index.html` 和 `news/build/build.mjs` 的 `terms.js` 版本号，重建后测试悬停、点击固定、触屏和 Escape。
+
 5. 首次或依赖变化运行 `npm ci --prefix news --no-audit --no-fund`，之后运行：
 
 ```bash
