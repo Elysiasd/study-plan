@@ -1,0 +1,162 @@
+{
+  "title": "Claude 5.6 发布，OpenAI 通过 Voyager 向合作方提供 GPT-Ada",
+  "summary": "12 月 22 日早报 · 7 条 AI 动态，另有美国芯片法案后续、奥德赛号最后传回的火星影像和年度国内词。每日一学：切换上下文长度，算清三种注意力结构的显存差距。",
+  "learn": "GQA 与 KV Cache 显存估算",
+  "stories": [
+    {
+      "category": "人工智能",
+      "title": "Claude 两款模型升至 5.6，Sonnet 成为免费版默认选择",
+      "text": "Anthropic 于 12 月 21 日发布 Opus 5.6 和 Sonnet 5.6。前者侧重复杂编程、密集图表和空间推理，后者接替免费版的默认模型。两款模型的每词元价格均沿用各自 5.5 版本的定价。",
+      "date": "2026-12-21",
+      "source": "Anthropic 公告",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "detail": "新功能 3D Builds 允许用文字描述物件，再按反馈修改三维模型。评估这种能力时，不妨先让它画出带孔的支架，再只改孔距，看其他尺寸是否保持不变。",
+      "related": {
+        "source": "TechCrunch · 发布报道",
+        "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "OpenAI 推出 Voyager，首个合作模型是 GPT-Ada",
+      "text": "Voyager 面向有具体难题的企业和研究组织。合作方可以与 OpenAI 一起试用仍在开发的能力。首批项目涉及芯片设计和软件优化，这次公告并不代表 GPT-Ada 已向所有用户开放。",
+      "date": "2026-12-21",
+      "source": "OpenAI · Voyager",
+      "url": "https://openai.com/index/voyager",
+      "related": {
+        "source": "TechCrunch · 合作范围",
+        "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "两篇预印本记录 GPT-Ada 如何参与物理研究",
+      "text": "一组研究者用它辅助构建描述宇宙加速膨胀的理论模型，另一组探索如何在粒子模拟中抑制不需要的额外粒子。两项工作都还处于预印本阶段。前者提出数学上可研究的模型，并没有用观测证实我们的宇宙就是这样运行的。",
+      "date": "2026-12-21",
+      "source": "OpenAI · 研究说明及论文链接",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "related": {
+        "source": "Voyager 项目介绍",
+        "url": "https://openai.com/index/voyager"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "Google 把 Antigravity 带到手机：合上电脑后，哪些任务还能跑？",
+      "text": "Google 发布 Android 和 iOS 原生应用。选远程智能体时，构建在 Google 托管的隔离环境中运行，合上笔记本也能继续。选远程控制时，计算仍在配对的工作站上，手机负责看进度、审查代码差异和确认操作。",
+      "date": "2026-12-22",
+      "source": "Google Antigravity",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "related": {
+        "source": "IT 之家 · 移动端功能介绍",
+        "url": "https://www.ithome.com/1/045/434.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "腾讯混元开放 Hy4.1 flash 公测申请",
+      "text": "腾讯混元 21 日开放这款轻量模型的公测申请，申请者可通过 WorkBuddy 分批体验。腾讯称，它在办公任务上以约十二分之一的成本略胜 Hy4。这个数字来自厂商对特定任务的比较，并非所有任务的独立实测，也不是对外公布的 API 折扣。",
+      "date": "2026-12-21",
+      "source": "IT 之家",
+      "url": "https://www.ithome.com/1/045/233.htm",
+      "related": {
+        "source": "AIbase · 公测范围",
+        "url": "https://www.aibase.com/zh/news/33023"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "当同事也是智能体：Anthropic 修订 Claude 行为准则",
+      "text": "新版准则单列多智能体协作。另一个智能体声称获得授权时，执行方仍需判断请求是否合规；对于可能造成破坏的操作，尤其要谨慎。准则描述的是训练目标，不能替代应用侧的权限检查与审批记录。",
+      "date": "2026-12-21",
+      "source": "Anthropic · 准则修订说明",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "related": {
+        "source": "IT 之家 · 中文报道",
+        "url": "https://www.ithome.com/1/045/443.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "OpenAI 公布 GPT-6.2 Cyber，按 Daybreak 资格分层开放",
+      "text": "OpenAI 将这款安全研究模型先提供给部分经过审核的 Daybreak Red 客户。Blue 层的变化是邀请更多个人和机构测试特定通用模型。两组客户获得的模型和权限不同，不能将公告理解为向公众全面开放。",
+      "date": "2026-12-21",
+      "source": "OpenAI · Daybreak 公告",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "related": {
+        "source": "TechCrunch · 准入范围",
+        "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "NASA 公开火星奥德赛号最后传回的影像",
+      "text": "其中一幅黑白影像同时拍到了盖尔陨石坑边缘和夏普山，正是好奇号长期探索的区域，但没有拍到火星车所在的位置。影像摄于轨道器 11 月 6 日进入安全模式前，任务在 12 月 7 日结束，12 月 21 日公布的是影像。",
+      "date": "2026-12-21",
+      "source": "NASA 喷气推进实验室",
+      "url": "https://www.nasa.gov/missions/odyssey/nasa-odysseys-final-images-of-mars-show-cratered-landscape/",
+      "related": {
+        "source": "The Verge · 任务回顾",
+        "url": "https://www.theverge.com/tech/1060449/nasa-mars-odyssey-orbiter-final-images-mission-ended"
+      }
+    },
+    {
+      "category": "政治",
+      "title": "美国芯片出口法案通过众议院，进入总统审议阶段",
+      "text": "昨天报道的是参议院通过。新的进展是美国众议院以 331 票赞成、0 票反对通过一揽子法案，涉及先进芯片销售审查、位置追踪和制造设备出口。两家媒体报道时仍待总统签署，不能把国会表决当成新规则已经生效。",
+      "date": "2026-12-22",
+      "source": "NPR",
+      "url": "https://www.npr.org/2026/12/21/nx-s1-6087207/congress-nvidia-china-export-control-bill",
+      "related": {
+        "source": "The Verge · 表决与三项法案",
+        "url": "https://www.theverge.com/policy/1060680/congress-chip-export-controls-nvidia"
+      }
+    },
+    {
+      "category": "人文",
+      "title": "“词元”入选 2026 年度国内词",
+      "text": "“汉语盘点 2026”于 12 月 21 日在北京揭晓年度字词，国内字是“智”，国内词是“词元”，国际词是“人工智能治理”。词元是模型切分文本后处理的单位，同一句话换一个分词器，计数就可能不同。",
+      "date": "2026-12-21",
+      "source": "IT 之家转述新华社",
+      "url": "https://www.ithome.com/1/044/925.htm"
+    },
+    {
+      "category": "游戏",
+      "title": "Xbox 年度回顾：游戏还在更新，玩家先从云端开玩",
+      "text": "Xbox 团队在官方播客里回顾了今年的主机功能。支持云游戏的作品在本地下载或更新时可以先串流游玩，下载在后台继续。团队还展示了主页分组和搜索改动。这是对全年更新的回顾，并非当天一次性上线。",
+      "date": "2026-12-22",
+      "source": "Xbox Wire · 播客文字稿",
+      "url": "https://news.xbox.com/en-us/2026/12/21/2026-xbox-console-experience-wrap-up-official-xbox-podcast/"
+    }
+  ],
+  "lesson": {
+    "heading": "GQA 与 KV Cache 显存估算",
+    "intro": "为什么查询头都为 32 的两款模型，长对话能容纳的并发数却差很多？只算一条序列的历史键和值：字节数 = 2 × 层数 × 词元数 × KV 头数 × 每头维度 × 每元素字节数。开头的 2 代表 K 和 V。下面固定 32 层、每头 128 维、FP16 每元素 2 字节，比较 32、8、1 个 KV 头。",
+    "unit": "从左到右：MHA、GQA、MQA 的缓存占用（MiB）",
+    "examples": [
+      {
+        "label": "4,096 词元",
+        "values": [
+          2048,
+          512,
+          64
+        ],
+        "result": "8 个 KV 头的 GQA 占 512 MiB，是 32 个 KV 头的 MHA 的四分之一。每四个查询头共享一组键和值。"
+      },
+      {
+        "label": "8,192 词元",
+        "values": [
+          4096,
+          1024,
+          128
+        ],
+        "result": "上下文翻倍，三种方案的缓存量都翻倍。GQA 此时需要 1 GiB，MQA 仅用一个 KV 头，需要 128 MiB。"
+      }
+    ],
+    "question": "有 8 GiB 空闲显存，能保证同时服务 8 条上面的 8,192 词元 GQA 请求吗？",
+    "answer": "不能。8 GiB 只是这 8 条序列的理想 KV 数据量。继续生成还要增加缓存，执行时还需要临时空间，分块分配也可能留有未用位置。应按实际部署测量峰值并留出余量。",
+    "reference": "Ainslie 等 · 分组查询注意力论文",
+    "url": "https://arxiv.org/abs/2305.13245"
+  },
+  "updatedAt": "2026-12-22T09:53+08:00"
+}

@@ -2,6 +2,11 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "voyager": "https://openai.com/index/voyager/",
+  "claude56": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+  "antigravity": "https://antigravity.google/blog/antigravity-mobile/",
+  "unicode": "https://www.unicode.org/reports/tr15/",
+  "daybreak": "https://openai.com/index/introducing-gpt-6-2-cyber/",
   "apache": "https://www.apache.org/licenses/LICENSE-2.0",
   "429": "https://www.rfc-editor.org/rfc/rfc6585.html",
   "agent": "https://www.anthropic.com/engineering/building-effective-agents",
@@ -194,6 +199,9 @@
       ["Git,仓库,Git 仓库", "Git 版本库", "用提交保存文件快照和历史关系。远端版本库可以让多台设备共享同一份已提交内容。", "这里的仓库记录来自网站发布的数据文件，不是浏览器刚写入的本地打卡。", "git"],
     ],
     "系统与并发": [
+      ["Go select", "Go 多路通道选择", "在一组可能的通道操作中选择一个就绪分支执行。如果没有分支就绪，有 default 时执行它，否则等待。", "发送任务时同时等待取消信号，避免接收方退出后生产者一直阻塞。", "chan"],
+      ["panic", "Go 异常中断机制", "中断当前函数的正常执行并沿调用栈执行已登记的延迟调用。如果未在同一 goroutine 中适当恢复，程序会终止。", "向已经关闭的通道发送值会触发 panic，而从它读取不会。", "chan"],
+      ["Unicode 规范化,Unicode 归一化", "Unicode normalization", "按规定形式把等价字符序列变成统一表示。规范等价与兼容等价处理的差异不同，不能替代语义判断。", "带重音的字母可能由多个码点组成。统一规范后做匹配，展示和引用仍保留原文。", "unicode"],
       ["操作系统,OS", "Operating system", "管理处理器、内存、文件与设备资源，为应用提供进程、虚拟地址空间和系统调用等抽象。", "运行两个程序时，系统负责安排 CPU 时间并隔离它们的地址空间。", "ostep"],
       ["系统调用,syscall", "System call", "用户程序请求操作系统内核执行受控操作的接口。切换到内核态不一定意味着切换到了另一个线程。", "读取文件时，程序可通过 read 请求内核把指定内容交给用户缓冲区。", "ostep"],
       ["文件描述符,FD", "File descriptor", "进程用来引用打开文件、管道、套接字等 I/O 对象的整数编号。编号由进程自己的描述符表解释。", "两个进程中相同的编号 5 可以代表完全不同的网络连接。", "epoll"],
@@ -275,6 +283,12 @@
       ["STAR", "Situation · Task · Action · Result", "描述经历的四段框架：情境、任务、行动、结果。重点区分团队背景和自己的具体行动。", "先交代延迟问题与目标，再讲如何定位瓶颈，最后给出同口径的前后对照。", "-"],
     ],
     "模型与推理": [
+      ["GPT-Ada,GPT‑Ada", "OpenAI Voyager 合作模型", "OpenAI 在 Voyager 计划中首先提供给合作组织的模型，用于探索复杂工程与研究任务。项目案例不等于开放使用或独立评测。", "芯片设计团队可以用现有的布局约束和验证流程，对比引入模型前后的结果。", "voyager"],
+      ["OpenAI Voyager,Voyager", "OpenAI 企业与研究合作计划", "企业或研究组织带着实际项目与 OpenAI 合作，测试仍在开发的能力并提供反馈。", "通过计划接触到某个实验模型，不代表其他 API 用户可以直接调用它。", "voyager"],
+      ["Claude Opus 5.6,Opus 5.6,Claude Sonnet 5.6,Sonnet 5.6", "Anthropic 的两款 Claude 模型", "Anthropic 同期发布的两个型号。Opus 侧重复杂分析和编程，Sonnet 面向日常批量任务；5.6 是各自的版本号。", "对比两者时，用同一组任务和通过条件，另外记录交付时间和成本。", "claude56"],
+      ["Antigravity,Google Antigravity", "Google 智能体开发工具", "可以分配、查看和审查编程任务。手机端既可连接配对的工作站，也可以管理托管的远程任务。", "手机显示了进度，并不表示编译在手机上执行。先看任务所连的环境。", "antigravity"],
+      ["GPT-6.2 Cyber,Daybreak,Daybreak Red,Daybreak Blue", "OpenAI 安全研究模型与准入计划", "GPT-6.2 Cyber 是面向授权安全研究的模型，Daybreak 是按资格和范围提供相关能力的计划，两者不是同义词。", "加入某一访问层级，不意味着能用全部模型；应按具体授权区分。", "daybreak"],
+      ["MiB,GiB", "Mebibyte · Gibibyte", "二进制容量单位。1 MiB 是 2 的 20 次方字节，1 GiB 是 2 的 30 次方字节。它们不同于十进制 MB 和 GB。", "把 4,096 MiB 除以 1,024，结果是 4 GiB。", "-"],
       ["Transformer", "基于注意力的网络架构", "用注意力在不同位置之间交换信息，再通过前馈网络逐位置变换表示，通常还包括残差连接和归一化。", "生成模型通过因果掩码限制当前位置只能使用当前和之前的信息。", "att"],
       ["自注意力,Self-Attention,Self Attention", "Self-attention", "同一序列产生查询 Q、键 K 和值 V。Q 与 K 的匹配分经归一化后成为权重，再加权汇总 V。", "读到代词时，模型可以综合前面的相关名词。因果注意力不能读取未来位置。", "att"],
       ["注意力,Attention", "Attention mechanism", "根据查询与各个键的匹配程度，为相应的值分配权重，再组合成输出。", "缩放点积注意力用头维度的平方根缩放分数，避免维度增大时分数差异过大。", "att"],

@@ -148,7 +148,7 @@ ${THEME_BOOT}
 <link rel="icon" href="${ICON}">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/news.css">
-<link rel="stylesheet" href="../../assets/lookup.css?v=1">
+<link rel="stylesheet" href="../../assets/lookup.css?v=2">
 </head>
 <body class="news-edition">
 ${mast()}
@@ -160,7 +160,7 @@ ${body}
   </div>
 </footer>
 <script>${THEME_JS}</script>
-<script src="../../assets/terms.js?v=1"></script>
+<script src="../../assets/terms.js?v=2"></script>
 <script src="../../assets/lookup.js?v=1"></script>
 ${script || ""}
 </body>
