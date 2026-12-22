@@ -45,7 +45,7 @@ if(btn)btn.addEventListener("click",function(){var n=cur()==="dark"?"light":"dar
 window.addEventListener("storage",function(e){if(e.key==="studyplan.theme"&&(e.newValue==="dark"||e.newValue==="light"))set(e.newValue)});
 if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener("change",function(e){var t=null;try{t=localStorage.getItem("studyplan.theme")}catch(x){}if(t!=="dark"&&t!=="light")set(e.matches?"dark":"light")});
 })();</script>
-<script src="../../assets/terms.js?v=2"></script>
+<script src="../../assets/terms.js?v=3"></script>
 <script src="../../assets/lookup.js?v=1"></script>
 <script type="module" src="../assets/js/daily-2026-12-17.js?v=ce4ec71ad0b7"></script>
 </body>

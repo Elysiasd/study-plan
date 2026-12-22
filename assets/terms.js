@@ -2,6 +2,12 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "kimi3": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+  "metam": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+  "gaia": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+  "github": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+  "speed": "https://www.anthropic.com/news/piloting-a-speed-limit",
+
   "voyager": "https://openai.com/index/voyager/",
   "claude56": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
   "antigravity": "https://antigravity.google/blog/antigravity-mobile/",
@@ -262,6 +268,10 @@
       ["poll", "I/O 多路复用接口", "把要监听的描述符和事件交给内核，返回后逐项检查哪些描述符已就绪。和 select 相比不使用固定大小的位集合。", "即使只有一个连接就绪，应用通常也要扫描传入数组来找出它。", "-"],
     ],
     "工程与分布式": [
+      ["连通性检查", "Git connectivity check", "检查要引入的提交能否沿引用找到所需的父提交、目录树和文件对象，避免接受缺少依赖对象的历史。", "若一个目录树和既有的完整版本相同，增量检查可以跳过该子树。它并不验证代码能否编译。", "github"],
+      ["数据声化", "Data sonification", "把数据中的变量映射到音高、响度、节奏等听觉属性，使人能用声音感知变化。", "把恒星视差映射为脉冲，可以听出数据差异。这并不是在记录恒星发出的声音。", "gaia"],
+      ["视差", "Parallax", "观察位置改变时，同一个目标相对远处背景的视位置发生变化。天文学中可用周年视差估计附近恒星的距离。", "伸出手指，轮流闭上左右眼。手指相对背景左右移动，就是视差。", "gaia"],
+      ["恒星自行", "Stellar proper motion", "扣除观测者运动造成的周期性视差等影响后，恒星自身运动引起的天球角位置随时间的改变。", "比较多年星图时，恒星位置的长期漂移与每年往复的视差轨迹可以同时存在。", "gaia"],
       ["Apache 2.0,Apache License 2.0", "Apache License, Version 2.0", "一种开源许可证，允许按其条件使用、修改和再分发代码或其他获许可材料。它与 Apache 服务器软件不是同一概念。", "查看模型卡时应核对权重、代码和数据分别使用什么许可，而不是只看项目名称。", "apache"],
       ["namespace,命名空间", "Linux namespace", "让不同进程组看到不同的系统资源视图，比如进程编号、挂载点或网络设备。", "容器里的 PID 1 在宿主机上通常是另一个编号。隔离视图不等于限制内存。", "linux"],
       ["cgroup,cgroups,控制组", "Control groups", "把一组进程的资源使用量纳入统一统计和约束，常控制 CPU、内存和 I/O。", "一组服务可以共享 1 GiB 内存上限，即使组内有多个进程。", "cgroup"],
@@ -283,6 +293,10 @@
       ["STAR", "Situation · Task · Action · Result", "描述经历的四段框架：情境、任务、行动、结果。重点区分团队背景和自己的具体行动。", "先交代延迟问题与目标，再讲如何定位瓶颈，最后给出同口径的前后对照。", "-"],
     ],
     "模型与推理": [
+      ["Kimi K3.2 Flash,K3.2 Flash", "月之暗面 · Flash 系列", "面向高频任务和低延迟应用的多模态模型，可处理文本、图片和视频。产品入口、API 与模型权重是三种不同的使用方式。", "在网页中选到模型，只能说明该产品已提供使用入口，不能由此推断可在本地部署。", "kimi3"],
+      ["模型权重", "Model weights", "训练得到的数值参数。推理时，网络用这些参数把输入逐层变换为输出。权重不等于训练数据或完整服务代码。", "下载一份权重后，通常还需要兼容的模型结构、分词器、推理程序和足够的内存。", "-"],
+      ["分词器", "Tokenizer", "按一组规则和词表把输入切成词元，再映射成模型可处理的编号。不同分词器的切分方式可能不同。", "同一个生僻词可能被拆成多个小片段，因此输入的字符数不一定等于计费的词元数。", "-"],
+      ["递归自我改进", "Recursive self-improvement", "用当前一代模型辅助研发更强的下一代模型，再用下一代继续加速研发的反馈过程。", "判断这种循环是否真的加速，需要看相同时间内研发成果的质量与数量，不能只比较模型调用量。", "speed"],
       ["GPT-Ada,GPT‑Ada", "OpenAI Voyager 合作模型", "OpenAI 在 Voyager 计划中首先提供给合作组织的模型，用于探索复杂工程与研究任务。项目案例不等于开放使用或独立评测。", "芯片设计团队可以用现有的布局约束和验证流程，对比引入模型前后的结果。", "voyager"],
       ["OpenAI Voyager,Voyager", "OpenAI 企业与研究合作计划", "企业或研究组织带着实际项目与 OpenAI 合作，测试仍在开发的能力并提供反馈。", "通过计划接触到某个实验模型，不代表其他 API 用户可以直接调用它。", "voyager"],
       ["Claude Opus 5.6,Opus 5.6,Claude Sonnet 5.6,Sonnet 5.6", "Anthropic 的两款 Claude 模型", "Anthropic 同期发布的两个型号。Opus 侧重复杂分析和编程，Sonnet 面向日常批量任务；5.6 是各自的版本号。", "对比两者时，用同一组任务和通过条件，另外记录交付时间和成本。", "claude56"],
@@ -329,6 +343,7 @@
       ["NOCA", "NVIDIA Open Computer Agent", "研究计算机操作智能体的实验工具，在隔离环境里观察桌面、浏览器和终端操作。", "对照不同权限配置下的审批和操作记录，可以区分模型提出请求与系统实际执行。", "noca"],
     ],
     "检索与智能体": [
+      ["Muse Network", "Meta · 个人智能体协作网络", "不同用户授权自己的助手建立连接，围绕一个共同目标协调行动，同时保留各自独立的上下文和共享偏好。", "只分享可用时段就能协商聚会时间，不必把整份日历交给对方。", "metam"],
       ["召回,候选召回", "Retrieval · 提取候选", "从大规模资料中快速筛出可能相关的有限候选集，供后续排序和生成使用。召回是一个步骤，召回率才是度量它的指标。", "找不到正确年报时先看候选集。如果在筛选财年时就排除了正确资料，后面的精排也无法挽回。", "rag"],
       ["指令微调,指令调优", "Instruction tuning", "用指令和示范输出组成训练样本，使模型更容易根据自然语言要求完成任务。", "同一篇文章分别配上提取实体、生成标题和归纳要点三类任务，模型需要根据不同指令作答。", "rlhf"],
       ["上下文窗口", "Context window", "模型单次处理的上下文容量，一般用词元计量。输入、历史消息和输出需要按具体模型的限制分配空间。", "历史对话太长时，保留当前目标和关键证据并压缩旧记录，可以给新问题留出空间。", "-"],

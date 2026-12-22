@@ -4,11 +4,11 @@
    "id": "daily-2026-12-22",
    "kind": "daily",
    "date": "2026-12-22",
-   "title": "Claude 5.6 发布，OpenAI 通过 Voyager 向合作方提供 GPT-Ada",
-   "summary": "12 月 22 日早报 · 7 条 AI 动态，另有美国芯片法案后续、奥德赛号最后传回的火星影像和年度国内词。每日一学：切换上下文长度，算清三种注意力结构的显存差距。",
+   "title": "Kimi K3.2 Flash 发布，豆包工作同日接入",
+   "summary": "12 月 22 日晚间更新 · 新增 6 条。看 Kimi 哪些能力已经开放、Meta 的助手能互相分享什么，以及 Anthropic 如何衡量 14 天研发限制。保留早间 Claude 5.6、GPT-Ada 报道与 GQA 显存实验。",
    "learn": "GQA 与 KV Cache 显存估算",
    "href": "news/editions/daily-2026-12-22.html",
-   "updatedAt": "2026-12-22T09:53+08:00"
+   "updatedAt": "2026-12-22T20:40+08:00"
   },
   {
    "id": "daily-2026-12-21",

@@ -1,8 +1,47 @@
 {
-  "title": "Claude 5.6 发布，OpenAI 通过 Voyager 向合作方提供 GPT-Ada",
-  "summary": "12 月 22 日早报 · 7 条 AI 动态，另有美国芯片法案后续、奥德赛号最后传回的火星影像和年度国内词。每日一学：切换上下文长度，算清三种注意力结构的显存差距。",
+  "title": "Kimi K3.2 Flash 发布，豆包工作同日接入",
+  "summary": "12 月 22 日晚间更新 · 新增 6 条。看 Kimi 哪些能力已经开放、Meta 的助手能互相分享什么，以及 Anthropic 如何衡量 14 天研发限制。保留早间 Claude 5.6、GPT-Ada 报道与 GQA 显存实验。",
   "learn": "GQA 与 KV Cache 显存估算",
   "stories": [
+    {
+      "category": "人工智能",
+      "title": "Kimi 首款 Flash 模型上线，API 与权重仍需等待",
+      "text": "月之暗面 22 日发布 Kimi K3.2 Flash，提供 100 万词元的上下文窗口，原生支持图片和视频输入。Kimi Work、Kimi Code、网页和手机应用开始分批上线；当晚，豆包工作也宣布接入。官方把 API 和模型权重的开放列为未来几周的计划。",
+      "date": "2026-12-22",
+      "source": "月之暗面 · 技术博客",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "detail": "如何分工？官方举的例子是让 K3.1 Pro 拆解编程任务、审查代码，让 Flash 并行查找相关文件、执行测试。月之暗面也指出，处理更难的任务时，K3.1 Pro 仍然更强。",
+      "related": {
+        "source": "IT 之家 · 豆包工作接入公告报道",
+        "url": "https://www.ithome.com/1/045/910.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "Meta 开放 Muse Network，两个用户的助手可以直接协调日程",
+      "text": "一方发起邀请，另一方接受后，双方的智能体就能为共同计划交换信息。每个人仍单独管理自己的助手和共享范围，也能实时查看助手之间的对话。",
+      "date": "2026-12-22",
+      "source": "Meta · 产品说明",
+      "url": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/",
+      "detail": "例如约晚餐时，可以允许助手分享空闲时段，保留日历里的会议内容。按 Meta 的说明，如果要分享超出这段连接授权范围的细节，默认应先询问本人。",
+      "related": {
+        "source": "The Verge · 多用户协作与共享空间",
+        "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "Anthropic 公布 14 天试验：0.3% 衡量的是用量，不是研发速度",
+      "text": "Anthropic 21 日公布一项从 12 月 3 日起算的内部试验：新模型 Model 8 可用于安全工作，但暂不用于提升下一代模型能力的研究。公司抽样估算，在这 14 天里，Model 8 的计算用量中约 0.3% 直接用于受限任务；上一代 Model 7 在最初 14 天的对应占比约为 12%。",
+      "date": "2026-12-21",
+      "source": "Anthropic · 试验设计与结果",
+      "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+      "detail": "这项比较能说明新模型被用于哪些任务，却不足以推算整个实验室的研发速度。旧模型仍可处理部分工作，跨团队复用的研究成果也难以按使用量归因。",
+      "related": {
+        "source": "IT 之家 · 中文报道",
+        "url": "https://www.ithome.com/1/045/451.htm"
+      }
+    },
     {
       "category": "人工智能",
       "title": "Claude 两款模型升至 5.6，Sonnet 成为免费版默认选择",
@@ -90,6 +129,19 @@
     },
     {
       "category": "科技",
+      "title": "Git 2.98 为大仓库的小改动提供增量检查",
+      "text": "GitHub 在版本解读中介绍了新的连通性检查方式。推送只改动少量文件时，Git 可以比较新旧目录树，跳过对象标识完全一致的子目录，不必把整棵树重新读一遍。",
+      "date": "2026-12-22",
+      "source": "GitHub · 版本解读",
+      "url": "https://blog.github.com/open-source/git/highlights-from-git-2-98/",
+      "detail": "增量方式要逐个检查传入的提交，提交很多时反而可能更慢。完整检查仍是默认值。版本从 2.56.1 跳到 2.98 是为了提醒工具维护者准备迎接 3.0，并非中间漏发了四十多个版本。",
+      "related": {
+        "source": "Git 项目 · 2.98 发布说明",
+        "url": "https://github.com/git/git/blob/v2.98.0/Documentation/RelNotes/2.98.0.adoc"
+      }
+    },
+    {
+      "category": "科技",
       "title": "NASA 公开火星奥德赛号最后传回的影像",
       "text": "其中一幅黑白影像同时拍到了盖尔陨石坑边缘和夏普山，正是好奇号长期探索的区域，但没有拍到火星车所在的位置。影像摄于轨道器 11 月 6 日进入安全模式前，任务在 12 月 7 日结束，12 月 21 日公布的是影像。",
       "date": "2026-12-21",
@@ -114,11 +166,33 @@
     },
     {
       "category": "人文",
+      "title": "如果把 8,000 颗恒星的运动谱成音乐，你会听到什么？",
+      "text": "NASA 今天的天文图用盖亚任务在 2014 至 2020 年间的观测，展示 8,000 颗恒星的视位置变化。画面把微小的运动放大了十万倍以上。最亮的 100 颗星还被配上声音：缓慢的脉冲表示视差，和弦的响度对应恒星自行。",
+      "date": "2026-12-22",
+      "source": "NASA · 观看并收听原作",
+      "url": "https://science.nasa.gov/image-article/apod-2026-december-22-stars-dance-and-sing-with-gaia/",
+      "detail": "这是数据声化，不是从太空录到的声音。看画面时可以试着分辨两种运动：恒星沿自身轨道移动，以及观测者绕太阳运行造成的周期性视位置变化。"
+    },
+    {
+      "category": "人文",
       "title": "“词元”入选 2026 年度国内词",
       "text": "“汉语盘点 2026”于 12 月 21 日在北京揭晓年度字词，国内字是“智”，国内词是“词元”，国际词是“人工智能治理”。词元是模型切分文本后处理的单位，同一句话换一个分词器，计数就可能不同。",
       "date": "2026-12-21",
       "source": "IT 之家转述新华社",
       "url": "https://www.ithome.com/1/044/925.htm"
+    },
+    {
+      "category": "游戏",
+      "title": "把一只木鸭咬开后，里面应该是什么样？",
+      "text": "OpenAI 在 21 日发布的开发记录里介绍了两款 GPT-Ada 参与制作的游戏原型。《CRITTERZ》把动画素材改造成可探索的场景；《Bite Size Town》则让玩家从一把小订书机开始，一边啃物件一边长大。",
+      "date": "2026-12-21",
+      "source": "OpenAI · 游戏开发记录",
+      "url": "https://openai.com/index/next-generation-game-development/",
+      "detail": "在第二款游戏里，木鸭破碎前看不见的切面也要有形状和纹理。团队把木鸭拆成 16 个大块和 37 个小碎片，测试不同尺度的破坏效果。文中两周的开发周期对应小团队的原型试验，不是完整商业游戏的交付周期。",
+      "related": {
+        "source": "Voyager · 合作案例",
+        "url": "https://openai.com/index/voyager/"
+      }
     },
     {
       "category": "游戏",
@@ -158,5 +232,5 @@
     "reference": "Ainslie 等 · 分组查询注意力论文",
     "url": "https://arxiv.org/abs/2305.13245"
   },
-  "updatedAt": "2026-12-22T09:53+08:00"
+  "updatedAt": "2026-12-22T20:40+08:00"
 }
