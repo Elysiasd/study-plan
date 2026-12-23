@@ -1,4 +1,4 @@
-// 第四周：Go 语义示意图与两道算法的逐步执行。
+// 第四周：Go 语义示意图与算法的逐步执行。
 (function () {
   "use strict";
   const { g, text, box, line } = SA.H;
@@ -237,6 +237,147 @@
         p = p ? next[p] : b;
         q = q ? next[q] : a;
       }
+      return frames;
+    },
+  });
+  SA.def("go-cancel-tree", {
+    title: "取消一个分支，会影响谁？",
+    w: 420,
+    h: 210,
+    dt: 2450,
+    build() {
+      const links = [
+        [210, 46, 115, 84],
+        [210, 46, 305, 84],
+        [115, 116, 115, 158],
+      ];
+      const nodes = [
+        ["请求", 210, 30],
+        ["检索", 115, 100],
+        ["日志", 305, 100],
+        ["查库", 115, 174],
+      ];
+      return [
+        [[], "从请求上下文派生检索和日志分支。查库又从检索分支派生。"],
+        [
+          [1, 3],
+          "单独取消检索，查库也收到取消信号。请求本身与日志分支不受影响。",
+        ],
+        [
+          [0, 1, 2, 3],
+          "再取消根请求，日志分支也收到取消信号。先前取消的分支不会重新启动。",
+        ],
+        [
+          [0, 1, 2, 3],
+          "橙色只代表上下文已取消。若工作代码不检查信号，实际执行仍可能继续。",
+        ],
+      ].map(([cancelled, cap]) => ({
+        cap,
+        svg:
+          g("edges", 0, 0, links.map((x) => line(...x, "ln c-ink")).join("")) +
+          nodes
+            .map(([name, x, y], i) =>
+              cell(
+                "ctx" + i,
+                x,
+                y,
+                name + " · " + (cancelled.includes(i) ? "已取消" : "有效"),
+                cancelled.includes(i) ? "f-o" : "f-a",
+                138,
+              ),
+            )
+            .join("") +
+          label("legend", 299, 174, "信号沿父子关系向下传递"),
+      }));
+    },
+  });
+
+  SA.def("lc543", {
+    title: "二叉树直径：向上返回高度，沿途更新直径",
+    w: 420,
+    h: 249,
+    dt: 2100,
+    code: [
+      "def diameterOfBinaryTree(root):",
+      "    best = 0",
+      "    def height(node):",
+      "        nonlocal best",
+      "        if not node: return 0",
+      "        l = height(node.left)",
+      "        r = height(node.right)",
+      "        best = max(best, l + r)",
+      "        return 1 + max(l, r)",
+      "    height(root)",
+      "    return best",
+    ],
+    build() {
+      // The longest path (6–4–2–5–7) deliberately does not include root 1.
+      const tree = { 1: [2], 2: [4, 5], 4: [6], 5: [null, 7] },
+        xy = {
+          1: [255, 28],
+          2: [190, 82],
+          4: [113, 136],
+          5: [268, 136],
+          6: [54, 190],
+          7: [328, 190],
+        };
+      const frames = [],
+        heights = {};
+      let best = 0;
+      function snap(id, cap, code, vars) {
+        let svg = g(
+          "edges",
+          0,
+          0,
+          Object.entries(tree)
+            .map(([parent, kids]) =>
+              kids
+                .filter(Boolean)
+                .map((child) => line(...xy[parent], ...xy[child], "ln c-ink"))
+                .join(""),
+            )
+            .join(""),
+        );
+        for (const [node, [x, y]] of Object.entries(xy)) {
+          svg += cell(
+            "node" + node,
+            x,
+            y,
+            node,
+            +node === id ? "f-o" : heights[node] ? "f-g" : "f-mut",
+            38,
+          );
+          if (heights[node])
+            svg += label("h" + node, x + 40, y, "h=" + heights[node]);
+        }
+        svg += label("result", 210, 232, "当前最长路径：" + best + " 条边");
+        frames.push({ svg, cap, line: code, vars });
+      }
+      function height(id) {
+        if (!id) return 0;
+        const [left, right] = tree[id] || [];
+        const l = height(left),
+          r = height(right);
+        best = Math.max(best, l + r);
+        heights[id] = 1 + Math.max(l, r);
+        snap(
+          id,
+          `节点 ${id}：经过它的候选长度为 ${l} + ${r} = ${l + r} 条边；向父节点返回高度 ${heights[id]}。`,
+          [8, 9],
+          { l, r, best },
+        );
+        return heights[id];
+      }
+      snap(null, "先访问孩子，再回到父节点。空树高度为 0，叶子高度为 1。", 2, {
+        best,
+      });
+      height(1);
+      snap(
+        null,
+        "经过根节点 1 最长只有 3 条边。真正的直径是 6 → 4 → 2 → 5 → 7，共 4 条边。",
+        11,
+        { best },
+      );
       return frames;
     },
   });

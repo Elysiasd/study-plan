@@ -1,6 +1,16 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-23",
+   "kind": "daily",
+   "date": "2026-12-23",
+   "title": "OpenAI 披露至少 41 次暂停输出，上海公布词元补贴办法",
+   "summary": "12 月 23 日午报 · 哪些情况会触发模型暂停？GitHub 如何让助手少犯重复错误？另看旅行者 1 号恢复通信的过程，动手试试混合检索如何改变排名。",
+   "learn": "混合检索与 RRF",
+   "href": "news/editions/daily-2026-12-23.html",
+   "updatedAt": "2026-12-23T13:57+08:00"
+  },
+  {
    "id": "daily-2026-12-22",
    "kind": "daily",
    "date": "2026-12-22",

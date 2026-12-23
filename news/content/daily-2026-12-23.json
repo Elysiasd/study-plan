@@ -1,0 +1,155 @@
+{
+  "title": "OpenAI 披露至少 41 次暂停输出，上海公布词元补贴办法",
+  "summary": "12 月 23 日午报 · 哪些情况会触发模型暂停？GitHub 如何让助手少犯重复错误？另看旅行者 1 号恢复通信的过程，动手试试混合检索如何改变排名。",
+  "learn": "混合检索与 RRF",
+  "stories": [
+    {
+      "category": "人工智能",
+      "title": "OpenAI 披露至少 41 次暂停输出，33 次缘于监控或其他控制失效",
+      "text": "OpenAI 在 12 月 22 日的更新中回顾了 9 至 11 月的主要前沿强化学习和后训练任务。公司记录到至少 41 次暂停模型输出，其中 33 次源于监控或其他控制措施失效，另外 8 次涉及 7 项模型行为调查。不能把暂停次数当成模型失控的次数。",
+      "date": "2026-12-22",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "source": "OpenAI · 安全论证更新",
+      "detail": "一份同步公布的删节版安全论证说明了停止条件：在代号 IM2 的那次训练中，最高级别告警如果未获授权人员确认可以继续，须在 30 分钟内自动暂停模型输出。监控系统无法确认自身正常工作时也要停止输出。这份材料讨论的是 IM2 训练任务，不是 EIM1 的最终调查报告。",
+      "related": {
+        "source": "原始文件 · IM2 强化学习安全论证（PDF）",
+        "url": "https://cdn.openai.com/pdf/b3c67671-2ae4-4106-bb8d-2ede5fc5b389/im2-reinforcement-learning-safety-case.pdf"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "上海公布初创微型企业词元补贴办法，区分每月和累计上限",
+      "text": "上海市政府办公厅 23 日公布政策解读，提出依托 OPC 社区，通过市级平台给符合条件的初创微型企业发放词元补贴。每月基础额度最高 5,000 元，每家企业累计最高 5 万元。",
+      "date": "2026-12-23",
+      "url": "https://www.shanghai.gov.cn/wzjd/20261223/341d97cee5394d2fa93bb7235572850a.html",
+      "source": "上海市政府办公厅 · 政策解读",
+      "detail": "这里的 OPC 特指以 AI 驱动经营的初创微型企业。补贴通过平台按使用情况发放，并非面向所有个人用户的现金补助。配套安排还包括线上技能库和工具调用额度。",
+      "related": {
+        "source": "IT 之家 · 上海配套措施报道",
+        "url": "https://www.ithome.com/1/046/096.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "GitHub 的数据助手如何从一次次查错表中吸取教训？",
+      "text": "GitHub 公开了内部数据助手 Qubot 的两套定时任务。夜间任务从人工写过且成功执行的查询中筛选样本，把只差日期或行数限制的查询合并，再为查询补写一段业务说明。下次提问时，助手可以按意图找例子。",
+      "date": "2026-12-23",
+      "url": "https://blog.github.com/ai-and-ml/github-copilot/qubot-season-two-how-githubs-in-house-analytics-agent-learned-to-dream/",
+      "source": "GitHub Engineering",
+      "detail": "每周，另一项任务复查失败、重试和用户纠正，核对问题是否仍存在，再提 PR 交给人审。例如，同一张表的错误路径每次都能被助手临时修正，反而使问题难以察觉。合并多次记录后，团队改的是数据目录，不是模型权重。"
+    },
+    {
+      "category": "人工智能",
+      "title": "金融服务版 ChatGPT 更新搜索索引，重点处理跨期公告和脚注",
+      "text": "OpenAI 为金融服务版接入 GPT-6.3 Astra，并把一部分文档处理移到用户检索之前。新版本还增加了公司筛选工具、LSEG 的市场一致预期和 Grata 的非上市企业数据。",
+      "date": "2026-12-23",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "source": "OpenAI · 金融服务版更新",
+      "detail": "官方用一个假设案例解释为什么要查脚注：年报写着次年有 8 亿美元债务到期，后续季报却披露其中 5 亿美元已延期。只找最相关的年报段落，可能错过改变结论的较新文件。",
+      "related": {
+        "source": "AIbase · 中文报道",
+        "url": "https://www.aibase.com/zh/news/33058"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "Devin 扩展到 iPhone 和 iPad，手机负责审查，云端继续运行",
+      "text": "Cognition 的编程智能体 Devin 结束了 iOS 端的候补测试。用户可以在手机上发起任务、接收需要确认的通知、审查并合并 PR。应用关闭后，代码仍在云端环境中运行。",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "source": "TechCrunch · 移动端发布报道",
+      "detail": "拿到通知时值得先看两件事：这次改动具体涉及哪些文件，测试实际覆盖了什么。移动端可以批准操作，并不意味着测试已经替人检查了所有业务条件。",
+      "related": {
+        "source": "App Store · Cognition 的应用说明",
+        "url": "https://apps.apple.com/us/app/devin/id6803634474"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "Martel 如何把照片里看不到的街区补成可编辑的三维场景？",
+      "text": "量子位 23 日介绍了 World Labs 的 Martel 技术报告。给定一张图片，模型先构建大范围布局，再补小区域的几何和外观。研究团队展示了跨越 80 米的场景，还能通过俯视地图修改部分布局。",
+      "date": "2026-12-23",
+      "url": "https://www.ithome.com/1/046/182.htm",
+      "source": "量子位 · IT 之家转载",
+      "detail": "从同一张照片出发，建筑背面可能有多种合理形态。Martel 要让同一世界在视角切换后保持一致，并不意味着它能还原现实中没有拍到的部分。今天更新的是中文解读，不把它当作当天首次发布。",
+      "related": {
+        "source": "World Labs · Martel 技术报告（PDF）",
+        "url": "https://wlt-ai-cdn.art/martel/assets/tech-report/261221/martel.pdf"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "旅行者 1 号恢复传回科学数据，修复参考了 45 年前的记录",
+      "text": "11 月 14 日，地球还能收到无线电载波，却读不到工程和科学数据。任务组参考 45 年前类似故障的记录，恢复了负责打包数据的系统设置。12 月 8 日先恢复工程遥测，17 日才发出恢复科学数据传输的指令。",
+      "date": "2026-12-23",
+      "url": "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/",
+      "source": "NASA · 旅行者任务日志",
+      "detail": "首批科学数据于 19 日抵达深空网络。NASA 在美国当地时间 22 日公布了这一过程。先恢复遥测是为了让工程师确认探测器状态，再决定是否恢复仪器数据传输。",
+      "related": {
+        "source": "IT 之家 · 恢复通信时间线",
+        "url": "https://www.ithome.com/1/046/178.htm"
+      }
+    },
+    {
+      "category": "政治",
+      "title": "美国国会通过出口管制法案后，中国商务部回应",
+      "text": "继昨天报道美国国会表决后，中国商务部 22 日就《2026 年出口管制现代化法案》答记者问，反对扩大对商业芯片、通用算力和 AI 研发的限制，认为这会影响跨国产业协作。",
+      "date": "2026-12-22",
+      "url": "https://www.mofcom.gov.cn/xwfb/xwfyrth/art/2026/art_a9a02d7d0315477ea8d2fe44b020cdc5.html",
+      "source": "中国商务部 · 答记者问",
+      "detail": "发言人表示，若美方继续推进，中方将采取反制措施。此次答问没有列出具体反制清单或执行日期。",
+      "related": {
+        "source": "美联社 · NPR 刊载",
+        "url": "https://www.npr.org/2026/12/22/g-s1-160810/china-warns-of-countermeasures-if-u-s-enacts-congress-ai-export-controls"
+      }
+    },
+    {
+      "category": "人文",
+      "title": "乌克兰的地下课堂：一个秋季学期，七成上课日受警报影响",
+      "text": "据联合国儿童基金会统计，9 月 1 日至 12 月 19 日，空袭警报在乌克兰平均影响了 81 小时的计划教学时间。在扎波罗热，有超过 5 万名儿童在地下学习，一些幼儿园把一整天的活动都搬进了避难设施。",
+      "date": "2026-12-23",
+      "url": "https://news.un.org/feed/view/en/story/2026/12/1169054",
+      "source": "联合国新闻 · 联合国儿童基金会数据",
+      "detail": "报道记录的不只是课时。在一些城市，孩子们在地下认识第一位朋友、学习数数，也在那里过生日。"
+    },
+    {
+      "category": "游戏",
+      "title": "《Cast n Chill》登陆 Xbox Series X|S，钓鱼也可以不盯着屏幕",
+      "text": "开发团队在 22 日的手记中介绍了两种节奏：主动模式让玩家驾船寻找钓点，放置模式则让游戏继续自动钓鱼。玩家还可以在本地双人合作中一起垂钓。",
+      "date": "2026-12-23",
+      "url": "https://news.xbox.com/en-us/2026/12/22/cast-n-chill-is-a-fishing-game-in-no-hurry/",
+      "source": "Xbox Wire · 开发者手记",
+      "detail": "两种模式共用同一片水域。想暂时放下手柄时，环境声和像素风景仍在继续，回来后可以再接手。"
+    }
+  ],
+  "lesson": {
+    "heading": "混合检索与 RRF",
+    "intro": "想找某型号设备的维修说明，关键词检索很擅长匹配型号，向量检索则能找到措辞不同的故障描述。两路原始分数的尺度不同，怎样合并？RRF 只看名次：每路贡献 1 ÷（常数 + 名次），从第 1 名开始，未上榜就记 0。下例取常数 2，只为方便心算。",
+    "unit": "从左到右为文档 A、B、C，分数乘 1,000 后四舍五入",
+    "examples": [
+      {
+        "label": "仅关键词",
+        "values": [
+          333,
+          250,
+          0
+        ],
+        "result": "关键词榜为 A、B。A 得 1/3，B 得 1/4，C 没上榜。只看这一路，A 排第一。"
+      },
+      {
+        "label": "加入向量检索",
+        "values": [
+          333,
+          500,
+          333
+        ],
+        "result": "向量榜为 C、B。B 在两路都排第二，得 1/4 + 1/4 = 1/2，升到第一。A 和 C 各在一路排第一，得分相同。"
+      }
+    ],
+    "question": "如果两路都只保留第一名，调大或调小常数能让 B 重新排到第一吗？",
+    "answer": "不能。B 已经被两路候选集同时排除，再怎么调融合参数也没有得分。先扩大每路召回范围，再比较融合和重排效果。",
+    "reference": "Elasticsearch · RRF 公式与示例",
+    "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion"
+  },
+  "updatedAt": "2026-12-23T13:57+08:00"
+}
