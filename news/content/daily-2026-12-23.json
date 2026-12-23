@@ -1,8 +1,73 @@
 {
-  "title": "OpenAI 披露至少 41 次暂停输出，上海公布词元补贴办法",
-  "summary": "12 月 23 日午报 · 哪些情况会触发模型暂停？GitHub 如何让助手少犯重复错误？另看旅行者 1 号恢复通信的过程，动手试试混合检索如何改变排名。",
+  "title": "面壁智能发布 MiniCPM-o 5.5，METR 公布智能体监控评估",
+  "summary": "12 月 23 日晚间增补 10 条 · 哪些模型能力已经开放？如何读懂拦截与复核数据？另看宇树汽配厂试点和《丝之歌》新扩展。每日一学：混合检索如何改变排名。",
   "learn": "混合检索与 RRF",
   "stories": [
+    {
+      "category": "人工智能",
+      "title": "面壁智能发布 MiniCPM-o 5.5：对话还在继续，工具已经可以开始工作",
+      "text": "面壁智能 23 日开放 MiniCPM-o 5.5 的 API。据团队介绍，模型能在持续接收语音和视频的同时说话、推理并调用工具。它采用混合专家架构，共约 350 亿参数，每次推理处理一个词元时激活约 30 亿。",
+      "date": "2026-12-23",
+      "url": "https://github.com/OpenBMB/MiniCPM-o/blob/f63184a4ecb7fa2d9e501cc19dd7d776200788da/README.md#minicpm-o-55",
+      "source": "OpenBMB · 12 月 23 日发布记录",
+      "detail": "开放接口和开放模型权重是两件事。截至本次更新，项目页提供了在线体验和 API 指南，权重、代码与部署指南仍标为后续发布。",
+      "related": {
+        "source": "IT 之家 · TechDay 报道",
+        "url": "https://www.ithome.com/1/046/442.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "METR 评估 Anthropic 内部智能体：拦截和人工复核是两道不同的关",
+      "text": "METR 于 22 日公布驻场评估。研究人员把 861 条专门设计的测试轨迹送入当时的监控系统，约 15% 被事前拦截，约 2% 经异步监控送到人工复核。这两个比例描述不同环节，不能简单相加，也不是正常用户请求的事故率。",
+      "date": "2026-12-22",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "source": "METR · 独立控制评估",
+      "detail": "评估覆盖 10 月 8 日至 12 月 11 日，考察的是控制措施能否发现风险，并未证明模型有意造成损害。Anthropic 在风险更新中说明，部分措施在评估后已改进。不能据此推断当前线上 Claude 的表现。",
+      "related": {
+        "source": "Anthropic · 12 月风险更新及 21 日修订说明（PDF）",
+        "url": "https://www.anthropic.com/dec-2026-alignment-risk-update"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "ChatGPT 的 dot 可以跟进会议，先起草待办再交人确认",
+      "text": "OpenAI 在 22 日的更新日志中介绍了会议跟进功能。获得所有参会者同意后，dot 从 Mac 的电脑音频转写会议，无须以参会者身份加入。用户可在会中私下提问，会后在 ChatGPT Space 查看纪要和行动清单。",
+      "date": "2026-12-22",
+      "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "source": "OpenAI · ChatGPT 更新日志",
+      "detail": "例如，会上承诺周五前提交报价复核时，dot 可以先准备草稿供人检查。功能正向符合条件的 Business 和 Enterprise 用户分批开放，企业工作区还需管理员先启用。",
+      "related": {
+        "source": "AIbase · 中文报道",
+        "url": "https://www.aibase.com/zh/news/33071"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "宇树披露 G1-D 汽配厂试点：工件转了方向，哪些动作要重新判断？",
+      "text": "宇树 23 日披露此前进行的汽配厂上下料试点。程序负责排列工序、检查动作是否完成、决定要不要重试；需要抓取和对位时，具身模型根据当前画面调整手腕方向。夹爪闭合后，再按读数判断是否抓稳。",
+      "date": "2026-12-23",
+      "url": "https://www.ithome.com/1/046/462.htm",
+      "source": "IT 之家 · 宇树试点报道",
+      "detail": "厂商公布的是受测工位的阶段性结果。要判断能否迁移到另一条产线，还要看换工件后的采集成本、失败率和人工接管次数。",
+      "related": {
+        "source": "宇树 · G1 双臂平台与底盘规格",
+        "url": "https://www.unitree.com/G1-D"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "我国生成式 AI 用户达 7.11 亿，统计时点是 9 月",
+      "text": "中国互联网络信息中心 23 日发布第 58 次《中国互联网络发展状况统计报告》。截至 9 月，国内生成式人工智能用户规模为 7.11 亿，比上年 12 月增加 1.09 亿。用户最常用它搜索信息，其次是辅助学习。",
+      "date": "2026-12-23",
+      "url": "https://www.chinanews.com/cj/2026/12-23/10753492.shtml",
+      "source": "央视新闻 · 中国新闻网转载",
+      "detail": "另一组数字统计到 10 月：累计 1,245 款生成式人工智能服务完成备案，955 款应用或功能完成登记。服务备案和应用登记的对象不同，不能直接相加当作模型总数。",
+      "related": {
+        "source": "IT 之家 · 统计报告摘要",
+        "url": "https://www.ithome.com/1/046/453.htm"
+      }
+    },
     {
       "category": "人工智能",
       "title": "OpenAI 披露至少 41 次暂停输出，33 次缘于监控或其他控制失效",
@@ -79,6 +144,19 @@
     },
     {
       "category": "科技",
+      "title": "Aurora Silicon 开放测试，苹果芯片 Mac 可保留 macOS 并启动 Linux",
+      "text": "项目组 22 日宣布，测试版面向大部分采用 M1 至 M6 芯片的 Mac 以及 MacBook Neo，要求 macOS 27.2 或更高版本。用户可选择 Fedora、Debian 等发行版，底层使用同一个内核。",
+      "date": "2026-12-22",
+      "url": "https://aurorasilicon.org/blog/aurora-beta/",
+      "source": "Aurora Silicon · 测试版公告",
+      "detail": "项目组列出了按机型区分的硬件验证结果。能启动桌面不等于外接显示、休眠、图形加速都已完整适配。",
+      "related": {
+        "source": "IT 之家 · 各机型支持差异",
+        "url": "https://www.ithome.com/1/046/553.htm"
+      }
+    },
+    {
+      "category": "科技",
       "title": "旅行者 1 号恢复传回科学数据，修复参考了 45 年前的记录",
       "text": "11 月 14 日，地球还能收到无线电载波，却读不到工程和科学数据。任务组参考 45 年前类似故障的记录，恢复了负责打包数据的系统设置。12 月 8 日先恢复工程遥测，17 日才发出恢复科学数据传输的指令。",
       "date": "2026-12-23",
@@ -88,6 +166,19 @@
       "related": {
         "source": "IT 之家 · 恢复通信时间线",
         "url": "https://www.ithome.com/1/046/178.htm"
+      }
+    },
+    {
+      "category": "政治",
+      "title": "八部门明确支持民企主动发起人工智能、集成电路等重大项目",
+      "text": "国家发展改革委 22 日公布的政策答问提出，符合条件的民营企业可参与适宜以市场化方式组织实施、符合市场准入规定的国家重大项目。人工智能、集成电路和具身智能等领域还明确支持企业主动谋划发起项目。",
+      "date": "2026-12-22",
+      "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261221_1410728.html",
+      "source": "国家发展改革委 · 政策答问",
+      "detail": "文件也提到建设行业共性技术平台和开放应用场景。它说明了企业可怎样参与，并非公布某批企业的中标结果。",
+      "related": {
+        "source": "IT 之家 · 23 日政策报道",
+        "url": "https://www.ithome.com/1/046/362.htm"
       }
     },
     {
@@ -105,12 +196,41 @@
     },
     {
       "category": "人文",
+      "title": "《Gondhal》用 24 分钟长镜头，把观众带进一场通宵庆典",
+      "text": "Variety 23 日刊出的影评从一老一少的夜路写起。两人朝远处的歌舞走去，沿途村民接连加入谈话。庆典的音乐越来越响，村庄里围绕权力的争执和失踪传闻也慢慢浮现。",
+      "date": "2026-12-23",
+      "url": "https://variety.com/2026/film/news/gondhal-review-1236976010/",
+      "source": "Variety · 影评",
+      "detail": "影评人关注的是这个开场怎样分配叙事视角：镜头没切，讲故事的人却一直在换。"
+    },
+    {
+      "category": "人文",
       "title": "乌克兰的地下课堂：一个秋季学期，七成上课日受警报影响",
       "text": "据联合国儿童基金会统计，9 月 1 日至 12 月 19 日，空袭警报在乌克兰平均影响了 81 小时的计划教学时间。在扎波罗热，有超过 5 万名儿童在地下学习，一些幼儿园把一整天的活动都搬进了避难设施。",
       "date": "2026-12-23",
       "url": "https://news.un.org/feed/view/en/story/2026/12/1169054",
       "source": "联合国新闻 · 联合国儿童基金会数据",
       "detail": "报道记录的不只是课时。在一些城市，孩子们在地下认识第一位朋友、学习数数，也在那里过生日。"
+    },
+    {
+      "category": "游戏",
+      "title": "《空洞骑士：丝之歌》第二个免费扩展公布，计划 2027 年推出",
+      "text": "Team Cherry 公布了《Steelslayer》（钢铁杀手），将加入新的首领战、工具和音乐，面向所有玩家免费提供。公告给出的是 2027 年，尚未列明具体发售日。",
+      "date": "2026-12-23",
+      "url": "https://www.teamcherry.com.au/blog/holiday2026",
+      "source": "Team Cherry · 年末公告",
+      "related": {
+        "source": "IT 之家 · 中文报道",
+        "url": "https://www.ithome.com/1/046/373.htm"
+      }
+    },
+    {
+      "category": "游戏",
+      "title": "白金工作室确认暂停《Project G.G.》开发",
+      "text": "在 23 日刊出的访谈中，工作室解释，大型项目同时尝试多项新做法，原有开发方式难以支撑，团队随后把资源转向另一个未公开的项目。负责人没有排除日后重启的可能，也没有给出恢复时间。",
+      "date": "2026-12-23",
+      "url": "https://www.platinumgames.com/official-blog/article/14112",
+      "source": "PlatinumGames · 开发团队访谈"
     },
     {
       "category": "游戏",
@@ -151,5 +271,5 @@
     "reference": "Elasticsearch · RRF 公式与示例",
     "url": "https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion"
   },
-  "updatedAt": "2026-12-23T13:57+08:00"
+  "updatedAt": "2026-12-23T20:45+08:00"
 }
