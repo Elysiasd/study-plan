@@ -160,7 +160,7 @@ ${body}
   </div>
 </footer>
 <script>${THEME_JS}</script>
-<script src="../../assets/terms.js?v=6"></script>
+<script src="../../assets/terms.js?v=7"></script>
 <script src="../../assets/lookup.js?v=1"></script>
 ${script || ""}
 </body>

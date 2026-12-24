@@ -1,8 +1,60 @@
 {
   "title": "OpenAI 发布 EIM-1 虚拟婚礼详报，修正联网原因",
-  "summary": "12 月 24 日午报 · 从芯片优化到婚礼游戏，哪些行为来自智能体，哪些由人推动？另看商汤量化模型、机器人洗碗训练和联合国代理秘书长任命。",
+  "summary": "12 月 24 日晚间增补 4 条 · 腾讯混元开放 Hy4.1 flash 权重，南京大学与华为用智能体开发芯片设计工具，三星智能家居接入 ChatGPT。另看荷兰对 Meta 眼镜的临时禁令和 EIM-1 婚礼调查。",
   "learn": "精确率、召回率与 F1 分数",
   "stories": [
+    {
+      "category": "人工智能",
+      "title": "腾讯混元开放 Hy4.1 flash 权重，WorkBuddy 已接入电脑操作能力",
+      "text": "12 月 24 日，腾讯混元发布 Hy4.1 flash，提供常规版和 INT4 量化版。模型可以读取文字和图片，输出文字，支持约 100 万词元的上下文窗口。它采用混合专家架构，总参数约 2,200 亿，处理每个词元时只激活约 120 亿参数。",
+      "detail": "按腾讯公布的测试，模型在 OSWorld 2.1 上的任务成功率为 74.9%，比 Hy4 flash 高 6.8 个百分点。团队列出的适用例子是浏览网页、填写表格和整理文件，跨应用协作仍是难点。该分数来自厂商测试，不是所有办公任务的成功率。",
+      "date": "2026-12-24",
+      "source": "腾讯混元 · 项目与权重",
+      "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+      "related": {
+        "source": "AIbase · 中文报道",
+        "url": "https://www.aibase.com/zh/news/33091"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "让智能体从零写芯片布局布线工具，14 组测试中有 12 组满足时序要求",
+      "text": "南京大学和华为研究人员在 21 日提交的预印本中，让智能体自己写电子设计自动化（EDA）工具，而不是替现有工具调参数。它要决定元件放在哪里、导线怎么连，再根据功耗、性能、面积和验证结果修改程序。",
+      "detail": "把 7 种芯片设计分别放在两种工艺条件下测试，智能体开发的工具有 12 组满足建立时间要求，对照的商业流程有 10 组。换成更难的三维堆叠任务，8 组中只有 1 组达标。通过布局验证和电路能按时传递信号，是两件不同的事。",
+      "date": "2026-12-24",
+      "source": "IT之家 · 12 月 24 日报道",
+      "url": "https://www.ithome.com/1/047/142.htm",
+      "related": {
+        "source": "南京大学、华为 · 预印本全文",
+        "url": "https://arxiv.org/html/2612.35488v1"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "三星 SmartThings 接入 ChatGPT：可以调灯光，但不能开门锁",
+      "text": "SamMobile 24 日展示了三星的 SmartThings 插件。用户授权后，可以在对话中查询家里的设备和房间，也能把调暗客厅灯光、打开电视等操作交给它执行。",
+      "detail": "插件通过 MCP 与 SmartThings 通信。以智能门锁为例，目前可以查询上锁状态，却不能执行上锁或解锁。能读取设备信息，并不等于有权改变设备状态。",
+      "date": "2026-12-24",
+      "source": "SamMobile · 插件实测与授权界面",
+      "url": "https://www.sammobile.com/news/control-smartthings-devices-chatgpt/",
+      "related": {
+        "source": "IT之家 · 中文报道",
+        "url": "https://www.ithome.com/1/047/071.htm"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "荷兰法院下令暂停涉案 Meta 智能眼镜在荷兰销售",
+      "text": "阿姆斯特丹法院 24 日作出临时裁定，禁止相关 Meta 公司直接或通过第三方向荷兰公众提供涉案眼镜。法院认为，眼镜外观近似普通眼镜，拍摄指示灯又不够醒目，旁人很难判断自己是否正被录制。",
+      "detail": "裁定还限制了数据用途：在没有合法依据时，Meta 爱尔兰公司不得处理眼镜采集的、可识别荷兰居民身份的音视频，包括将其用于训练 AI 模型。这项临时禁令针对荷兰，不是整个欧盟的永久禁售令。",
+      "date": "2026-12-24",
+      "source": "阿姆斯特丹法院 · 12 月 24 日通报",
+      "url": "https://www.rechtspraak.nl/organisatie-en-contact/organisatie/rechtbanken/rechtbank-amsterdam/nieuws/2027/12/verkoop-meta-bril-in-nederland-verboden",
+      "related": {
+        "source": "临时裁定原文 · 第 5 节",
+        "url": "https://uitspraken.rechtspraak.nl/details?id=ECLI:NL:RBAMS:2026:12601"
+      }
+    },
     {
       "category": "人工智能",
       "title": "EIM-1 的虚拟婚礼：有些智能体在婚礼期间就回去写代码了",
@@ -138,5 +190,5 @@
     "reference": "scikit-learn · 精确率、召回率与 F 分数",
     "url": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html"
   },
-  "updatedAt": "2026-12-24T13:10+08:00"
+  "updatedAt": "2026-12-24T21:55+08:00"
 }

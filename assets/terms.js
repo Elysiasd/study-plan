@@ -2,6 +2,9 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "hy41": "https://github.com/Tencent-Hunyuan/Hy4.1-flash/blob/189a3d0caeb93841d0886973ec85d5ef7faedb46/README.md",
+  "edaStudy": "https://arxiv.org/html/2612.35488v1",
+  "smartHome": "https://www.sammobile.com/news/control-smartthings-devices-chatgpt/",
   "pyBuiltins": "https://docs.python.org/3/library/functions.html#divmod",
   "metricsPR": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.precision_recall_fscore_support.html",
   "ggufSpec": "https://github.com/ggml-org/ggml/blob/master/docs/gguf.md",
@@ -326,6 +329,13 @@
       ["STAR", "Situation · Task · Action · Result", "描述经历的四段框架：情境、任务、行动、结果。重点区分团队背景和自己的具体行动。", "先交代延迟问题与目标，再讲如何定位瓶颈，最后给出同口径的前后对照。", "-"],
     ],
     "模型与推理": [
+      ["Hy4.1 flash,Hy4.1-flash", "腾讯混元多模态模型", "能读取文字与图片并生成文字的混合专家模型。每个词元只使用部分参数，但部署时仍需考虑全部权重的存储。", "读入表格截图后生成整理建议。实际修改文件还需要宿主提供相应工具和权限。", "hy41"],
+      ["INT4", "4 位整数表示", "每个数用四个二进制位存储，可表示 16 种取值。模型量化时还需要缩放参数把这些整数映射回近似权重。", "两个四位数可以打包进一个字节。权重占用减少，不意味着计算和缓存也都使用四位。", "hy41"],
+      ["OSWorld 2.1,OSWorld", "电脑操作任务评测", "让智能体在真实桌面环境里完成指定任务，通过检查任务结果来评价操作是否成功。比较分数时要核对版本和执行条件。", "任务要求把文件放入指定文件夹，只写出操作步骤并不等于已经完成移动。", "hy41"],
+      ["WorkBuddy", "腾讯智能体工作平台", "为模型提供实际办公任务的执行环境。平台可用的工具和用户授予的权限共同限定操作范围。", "同一个模型在纯聊天环境里只能给出建议，接入获授权的文件工具后才可能整理文件。", "hy41"],
+      ["SmartThings", "三星智能家居平台", "把兼容设备、房间和自动化规则组织在一起，向授权应用提供查询或操作能力。", "一个场景可以同时调整照明和电视，具体能执行哪些动作还要看接入方的权限。", "smartHome"],
+      ["EDA,电子设计自动化", "Electronic Design Automation", "利用软件帮助工程师设计和验证电子系统。芯片物理设计中的布局和布线是其中两个环节。", "先安排各个单元的位置，再决定连线如何穿过有限的布线区域。", "edaStudy"],
+      ["建立时间", "Setup time", "在触发器采样的时钟边沿到来之前，输入数据必须已经保持稳定的最短时长。", "如果要求提前 50 皮秒稳定，而数据只提前 30 皮秒到达，就还差 20 皮秒。", "edaStudy"],
       ["GGUF", "GGML 模型文件格式", "把张量及其类型、维度和模型元数据打包在一起的二进制格式，常用于本地推理。格式本身不指定量化位宽。", "同一个模型的多个量化版本都可以保存成 .gguf 文件。", "ggufSpec"],
       ["SenseNova-Decision-4B", "商汤多模态决策模型", "约 40 亿参数的模型，能处理文字、图片和视频，可执行结构化预测、空间定位和时间定位。", "在演示视频里找出画面中某个动作的起止时间。", "decision4b"],
       ["MiniCPM-o 5.5", "面壁智能 · 全模态交互模型", "这款混合专家模型可以边听边说，同时接收视频和发出工具调用。总参数量和每个词元用到的参数量不同。", "连续视频对话中，模型可以先请求查询资料，在工具返回之前继续听取用户的补充要求。", "minigit"],
