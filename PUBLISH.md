@@ -17,12 +17,15 @@ GitHub Pages 从 `main` 根目录发布。主站是静态文件，资讯有构�
 ```bash
 npm run build --prefix news
 node scripts/verify-site.mjs "$(TZ=Asia/Shanghai date +%F)"
+node scripts/verify-checkin-sync.mjs     # 改动 assets/checkin-sync.js 或 app.js 的同步逻辑时
 git diff --check
 ```
 
 6. 检查首页、日报、周报、动图、窄屏与深色模式。只提交已核对的源文件、`data/news.json`、`news/editions` 与 `news/assets/js` 的对应变化，检查隐私后正常推送 `main`，不强推。核对 Pages 构建的 commit、线上清单与新一期正文。未上线不要报告已发布。
 
 ## 记录打卡（用户在聊天里说「打卡」时）
+
+打卡记录保存在**私有仓库** `Elysiasd/study-plan-checkins` 的 `checkins.json`（`{"days":[{"date","level"}]}`，按北京时间日期去重、排序）。网页端在「打卡日历」连接私有仓库令牌后会自动读写同一个文件；下面的脚本是聊天里的路径：
 
 ```bash
 scripts/checkin.sh DATE LEVEL [--no-push]
@@ -40,8 +43,16 @@ scripts/checkin.sh 2026-12-09 min        # 补记 12-09 最低标准
 scripts/checkin.sh 2026-12-09 none       # 撤销 12-09
 ```
 
-脚本会：`git pull --rebase` → 更新 `data/checkins.json` → 可选镜像到 `CHECKIN_MIRROR` 指定的文件 → `git commit` → `git push origin main`。
-成功输出 `pushed: DATE LEVEL`；没有变化输出 `nothing changed`。`--no-push` 只提交不推送（测试用）。
+脚本会：用 `gh api` 读取私有仓库的 `checkins.json` → 更新 → 带 `sha` 乐观锁 PUT 回去；可选镜像到 `CHECKIN_MIRROR` 指定的文件。
+成功输出 `pushed: DATE LEVEL`；没有变化输出 `nothing changed`；`--no-push` 只在本地算出并打印新内容，不写 GitHub（测试用）。依赖已登录的 `gh` CLI（`CHECKIN_REPO` 可覆盖仓库名）。
+
+### 网页端云端同步
+
+- 入口：「打卡日历」→「连接云端私有仓库」，粘贴一枚只授予 `Elysiasd/study-plan-checkins` **Contents: Read and write** 的 GitHub Fine-grained PAT。
+- 令牌仅存当前浏览器 localStorage（`studyplan.sync.v1`），只发往 `api.github.com`，不写进公开仓库、代码或日志；「断开连接」即清除。
+- 同步逻辑在 `assets/checkin-sync.js`：本地 / 云端 / 上次同步基线三方合并（`reconcile`），本地改动优先；删除（撤销）会同步到云端，另一台设备的删除也会在下次同步时生效；并发写入遇 409/422 自动重读重试。
+- 首次连接会把本浏览器已有记录并入云端；连接前先点「导出本地记录」留备份。
+- 公开仓库的 `data/checkins.json` 仅作旧版兼容读取，不再写入。
 
 用户从网页「导出」贴来的 JSON（`{"days":[{"date","level"}]}`）：逐条对每个日期运行一次 `checkin.sh` 即可。
 

@@ -909,3 +909,9 @@ body.reading-only {
 .reading-only .wrap:has(.nw-frame) {
   padding-top: 0;
 }
+
+/* cloud check-in sync (private repo) */
+.sync-box { margin-top: 8px; }
+.sync-steps { margin: 8px 0 4px; padding-left: 20px; font-size: 13px; line-height: 1.7; }
+.sync-steps li { margin: 2px 0; }
+#sync-token { margin-top: 10px; }

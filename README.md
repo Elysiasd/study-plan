@@ -15,8 +15,9 @@ news/content/           日报、周报源文件（JSON 及历史 TSX）
 news/build/             静态生成与互动模板
 scripts/verify-site.mjs  站点校验，可传北京时间日期检查更新缺口
 assets/app.js           渲染、打卡、导入导出
+assets/checkin-sync.js  打卡云端同步（私有仓库 + GitHub API，三方合并）
 data/plan.json          90 天计划（由计划页源码生成）
-data/checkins.json      打卡记录（由 scripts/checkin.sh 维护）
+data/checkins.json      旧版公开打卡记录（仅兼容读取，已不再写入）
 data/lc-slugs.json      题号 → leetcode.cn 题目 slug、难度、是否已做过
 scripts/checkin.sh      记录一次打卡并推送
 scripts/extract-plan.mjs  从计划页 Canvas 源码重新生成 plan.json
@@ -30,8 +31,8 @@ PUBLISH.md              维护说明
 
 ## 打卡怎么保存
 
-- 网页上点「完成」/「最低标准」：保存在当前浏览器（localStorage），与站点更新无关。
-- 在聊天里回复「打卡」：由助手运行 `scripts/checkin.sh` 写入 `data/checkins.json` 并推送，换设备也能看到。
-- 页面会把仓库记录和本浏览器记录合并显示；「导出 / 导入」可在浏览器之间搬运本地记录。
+- 网页上点「完成」/「最低标准」：先保存在当前浏览器（localStorage）；在「打卡日历」→「连接云端私有仓库」粘贴令牌后，会自动同步到私有仓库 `Elysiasd/study-plan-checkins`，换设备、换浏览器也能看到。首次连接会把本浏览器已有记录合并上去；令牌只存在当前浏览器，不会写进公开仓库。
+- 在聊天里回复「打卡」：由助手运行 `scripts/checkin.sh` 写入同一个私有仓库。
+- 页面会把云端记录和本浏览器记录合并显示；「导出 / 导入」可在浏览器之间搬运或备份本地记录。
 
-站点是公开的：只放学习内容、公开资讯和经确认的打卡记录，不含任何联系方式。
+站点是公开的：打卡只存日期和等级，放在私有仓库与本浏览器里，不含任何联系方式。

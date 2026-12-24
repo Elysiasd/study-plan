@@ -1,6 +1,11 @@
 (function () {
   "use strict";
   var LS_KEY = "studyplan.checkins.v1";
+  var SYNC_KEY = "studyplan.sync.v1";
+  var SYNC_REPO = "Elysiasd/study-plan-checkins";
+  var SYNC_FILE = "checkins.json";
+  var CS = window.CheckinSync || null;
+  var syncState = { busy: false, again: false, msg: "", ok: false, promise: null };
   var TZ = "Asia/Shanghai";
   var DAY = 86400000;
   var PLAN = null, REPO = {}, REPO_OK = true, NEWS = [];
@@ -85,6 +90,92 @@
   }
   function undo(iso) { var o = readLocal(); delete o[iso]; writeLocal(o); }
 
+  /* ---------- private-repo cloud sync (assets/checkin-sync.js) ---------- */
+  // The token lives only in this browser's localStorage and is sent only to api.github.com.
+  function readSync() {
+    try {
+      var o = JSON.parse(localStorage.getItem(SYNC_KEY) || "null");
+      return o && typeof o.token === "string" && o.token ? o : null;
+    } catch (e) { return null; }
+  }
+  function writeSync(o) {
+    try { if (o) localStorage.setItem(SYNC_KEY, JSON.stringify(o)); else localStorage.removeItem(SYNC_KEY); }
+    catch (e) {}
+  }
+  function nowStamp() { return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 16) + "+08:00"; }
+  function cleanMap(m) {
+    var out = {};
+    Object.keys(m || {}).forEach(function (k) { if (validRecord(k, m[k])) out[k] = m[k]; });
+    return out;
+  }
+  function syncCount() { var c = readSync(); return c && c.lastSynced ? Object.keys(c.lastSynced).length : 0; }
+  function updateSyncStatus() {
+    var el = document.getElementById("sync-status");
+    if (!el) return;
+    var cred = readSync();
+    el.textContent = syncState.msg || (cred ? (cred.lastAt ? "上次同步：" + cred.lastAt : "尚未同步") : "");
+    el.classList.toggle("ok", !!syncState.ok);
+  }
+  function updateSyncButtons() {
+    var b = document.querySelector('[data-act="sync-now"]');
+    if (b) { b.disabled = syncState.busy; b.textContent = syncState.busy ? "同步中…" : "立即同步"; }
+  }
+  function refreshAfterSync(res) {
+    if (res && res.ok && res.changed && ["today", "checkin", "seq"].indexOf(state.view) >= 0) render();
+  }
+  // credOverride lets the connect button try a token before saving it.
+  function cloudSync(credOverride) {
+    if (!CS) return Promise.resolve({ ok: false, error: "同步模块未加载" });
+    var cred = credOverride || readSync();
+    if (!cred || !cred.token) return Promise.resolve({ ok: false, skipped: true });
+    if (syncState.busy) { syncState.again = true; return syncState.promise || Promise.resolve({ ok: false, busy: true }); }
+    syncState.busy = true; syncState.msg = "正在同步…"; syncState.ok = false;
+    updateSyncStatus(); updateSyncButtons();
+    var base = cred.lastSynced && typeof cred.lastSynced === "object" ? cred.lastSynced : null;
+    var snapshot = cleanMap(readLocal());
+    syncState.promise = CS.sync({ token: cred.token, repo: SYNC_REPO, file: SYNC_FILE, local: snapshot, base: base, message: "sync " + nowStamp() })
+      .then(function (r) {
+        var cur = cleanMap(readLocal()), stamp = nowStamp();
+        var localChanged = !CS.same(cur, snapshot);
+        var next = localChanged ? CS.mergeMaps(r.days, cur) : r.days;
+        writeSync({ token: cred.token, lastSynced: r.days, lastAt: stamp });
+        writeLocal(next);
+        syncState.msg = r.pushed ? "已同步到云端（" + Object.keys(r.days).length + " 天）" : "已与云端一致（" + Object.keys(r.days).length + " 天）";
+        syncState.ok = true;
+        if (localChanged) syncState.again = true;
+        return { ok: true, pushed: r.pushed, days: r.days, changed: !CS.same(snapshot, next) };
+      }, function (e) {
+        syncState.msg = e && e.message ? e.message : "同步失败";
+        syncState.ok = false;
+        return { ok: false, error: syncState.msg };
+      })
+      .then(function (res) {
+        syncState.busy = false;
+        updateSyncStatus(); updateSyncButtons();
+        if (syncState.again && res.ok) { syncState.again = false; cloudSync(); }
+        return res;
+      });
+    return syncState.promise;
+  }
+  function syncPanel() {
+    var cred = readSync();
+    if (!cred) {
+      return '<p class="note">打卡记录目前只存在这个浏览器里。连接私有仓库后，打卡会自动同步到 <b>' + esc(SYNC_REPO) + "</b>，换设备、换浏览器也能看到；首次连接会把本浏览器已有的记录合并上去。</p>" +
+        '<details class="fold" id="sync-box"><summary>连接云端私有仓库</summary><div class="sync-box">' +
+        '<ol class="sync-steps"><li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 新建 Fine-grained token</a>，名称随意（如 study-plan）。</li>' +
+        "<li>Repository access 选 <b>Only select repositories</b> → <b>" + esc(SYNC_REPO) + "</b>。</li>" +
+        "<li>Permissions → Repository permissions → <b>Contents: Read and write</b>，其余留空。</li>" +
+        "<li>生成后把令牌粘贴到下面。令牌只保存在本浏览器，不会写进公开站点仓库；随时可在 GitHub 撤销，或点「断开连接」清除。</li></ol>" +
+        '<input class="search" id="sync-token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-label="私有仓库令牌">' +
+        '<div class="btn-row"><button class="btn sm primary" type="button" data-act="sync-connect">连接并同步</button></div>' +
+        '<p class="note">连接前建议点下方「导出本地记录」留一份备份。</p>' +
+        '<p class="ioerr" id="sync-status" role="status"></p></div></details>';
+    }
+    return '<p class="note">已连接私有仓库 <b>' + esc(SYNC_REPO) + "</b>，云端记录 <b>" + syncCount() + "</b> 天。打卡与撤销会自动写回云端。</p>" +
+      '<div class="btn-row"><button class="btn sm" type="button" data-act="sync-now">立即同步</button><button class="btn sm" type="button" data-act="sync-disconnect">断开连接</button></div>' +
+      '<p class="ioerr" id="sync-status" role="status"></p>';
+  }
+
   function allDates() {
     var s = {};
     Object.keys(REPO).forEach(function (k) { s[k] = 1; });
@@ -164,7 +255,7 @@
     if (lv < 2) btns += '<button class="btn primary" type="button" data-act="full">' + (sun ? "完成复盘打卡" : "完成打卡") + "</button>";
     if (!sun && lv < 1) btns += '<button class="btn" type="button" data-act="min">最低标准</button>';
     if (local) btns += '<button class="btn sm" type="button" data-act="undo">撤销今天的打卡</button>';
-    var note = (sun ? "" : "最低标准：复习 + 八股或算法任选一项。") + "网页打卡仅存本机。";
+    var note = (sun ? "" : "最低标准：复习 + 八股或算法任选一项。") + (readSync() ? "网页打卡会同步到私有云端仓库。" : "网页打卡仅存本机，可在「打卡日历」连接云端同步。");
     if (REPO[iso] && !local) note += "这一天的记录已同步到仓库，要撤销请在聊天里说。";
     return '<section class="sheet punch" aria-label="今天的打卡"><div class="punch-row"><p class="punch-state">' + status + '</p><div class="btn-row">' + btns + '</div></div><p class="note">' + note + "</p></section>";
   }
@@ -269,12 +360,13 @@
 
   /* ---------- 打卡 ---------- */
   function viewCheckin() {
-    var t = todayIso(), st = streaks(t), tot = totals(), nl = Object.keys(readLocal()).length, nr = Object.keys(REPO).length;
+    var t = todayIso(), st = streaks(t), tot = totals(), nl = Object.keys(readLocal()).length;
     var h = '<header class="page-head"><h1>打卡日历</h1><p class="lede">周日也算一天，漏掉的周日不会断开连续打卡。今天还没打卡不算断。</p></header>';
     h += '<dl class="figs wide">' + fig("当前连续", st.cur) + fig("最长连续", st.best) + fig("累计打卡", tot.total) + fig("其中完整打卡", tot.full) + "</dl>";
     h += '<section class="overview" aria-label="打卡日历">' + dayGrid({ head: "month", attr: "data-day" }) + '<ul class="keys">' + MARK_KEYS + '<li><i class="sun"></i>周日，漏了不断连续</li></ul><div class="overview-act"><span class="note">一列是一周，从周一到周日。点格子打开那一天的任务。</span></div></section>';
-    h += '<h2 class="sec">同步状态</h2><p>仓库记录 <b>' + nr + "</b> 天，本浏览器记录 <b>" + nl + "</b> 天。" + (REPO_OK ? "" : "仓库记录读取失败，刷新页面再试。") + '</p><p class="note">网页打卡仅存本机。</p>';
-    h += '<details class="fold" id="io-box"><summary>导出或导入本浏览器的打卡</summary><div><p class="note">导出后把这段 JSON 贴到聊天里即可同步到仓库；换浏览器时也可以在这里导入。</p><textarea class="io" id="io" spellcheck="false" aria-label="打卡 JSON"></textarea><div class="btn-row"><button class="btn sm" data-act="export" type="button">导出本地记录</button><button class="btn sm" data-act="copy" type="button">复制</button><button class="btn sm primary" data-act="import" type="button">导入并合并</button></div><p class="ioerr" id="ioerr" role="status"></p></div></details>';
+    h += '<h2 class="sec">同步状态</h2><p>本浏览器记录 <b>' + nl + "</b> 天" + (readSync() ? "，云端记录 <b>" + syncCount() + "</b> 天" : "") + "。" + (REPO_OK ? "" : "旧版仓库记录读取失败，刷新页面再试。") + "</p>";
+    h += syncPanel();
+    h += '<details class="fold" id="io-box"><summary>导出或导入本浏览器的打卡</summary><div><p class="note">换浏览器时可在这里导入；连接云端私有仓库后会自动同步，不必再手动搬运。</p><textarea class="io" id="io" spellcheck="false" aria-label="打卡 JSON"></textarea><div class="btn-row"><button class="btn sm" data-act="export" type="button">导出本地记录</button><button class="btn sm" data-act="copy" type="button">复制</button><button class="btn sm primary" data-act="import" type="button">导入并合并</button></div><p class="ioerr" id="ioerr" role="status"></p></div></details>';
     return h;
   }
 
@@ -417,6 +509,7 @@
     $app.dataset.view = state.view;
     $app.innerHTML = VIEWS[state.view]();
     mountReading();
+    updateSyncStatus();
     if (HAS_SA) SA.cleanup();
     var issue = state.news && NEWS.find(function(e){return e.id===state.news;});
     document.title = (issue ? issue.title : ($app.querySelector('h1') || $app).textContent.slice(0,30)) + ' · 学习计划';
@@ -465,6 +558,21 @@
       var t = todayIso();
 
       if (act === "p0anim") { toggleP0(el); return; }
+      if (act === "sync-connect") {
+        var tokEl = document.getElementById("sync-token");
+        var tok = tokEl ? tokEl.value.trim() : "";
+        if (!tok) { syncState.msg = "请先粘贴令牌。"; syncState.ok = false; updateSyncStatus(); return; }
+        syncState.msg = ""; syncState.ok = false;
+        cloudSync({ token: tok, lastSynced: null, lastAt: null }).then(function (res) {
+          if (res.ok) render(); else updateSyncStatus();
+        });
+        return;
+      }
+      if (act === "sync-now") { cloudSync().then(refreshAfterSync); return; }
+      if (act === "sync-disconnect") {
+        writeSync(null); syncState.msg = ""; syncState.ok = false;
+        render(); return;
+      }
       if (act === "full" || act === "min" || act === "undo") {
         if (override) return;
         if (t !== currentDate) { currentDate = t; render(); return; }
@@ -473,6 +581,7 @@
         document.querySelector('.punch').outerHTML = punchPanel(cur,true);
         document.querySelector('.progress-head .figs').innerHTML = fig('连续打卡',streaks(t).cur)+fig('累计打卡',totals().total);
         document.querySelector('.grid90').outerHTML = dayGrid({tint:true,head:'week',attr:'data-day',sel:cur});
+        cloudSync().then(refreshAfterSync);
       }
       else if (act === "prev") go("today", Math.max(1, cur - 1));
       else if (act === "next") go("today", cur + 1);
@@ -589,5 +698,6 @@
     if (window.NewsTab) NewsTab.init(NEWS, function () { return state; });
     (r[1].days || []).forEach(function (x) { if (x && validRecord(x.date,x.level) && (RANK[x.level] > (RANK[REPO[x.date]] || 0))) REPO[x.date] = x.level; });
     route();
+    if (readSync()) cloudSync().then(refreshAfterSync);
   }).catch(function (e) { $app.innerHTML = '<p class="loading">加载失败：' + esc(e.message) + "。刷新页面再试。</p>"; });
 })();
