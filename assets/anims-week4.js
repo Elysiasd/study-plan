@@ -1,4 +1,4 @@
-// 第四周：Go 语义示意图与算法的逐步执行。
+// 第四周：Go、Python 语义示意图与算法的逐步执行。
 (function () {
   "use strict";
   const { g, text, box, line } = SA.H;
@@ -378,6 +378,69 @@
         11,
         { best },
       );
+      return frames;
+    },
+  });
+  SA.def("python-gil", {
+    title: "一次网络读取中，两个线程怎样接力？",
+    w: 420, h: 146, dt: 2400,
+    build() {
+      return [
+        ["A", "发起请求", "等锁", "线程 A 正在执行 Python 代码。同一解释器的线程 B 还不能同时执行字节码。"],
+        ["B", "等网络响应", "计算中", "A 进入阻塞式读取并释放锁。B 获得锁，利用这段等待时间做计算。"],
+        ["B", "数据到达，等锁", "计算中", "网络响应已经到达，但 A 仍需重新获得 GIL，才能用 Python 解析数据。"],
+        ["A", "解析响应", "计算结束", "B 完成计算并释放锁，A 重新获得锁。重叠的是网络等待与计算。"],
+      ].map(([owner, a, b, cap]) => ({
+        cap,
+        svg: label("gil", 210, 22, `同一解释器 · 线程 ${owner} 持有 GIL`) +
+          label("ta", 110, 59, "线程 A") + label("tb", 310, 59, "线程 B") +
+          cell("a", 110, 96, a, owner === "A" ? "f-g" : "f-mut", 155) +
+          cell("b", 310, 96, b, owner === "B" ? "f-g" : "f-mut", 155),
+      }));
+    },
+  });
+  SA.def("lc2", {
+    title: "99 + 1：两条链表走完，进位还在",
+    w: 420, h: 162, dt: 2300,
+    code: [
+      "def addTwoNumbers(a, b):",
+      "    tail = dummy = ListNode(0)",
+      "    carry = 0",
+      "    while a or b or carry:",
+      "        x = a.val if a else 0",
+      "        y = b.val if b else 0",
+      "        s = x + y + carry",
+      "        carry, v = divmod(s, 10)",
+      "        tail.next = ListNode(v)",
+      "        tail = tail.next",
+      "        if a: a = a.next",
+      "        if b: b = b.next",
+      "    return dummy.next",
+    ],
+    build() {
+      const a = [9, 9], b = [1], digits = [], frames = [];
+      let carry = 0;
+      function step(cap, line, i) {
+        let svg = label("order", 210, 18, "个位 → 十位 → 百位");
+        for (const [name, row, y] of [["链表 A", a, 50], ["链表 B", b, 91], ["结果", digits, 132]]) {
+          svg += label(name, 64, y, name);
+          row.forEach((value, j) => {
+            svg += cell(name + j, 145 + 88 * j, y, value,
+              row === digits ? "f-g" : j === i ? "f-a" : "f-mut");
+          });
+        }
+        frames.push({ cap, line, svg, vars: { carry } });
+      }
+      step("从左边的个位开始，初始进位为 0。", [2, 3], 0);
+      for (let i = 0; i < a.length || i < b.length || carry; i++) {
+        const x = a[i] ?? 0, y = b[i] ?? 0, sum = x + y + carry;
+        step(i >= a.length && i >= b.length ? "两条链表已空，进位让循环再执行一次。" :
+          `${x} + ${y} + 进位 ${carry} = ${sum}。缺位按 0 计算。`, [4, 5, 6, 7], i);
+        digits.push(sum % 10);
+        carry = Math.floor(sum / 10);
+        step(`写入 ${sum % 10}，向高位进 ${carry}。`, [8, 9, 10, 11, 12], i);
+      }
+      step("返回 0 → 0 → 1。个位在前，表示十进制的 100。", 13, digits.length);
       return frames;
     },
   });
