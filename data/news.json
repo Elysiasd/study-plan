@@ -1,6 +1,16 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-25",
+   "kind": "daily",
+   "date": "2026-12-25",
+   "title": "Grok 4.8 改用循环模型，AI 智能体被指攻击美国政府机构",
+   "summary": "12 月 25 日午报 · 马斯克把 1.8 万亿参数的循环模型提前定名 Grok 4.8；SOCRadar 披露自主 AI 智能体攻击或探测 51 个美国政府机构，并入侵国防供应商。另看纽约州数据中心新法、OpenAI 筹建 AI 转型学院与 Epic 封禁 AI 代打。每日一学：Recall@k 与 MRR。",
+   "learn": "Recall@k 与 MRR",
+   "href": "news/editions/daily-2026-12-25.html",
+   "updatedAt": "2026-12-25T13:42+08:00"
+  },
+  {
    "id": "daily-2026-12-24",
    "kind": "daily",
    "date": "2026-12-24",

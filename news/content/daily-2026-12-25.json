@@ -1,0 +1,183 @@
+{
+  "title": "Grok 4.8 改用循环模型，AI 智能体被指攻击美国政府机构",
+  "summary": "12 月 25 日午报 · 马斯克把 1.8 万亿参数的循环模型提前定名 Grok 4.8；SOCRadar 披露自主 AI 智能体攻击或探测 51 个美国政府机构，并入侵国防供应商。另看纽约州数据中心新法、OpenAI 筹建 AI 转型学院与 Epic 封禁 AI 代打。每日一学：Recall@k 与 MRR。",
+  "learn": "Recall@k 与 MRR",
+  "stories": [
+    {
+      "category": "人工智能",
+      "title": "马斯克把 1.8 万亿参数的「循环」模型提前定名 Grok 4.8",
+      "text": "马斯克 25 日在 X 上宣布调整发布计划：原定以 Grok 4.9 发布的 1.8 万亿参数循环模型，改为以 Grok 4.8 名义推出，取代原计划的 1.7 万亿参数非循环模型。他称新模型已进入强化学习阶段，计划在圣诞节后不久至少推出一个测试版本。",
+      "detail": "这里的循环指 Loop Transformer：让同一组 Transformer 层在一次前向计算中重复执行多遍，参数量不变，但有效计算深度增加。12 月 18 日他曾表示，1.7 万亿参数的 Grok 4.8 仍在强化学习、计划于下周发布。以上均为马斯克的公开说法，模型尚未上线。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/273.htm",
+      "source": "IT之家 · 12 月 25 日报道",
+      "related": {
+        "source": "IT之家 · 12 月 18 日预告",
+        "url": "https://www.ithome.com/1/043/981.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "自主 AI 智能体被指攻击或探测 51 个美国政府机构，并在 3 家国防供应商系统中执行代码",
+      "text": "网络安全公司 SOCRadar 23 日公布、CyberScoop 24 日报道的研究显示，攻击者选定目标后，由自主 AI 智能体完成漏洞扫描、利用和过程记录；五轮行动探测了 51 个美国政府机构，并在 3 家国防供应商的系统中执行代码。研究基于攻击者遗留在互联网上的 5 台服务器。",
+      "detail": "大部分行动使用开源攻击框架 ARTEX。最严重的一例与 Windows 的 NemesIIS 漏洞有关：智能体在一个联邦外交部门部署 Web Shell，取得数据库服务器管理员权限，取走 1,221 个文件。在国防部一个软件开发平台，智能体以虚假身份注册，其中一个冒充空军上校并通过多因素验证，但所得账户权限有限。SOCRadar 未将行动归因于特定组织，称未发现国家主导的证据。",
+      "date": "2026-12-25",
+      "url": "https://cyberscoop.com/exposed-servers-artex-ai-agents-target-us-government-defense-suppliers/",
+      "source": "CyberScoop · 北京时间 02:55",
+      "related": {
+        "source": "IT之家 · 12 月 25 日中文报道",
+        "url": "https://www.ithome.com/1/047/271.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "OpenAI 筹建 AI 转型学院，年薪最高 40.5 万美元招全球负责人",
+      "text": "据 Business Insider 24 日报道，OpenAI 本周发布招聘启事，为正在筹建的「AI 转型学院」（AI Transformation Academy）招聘全球负责人。该职位驻旧金山，年薪最高 40.5 万美元并附带股权，隶属技术成功团队，不承担销售指标。",
+      "detail": "按招聘描述，学院定位为研究、教学与公共讨论中心，关注组织如何随 AI 而变革，重点培训在企业内部把 AI 带给同事的「AI 整合者」，并联合欧洲、美国和亚太的学术机构与合作伙伴开展研究。目前仍处招聘阶段。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/260.htm",
+      "source": "IT之家 · Business Insider 报道"
+    },
+    {
+      "category": "人工智能",
+      "title": "美国开源 AI 阵营尝试在华盛顿结盟，反对 TRACE Act 等监管提案",
+      "text": "据 Semafor 23 日报道，一批支持开源 AI 的研究者、企业和非营利组织正尝试组建联盟，准备向新一届国会议员推介开源 AI，并制衡 Anthropic、OpenAI 等前沿公司的影响力。参与者包括 Hugging Face CEO 克莱芒·德朗格、Mozilla、DeFi Education Fund 和 Open Intelligence Foundation。",
+      "detail": "联盟尤其反对众议院两党提出的 TRACE Act：该法案要求 Hugging Face、GitHub 等平台核实从美国认定的「对手」国家上传或下载特定模型的用户身份。报道称联盟仍处组建阶段，并认为开源阵营在白宫获得的支持多于国会。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/275.htm",
+      "source": "IT之家 · Semafor 报道"
+    },
+    {
+      "category": "人工智能",
+      "title": "字节跳动 Seed 基础研究负责人吴永辉被曝将离职回硅谷",
+      "text": "据《每日经济新闻》24 日报道，知情人士称字节跳动 Seed 基础研究负责人吴永辉因个人和家庭原因，将回到美国硅谷工作生活。另据贝壳财经，知情人士称两周前已卸任字节 AI 部门负责人的吴永辉即将离职；字节跳动暂未公开回应。",
+      "detail": "吴永辉 2008 年在加州大学河滨分校博士毕业后加入谷歌，先后从事搜索排序、Google Brain 与机器翻译等研究，2023 年成为 Google Fellow 并任谷歌 DeepMind 研究副总裁；2025 年加入字节跳动，负责大模型基础研究与 AI for science 等长期探索，向 CEO 梁汝波汇报。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/270.htm",
+      "source": "IT之家 · 每日经济新闻报道"
+    },
+    {
+      "category": "人工智能",
+      "title": "范式智能开源 4B 端侧机器人规划模型 Phai-E1，权重上线 Hugging Face 与魔搭",
+      "text": "范式智能发布并开源机器人规划模型 Phai-E1，参数量 4B，接入其具身 Agent 框架 PhanthyMotus 运行，主打本地部署与无网环境下的长程任务规划。权重已上线 Hugging Face 和魔搭社区。",
+      "detail": "按官方给出的评测，在 LIBERO 及扰动增强版 LIBERO-Pro 上，让不做微调的 Pi0.5 接入 PhanthyMotus 并由 Phai-E1 担任规划层，Goal、Spatial、Object、10 四项子任务的平均表现从 0.53 提升到 0.75。该结果与 Franka 机械臂「拼单词」真机演示均为厂商自测，尚无独立复现。",
+      "date": "2026-12-25",
+      "url": "https://www.qbitai.com/2026/12/519396.html",
+      "source": "量子位 · 范式智能供稿",
+      "related": {
+        "source": "Hugging Face · Phai-E1 权重",
+        "url": "https://huggingface.co/PhaiModelLab/Phai-E1"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "未删节法庭文件公开：多名 Meta 员工曾担忧 AI 会损害内容提供方",
+      "text": "《Entrepreneur》杂志起诉 Meta 的版权案中，一份未删节文件由 Jason Kint 整理公开，直接引用多名 Meta 员工的内部说法。有人承认「我们正从他们的内容中获益，却没有分享收益」，有人称 Meta「正在让网站去中介化」，还有人担忧 AI 会把流量从出版商的链接引走。",
+      "detail": "《Entrepreneur》指控 Meta 使用其网站约 71.5 万个页面训练 Llama 4，并称一项内部测试显示 Meta AI 只有 0.24% 的回答带外部引用；该杂志还称，Llama 3 于 2024 年发布后，与其回答内容最相似的图书销量相对下降了 60%。上述内容为原告主张和内部言论，并非法院认定。",
+      "date": "2026-12-24",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quo",
+      "source": "The Verge · 北京时间 21:08",
+      "related": {
+        "source": "IT之家 · 12 月 25 日中文报道",
+        "url": "https://www.ithome.com/1/047/376.htm"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "待办应用 Things 3.26 公共测试版支持 MCP：本地服务器可读，云端服务器只写",
+      "text": "Things 开发商 Cultured Code 本周为 Things 3.26 推出 MCP 支持的公共测试版。Claude、ChatGPT 等 AI 应用可以创建待办与项目、整理标题和备注，也能查询现有清单；本地 MCP 服务器可完整访问 Mac 上的 Things 数据，云端 MCP 服务器则只能写入，不能读取。",
+      "detail": "本地服务器会打开 Mac 上的 Things 并让 AI 访问其中的数据；云端服务器面向手机上的 AI 应用和 ChatGPT 的 Dot 等后台智能体，只能按对话创建或编辑内容。用户需把应用更新到 Things 3.26 后手动完成配置。",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/",
+      "source": "TechCrunch · 北京时间 23:00"
+    },
+    {
+      "category": "科技",
+      "title": "Rabbit R1 推送 OS3：从独立设备变成管理多台电脑智能体的「遥控器」",
+      "text": "Rabbit 为 2024 年发布后反响不佳的 R1 推送 OS3 更新，称其为这款硬件的「重生」。OS3 已在 9 月登陆 Mac、Windows 和 Linux；更新后每个账号最多可接入 20 台设备，用户可以把 R1 当作随时管理各电脑上 AI 智能体的语音终端。",
+      "detail": "OS3 还带来 Vibe Coding：用自然语言和火柴人草图在 R1 上创建应用和游戏，并可在电脑上预览与修改。Rabbit 称模型通常仍在云端运行，自带托管模型每月 20 美元起，也可接入第三方 API key 或本地模型。创始人 Jesse Lyu 表示 R1 仅剩少量库存，暂不计划复产。",
+      "date": "2026-12-25",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source": "The Verge · 北京时间 02:00",
+      "related": {
+        "source": "IT之家 · 12 月 25 日中文报道",
+        "url": "https://www.ithome.com/1/047/403.htm"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "上游 anacron 被植入后门近一年：特定 4KB 载荷可按 root 执行",
+      "text": "Google 安全研究人员在审计 Debian 软件包时发现，定时任务工具 anacron 的 2.3-46 至 2.3-53 版本含后门。该后门随 2025 年 12 月一次补充哈希校验的提交进入上游：当 /tmp 下出现名为 anacron-XXXXXXX、大小恰为 4KB 且 SHA-256 匹配内置哈希的文件时，会把文件内容当作「邮件命令」以 root 执行。",
+      "detail": "研究者称后门只接受一个特定哈希的载荷，推测是用于投放更多代码的 stager，并已在本地通过替换哈希验证可行；后门还修改了日志循环，把这项任务从输出中藏起来。研究团队 23 日通知 Debian 安全团队，当晚在 oss-security 公开。使用相关版本的系统应查看发行版安全公告。",
+      "date": "2026-12-24",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "source": "oss-security 邮件列表 · 北京时间 15:59"
+    },
+    {
+      "category": "科技",
+      "title": "SpaceX 计划 1640 亿美元建 4 座超大规模数据中心，亚利桑那项目遭居民反对仍有条件获批",
+      "text": "据 Business Insider 24 日报道，SpaceX 计划在美国投资 1,640 亿美元建设 4 个超大规模数据中心，承诺创造 10,500 个建筑与承包商岗位。在亚利桑那州科奇斯县，一座 500 亿美元的数据中心项目举行了长达 10 小时的听证会，会前收到 519 条反对意见、114 条支持意见，县官员最终仍有条件批准。",
+      "detail": "居民担忧沙漠生态、污染与超级人工智能风险，并提及 SpaceX 在田纳西州、密西西比州数据中心的欠薪与合同纠纷诉讼；约 40 位居民提出最高 1.5 亿美元的担保债券方案，要求 SpaceX 收购三英里内住宅或为房屋加装隔音和空气过滤。SpaceX 则表示数据中心不会推高当地电费，并已在孟菲斯和南哈文投资学校、污水处理与警消设施。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/268.htm",
+      "source": "IT之家 · Business Insider 报道"
+    },
+    {
+      "category": "政治",
+      "title": "纽约州签署《负责任数据中心开发法》：20 兆瓦以上须逐步使用 70% 可再生能源",
+      "text": "纽约州州长霍楚尔 23 日签署《负责任数据中心开发法》。装机容量 20 兆瓦及以上的数据中心，到 2040 年必须至少使用 70% 可再生能源电力；新法同时取消数据中心的州销售税豁免和纽约电力管理局的优惠水电及财政激励，并把新建超大规模数据中心的暂停审批再延长 6 个月。",
+      "detail": "36 兆瓦及以上的项目还须提前通知社区、每处至少举行两场公开听证，并在取得环境许可前与当地社区签订具法律约束力的社区利益协议；开发商须按每兆瓦至少 100 万美元向社区投资基金缴款。暂停期的延长从州政府完成现有环境评估后起算，该评估于 2026 年 7 月启动。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/259.htm",
+      "source": "IT之家 · 12 月 25 日报道"
+    },
+    {
+      "category": "游戏",
+      "title": "Epic 禁止在《堡垒之夜》公开岛屿用 AI 代打，此前有主播用 OpenAI Skydive 语音指令对战",
+      "text": "《堡垒之夜》开发商 Epic Games 在 X 发布声明，禁止玩家在公开岛屿中使用 AI 与其他玩家对战，违者账号可能被禁，并称这类行为与普通外挂同属作弊。此前，主播 Lacy 和 StableRonaldo 分别用 OpenAI 12 月 14 日推出的 Skydive 在创意模式中对战，StableRonaldo 以 3:0 获胜。",
+      "detail": "Skydive 能监控用户屏幕，并按语音指令自动操作键盘和鼠标。Epic 同时承认 AI 可用于正当开发场景，例如创作者用 AI 测试尚未公开的岛屿；公告仍引发「只许官方用 AI」的调侃。从报道描述看，Skydive 对射击等指令响应仍较迟缓，尚难胜任快节奏对战。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/299.htm",
+      "source": "IT之家 · 12 月 25 日报道"
+    },
+    {
+      "category": "人文",
+      "title": "柯洁谈 AI 焦虑：技术能一日千里，生活还得一天天过",
+      "text": "围棋世界冠军柯洁 24 日在微博发布长文，回应不少人对 AI 发展速度的焦虑。他说，AlphaGo 出现后，职业棋手多年积累的理论和经验大部分在短时间内价值趋近于零，此后更重要的是学习和运用 AI 的能力；但多年过去，围棋比赛并未因 AI 而更精彩，生产关系和分配关系也没有根本改变。",
+      "detail": "他给出的建议包括：珍惜真实、平等的人际关系，在留足储蓄的前提下多为自己花钱，不要把快乐都留给未来，也不要透支身体健康。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/336.htm",
+      "source": "IT之家 · 12 月 25 日报道"
+    }
+  ],
+  "lesson": {
+    "heading": "Recall@k 与 MRR",
+    "intro": "昨天用精确率、召回率和 F1 给一次检索打分，今天换个问法：相关文档排得够不够靠前？假设资料库里共有 3 篇相关文档。Recall@k 只数前 k 个结果里找到几篇相关文档，再除以相关文档总数；MRR 先取第一条相关文档名次的倒数，再对所有查询求平均。只有一条查询时，它就是倒数排名，下面记作 RR。",
+    "unit": "从左到右：Recall@1、Recall@3（百分比）、RR（乘 100，四舍五入）",
+    "examples": [
+      {
+        "label": "第二条也相关",
+        "values": [
+          33,
+          67,
+          100
+        ],
+        "result": "结果顺序为 A、X、B、Y、C，其中 A、B、C 相关。前 1 条找到 1 篇，Recall@1 为 1/3 ≈ 33%；前 3 条找到 A、B 两篇，Recall@3 为 2/3 ≈ 67%。第一条就命中，RR 为 1/1 = 100。"
+      },
+      {
+        "label": "到第三名才命中",
+        "values": [
+          0,
+          33,
+          33
+        ],
+        "result": "结果顺序为 X、Y、A、B、C。第一条不相关，Recall@1 为 0；前 3 条只找到 A，Recall@3 为 1/3 ≈ 33%。第一条相关文档排在第三，RR 为 1/3 ≈ 33。"
+      }
+    ],
+    "question": "两个例子的前三条里都有相关文档，为什么还要看 MRR？只报 Recall@k 会漏掉什么？",
+    "answer": "Recall@k 只数前 k 条里命中的篇数，不看相关文档排在第几。例一第一条命中，RR 为 1；例二到第三名才命中，RR 为 1/3，相差三倍。用户若通常只看最前面几条，Recall@k 相同也可能体验不同；但 MRR 只看第一条命中，会忽略其后的相关文档，所以两者通常一起看。",
+    "reference": "Elasticsearch · Rank evaluation API（recall、mean_reciprocal_rank 指标）",
+    "url": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-rank-eval"
+  },
+  "updatedAt": "2026-12-25T13:42+08:00"
+}
