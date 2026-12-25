@@ -444,4 +444,70 @@
       return frames;
     },
   });
+
+  SA.def("asyncio-loop", {
+    title: "一个线程里，两个 Task 怎样重叠等待？",
+    w: 420, h: 146, dt: 2400,
+    build() {
+      return [
+        ["主协程", "已就绪", "已就绪", "create_task 默认只把两个协程登记为待运行的 Task，此刻它们的函数体还没开始执行。"],
+        ["Task A", "发起请求", "已就绪", "主协程 await 后让出线程，事件循环选中 A。A 运行到网络等待处才会停下。"],
+        ["Task B", "等网络响应", "发起请求", "A 在 await 处挂起，循环转去运行 B。两段网络等待从这里开始重叠。"],
+        ["事件循环", "等网络响应", "等网络响应", "没有就绪的任务，循环等待 I/O 事件，线程不会空转。"],
+        ["Task A", "解析响应", "等网络响应", "A 的数据先到，循环把 A 放回就绪队列，从刚才的 await 之后继续执行。"],
+        ["Task B", "已完成", "解析响应", "B 随后恢复。省下的是等待时间，解析代码仍是一段一段轮流执行。"],
+      ].map(([owner, a, b, cap]) => ({
+        cap,
+        svg: label("run", 210, 22, `同一线程 · 正在运行：${owner}`) +
+          label("ta", 110, 59, "Task A") + label("tb", 310, 59, "Task B") +
+          cell("a", 110, 96, a, owner === "Task A" ? "f-g" : "f-mut", 155) +
+          cell("b", 310, 96, b, owner === "Task B" ? "f-g" : "f-mut", 155),
+      }));
+    },
+  });
+
+  SA.def("lc98", {
+    title: "4 小于父节点 8，为什么仍然不合法？",
+    w: 420, h: 214, dt: 2300,
+    code: [
+      "def isValidBST(root):",
+      "    def ok(node, low, high):",
+      "        if not node: return True",
+      "        if not low < node.val < high:",
+      "            return False",
+      "        return (ok(node.left, low, node.val) and",
+      "                ok(node.right, node.val, high))",
+      "    return ok(root, -inf, inf)",
+    ],
+    build() {
+      const tree = { 5: [3, 8], 3: [], 8: [4, 9], 4: [], 9: [] },
+        xy = { 5: [190, 28], 3: [100, 92], 8: [280, 92], 4: [215, 156], 9: [345, 156] };
+      const frames = [], state = {};
+      const show = (v) => (v === Infinity ? "+∞" : v === -Infinity ? "-∞" : v);
+      function snap(id, cap, lines, vars) {
+        let svg = g("edges", 0, 0, Object.entries(tree).flatMap(([parent, kids]) =>
+          kids.map((child) => line(...xy[parent], ...xy[child], "ln c-ink"))).join(""));
+        for (const [node, [x, y]] of Object.entries(xy))
+          svg += cell("n" + node, x, y, node,
+            +node === id ? "f-o" : state[node] ? "f-g" : "f-mut", 38);
+        svg += label("range", 210, 200, vars ? `允许范围：(${vars.low}, ${vars.high})` : "范围沿路径逐层收紧");
+        frames.push({ svg, cap, line: lines, vars: vars || {} });
+      }
+      function ok(id, low, high) {
+        const vars = { low: show(low), high: show(high) };
+        if (!(low < id && id < high)) {
+          snap(id, `${id} 不在 (${vars.low}, ${vars.high}) 内。它虽小于父节点 8，却落在根节点 5 的右子树里，必须大于 5。`, [4, 5], vars);
+          return false;
+        }
+        snap(id, `${id} 在 (${vars.low}, ${vars.high}) 内，继续检查它的子树。`, [4, 6, 7], vars);
+        state[id] = true;
+        const [left, right] = tree[id];
+        return (!left || ok(left, low, id)) && (!right || ok(right, id, high));
+      }
+      snap(null, "根节点没有限制，从 (-∞, +∞) 开始。", 8);
+      const valid = ok(5, -Infinity, Infinity);
+      snap(null, `返回 ${valid ? "True" : "False"}。and 会短路，节点 9 不必再检查。`, [6, 7, 8]);
+      return frames;
+    },
+  });
 })();

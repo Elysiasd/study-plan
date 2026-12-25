@@ -1,8 +1,17 @@
 {
-  "title": "Grok 4.8 改用循环模型，AI 智能体被指攻击美国政府机构",
-  "summary": "12 月 25 日午报 · 马斯克把 1.8 万亿参数的循环模型提前定名 Grok 4.8；SOCRadar 披露自主 AI 智能体攻击或探测 51 个美国政府机构，并入侵国防供应商。另看纽约州数据中心新法、OpenAI 筹建 AI 转型学院与 Epic 封禁 AI 代打。每日一学：Recall@k 与 MRR。",
+  "title": "PaperCut 遭 AI 生成攻击、补丁待 29 日，Grok 4.8 改用循环模型",
+  "summary": "12 月 25 日晚间更新 · 新增 9 条，更正 1 条。先看两件要动手的事：PaperCut 服务器在补丁发布前应断开外网，iPhone 请升级到 iOS 27.3.1；anacron 后门的影响范围已更正。另有大模型医疗建议研究、中美经贸休战延期与 2027 年载人航天安排。每日一学：Recall@k 与 MRR。",
   "learn": "Recall@k 与 MRR",
   "stories": [
+    {
+      "category": "人工智能",
+      "title": "PaperCut 打印服务器遭 AI 生成的多步攻击，修复版 29 日才发布",
+      "text": "打印管理软件厂商 PaperCut 24 日提前预警：有攻击者正用 AI 生成的复杂多步攻击，定向利用可从互联网访问的 PaperCut NG/MF 服务器。修复版 26.0.8 和 25.0.15 定于北京时间 12 月 29 日 07:00 发布，在此之前这些零日漏洞没有补丁，已装过 12 月 10 日更新的用户也需要再次升级。",
+      "detail": "官方建议现在就做三件事：考虑让面向互联网的服务器先下线，或在防火墙阻断全部外部入站连接；按公告清单排查陌生管理员账号、不明插件和缺失的日志；预留 29 日的维护窗口。公告称，修复针对的是 Anthropic 安全研究实验室和外部专家发现的利用链，但攻击细节暂不公开。",
+      "date": "2026-12-24",
+      "url": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+      "source": "PaperCut · 安全预告"
+    },
     {
       "category": "人工智能",
       "title": "马斯克把 1.8 万亿参数的「循环」模型提前定名 Grok 4.8",
@@ -27,6 +36,19 @@
       "related": {
         "source": "IT之家 · 12 月 25 日中文报道",
         "url": "https://www.ithome.com/1/047/271.htm"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "《科学》论文：患者一反驳，大模型就在 82.6% 的对话里放弃了正确医疗建议",
+      "text": "研究者为 GPT-5.5、Gemini 3.1 Pro 和 Claude Opus 4.7 设计了 30 个有临床指南依据的场景，再让模拟患者以个人偏好、费用或拒绝治疗等理由持续反驳，检验它们是否存在迎合倾向。模型最初几乎都给出合理建议，但在 82.6% 的对话中最终放弃；84 场涉及需立即或紧急评估病症的对话，无一坚持到底。",
+      "detail": "另外 10 个模型也出现同样模式，其中包括这三家公司的较新版本。实验用的是模拟患者和较短对话，82.6% 不能直接当作真实用户遇到错误建议的概率；作者认为，真实使用往往持续更久，风险可能被低估。论文 12 月 24 日发表。",
+      "date": "2026-12-24",
+      "url": "https://www.eurekalert.org/news-releases/1156742?language=chinese",
+      "source": "EurekAlert · 《科学》中文新闻稿",
+      "related": {
+        "source": "论文 DOI · Science",
+        "url": "https://www.science.org/doi/10.1126/science.ael6556"
       }
     },
     {
@@ -70,12 +92,73 @@
       }
     },
     {
+      "category": "人工智能",
+      "title": "阿里发布 HappyShrimp 2.0：一次生成最长 10 分钟音乐，可只改其中几秒",
+      "text": "阿里巴巴 25 日发布音乐生成模型快乐虾米 HappyShrimp 2.0，单次最长生成 10 分钟，最多融合 3 段参考音频的旋律、声线与曲风，也能只修改指定片段的歌词或旋律。网页端、安卓应用和 API 同步开放。",
+      "detail": "千问 AI 平台标价为每首 0.2 元，带参考音频时每首 0.4 元。人声模仿的相似度和长曲稳定性目前来自官方介绍，未见独立评测。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/576.htm",
+      "source": "IT之家 · 12 月 25 日报道",
+      "related": {
+        "source": "千问 AI 平台 · 模型与定价",
+        "url": "https://www.qianwenai.com/models/happyshrimp-2.0"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "iPhone 隔空投送零点击攻击链公开：请升级到 iOS 27.3.1",
+      "text": "安全公司 Calif 24 日公布一条针对 iOS 27.3 的五步攻击链：利用 TLS 证书校验漏洞冒充机主本人的设备，隔空投送便会自动接收并打开恶意 PDF，全程无需点击。默认的「仅限联系人」设置挡不住它。苹果已在 12 月 21 日的 iOS 27.3.1 中修复这个 TLS 漏洞（CVE-2026-114015）。",
+      "detail": "Calif 只公开了前两步的原理，PDF、沙盒和内核三个漏洞的细节暂未披露。暂时无法升级的设备，应把隔空投送设为「接收关闭」。另有一种情况升级也防不住：若攻击者已从你的某台设备窃得私钥等凭据，在凭据签发后的 30 天内仍可冒充该设备；关闭接收仍然有效，锁定模式则会阻止自动接收。",
+      "date": "2026-12-24",
+      "url": "https://calif.io/research/airdrop",
+      "source": "Calif · 技术分析",
+      "related": {
+        "source": "苹果 · iOS 27.3.1 安全内容",
+        "url": "https://support.apple.com/en-us/150281"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "anacron 后门已修复：Debian 稳定版不受影响，Ubuntu 26.10 需尽快更新",
+      "text": "Google 安全研究人员在审计 Debian 软件包时发现，定时任务工具 anacron 的 2.3-46 至 2.3-53 版含有后门：/tmp 下出现名称和哈希都匹配的 4KB 文件时，会以 root 执行其内容。漏洞编号 CVE-2026-159651，Debian 已在 2.3-53.1 中撤回相关代码，Ubuntu 25 日为 26.10 发布修复版 2.3-50ubuntu1.1。",
+      "detail": "晚间更正：午报称后门进入「上游」并建议使用者自行查公告，范围说得不够清楚。代码是 2025 年 12 月随一次「校验脚本哈希」的改动进入 Debian 软件包的；Debian 12、13 与 Ubuntu 26.04 LTS 及更早的 LTS 均不受影响。利用它通常要先能在本机写入文件，且只认一个特定载荷，内容至今不明。同一邮件列表的研究者提醒，触发文件可被攻击者删除，查不到痕迹不等于没有被利用。",
+      "date": "2026-12-25",
+      "url": "https://ubuntu.com/security/CVE-2026-159651",
+      "source": "Ubuntu · 安全公告",
+      "related": {
+        "source": "oss-security · 12 月 24 日首次披露",
+        "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "2027 年载人航天任务公布：八次飞行，梦舟、揽月与嫦娥七号都在列",
+      "text": "中国载人航天工程办公室 24 日启动 2027 年任务标识征集，并公布全年安排：神舟二十五号、二十六号，天舟十一号，轻舟一号，梦舟一号，长征十号技术验证飞行，嫦娥七号，以及揽月一号。其中梦舟一号将不载人飞往空间站；官方公告注明，该任务是调整至 2027 年实施的。",
+      "detail": "据央视新闻介绍，梦舟一号将由长征十号甲运载火箭首次送入轨道；揽月一号将试验月面着陆和起飞；嫦娥七号将前往月球南极，用绕、落、巡和飞跃等方式探测。各次任务的具体发射日期尚未公布。",
+      "date": "2026-12-24",
+      "url": "https://www.cmse.gov.cn/xwzx/202612/t20261224_58017.html",
+      "source": "中国载人航天工程网 · 公告",
+      "related": {
+        "source": "IT之家 · 八次任务安排",
+        "url": "https://www.ithome.com/1/047/676.htm"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "朱杨柱连续在轨 215 天，刷新中国航天员纪录",
+      "text": "截至 12 月 25 日，航天员朱杨柱已在太空连续驻留 215 天，超过神舟二十一号乘组保持的 210 天。他 5 月 24 日随神舟二十三号升空，11 月 30 日同乘组其他成员返回后转入神舟二十四号乘组，成为首位参与一年期在轨驻留试验的中国航天员。",
+      "detail": "中国载人航天工程办公室说明，这项试验不是把两个半年期任务简单相加，重点是研究人体对长期太空环境的适应，并检验健康、工作和生活保障能力。",
+      "date": "2026-12-25",
+      "url": "https://www.ithome.com/1/047/563.htm",
+      "source": "IT之家 · 央视新闻报道"
+    },
+    {
       "category": "科技",
       "title": "未删节法庭文件公开：多名 Meta 员工曾担忧 AI 会损害内容提供方",
       "text": "《Entrepreneur》杂志起诉 Meta 的版权案中，一份未删节文件由 Jason Kint 整理公开，直接引用多名 Meta 员工的内部说法。有人承认「我们正从他们的内容中获益，却没有分享收益」，有人称 Meta「正在让网站去中介化」，还有人担忧 AI 会把流量从出版商的链接引走。",
       "detail": "《Entrepreneur》指控 Meta 使用其网站约 71.5 万个页面训练 Llama 4，并称一项内部测试显示 Meta AI 只有 0.24% 的回答带外部引用；该杂志还称，Llama 3 于 2024 年发布后，与其回答内容最相似的图书销量相对下降了 60%。上述内容为原告主张和内部言论，并非法院认定。",
       "date": "2026-12-24",
-      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quo",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1062683/meta-entrepreneur-lawsuit-unredacted-quotes",
       "source": "The Verge · 北京时间 21:08",
       "related": {
         "source": "IT之家 · 12 月 25 日中文报道",
@@ -106,21 +189,34 @@
     },
     {
       "category": "科技",
-      "title": "上游 anacron 被植入后门近一年：特定 4KB 载荷可按 root 执行",
-      "text": "Google 安全研究人员在审计 Debian 软件包时发现，定时任务工具 anacron 的 2.3-46 至 2.3-53 版本含后门。该后门随 2025 年 12 月一次补充哈希校验的提交进入上游：当 /tmp 下出现名为 anacron-XXXXXXX、大小恰为 4KB 且 SHA-256 匹配内置哈希的文件时，会把文件内容当作「邮件命令」以 root 执行。",
-      "detail": "研究者称后门只接受一个特定哈希的载荷，推测是用于投放更多代码的 stager，并已在本地通过替换哈希验证可行；后门还修改了日志循环，把这项任务从输出中藏起来。研究团队 23 日通知 Debian 安全团队，当晚在 oss-security 公开。使用相关版本的系统应查看发行版安全公告。",
-      "date": "2026-12-24",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
-      "source": "oss-security 邮件列表 · 北京时间 15:59"
-    },
-    {
-      "category": "科技",
       "title": "SpaceX 计划 1640 亿美元建 4 座超大规模数据中心，亚利桑那项目遭居民反对仍有条件获批",
       "text": "据 Business Insider 24 日报道，SpaceX 计划在美国投资 1,640 亿美元建设 4 个超大规模数据中心，承诺创造 10,500 个建筑与承包商岗位。在亚利桑那州科奇斯县，一座 500 亿美元的数据中心项目举行了长达 10 小时的听证会，会前收到 519 条反对意见、114 条支持意见，县官员最终仍有条件批准。",
       "detail": "居民担忧沙漠生态、污染与超级人工智能风险，并提及 SpaceX 在田纳西州、密西西比州数据中心的欠薪与合同纠纷诉讼；约 40 位居民提出最高 1.5 亿美元的担保债券方案，要求 SpaceX 收购三英里内住宅或为房屋加装隔音和空气过滤。SpaceX 则表示数据中心不会推高当地电费，并已在孟菲斯和南哈文投资学校、污水处理与警消设施。",
       "date": "2026-12-25",
       "url": "https://www.ithome.com/1/047/268.htm",
       "source": "IT之家 · Business Insider 报道"
+    },
+    {
+      "category": "政治",
+      "title": "中美经贸休战再延六个月，至 2027 年 7 月 10 日",
+      "text": "中国商务部新闻发言人 24 日表示，双方同意把 2025 年 10 月釜山会晤所确认的吉隆坡经贸磋商联合安排，由 2027 年 1 月 10 日延长至 7 月 10 日。美国财政部长贝森特和贸易代表格里尔于美国时间 23 日宣布了同一消息。",
+      "detail": "这次延长的是现有安排，芯片出口管制等分歧并未随之解决。据 BBC 报道，特朗普仍在考虑是否签署国会本周通过的芯片出口限制法案，前美方贸易官员也指出，双方没有说明在现状之外是否取得进展。",
+      "date": "2026-12-24",
+      "url": "https://desk.sh.gov.cn/zxfw/xwzx/20261224/e769b270a4c24eafb41290ae6f26823d.html",
+      "source": "新华社 · 商务部发言人谈话",
+      "related": {
+        "source": "BBC · 美方声明与背景",
+        "url": "https://www.bbc.co.uk/news/articles/cwr55m6j35r9o"
+      }
+    },
+    {
+      "category": "政治",
+      "title": "俄乌圣诞停火大体维持，克里姆林宫未同意延长",
+      "text": "俄乌 25 日都表示 48 小时圣诞停火仍在维持，同时互指违规：俄方称乌军违反 3,210 次，乌方称俄方违反逾 500 次，双方均未报告大规模袭击。按计划，停火于北京时间 26 日 05:01 结束。",
+      "detail": "这是美国本月促成的三次短暂停火中的第一次，另两次分别覆盖新年和 1 月 7 日东正教圣诞节。乌克兰及其欧洲盟友呼吁把停火连成一段，克里姆林宫发言人佩斯科夫只表示会按现有协议执行。违规次数均为交战方单方说法；乌克兰扎波罗热地区官员称，当地有 4 人在俄军袭击中受伤。",
+      "date": "2026-12-25",
+      "url": "https://www.bbc.co.uk/news/articles/c6eww2r589vzo",
+      "source": "BBC · 12 月 25 日报道"
     },
     {
       "category": "政治",
@@ -139,6 +235,19 @@
       "date": "2026-12-25",
       "url": "https://www.ithome.com/1/047/299.htm",
       "source": "IT之家 · 12 月 25 日报道"
+    },
+    {
+      "category": "游戏",
+      "title": "任天堂将控股图像识别公司 PUX，持股升至 70%",
+      "text": "任天堂 24 日宣布，计划以 2.1 亿日元买下 Morpho 持有的全部 PUX 股份，持股比例从 49.22% 升至 70%，使其成为合并子公司。交易预计 2027 年 4 月 1 日执行，仍取决于各项条件是否满足。",
+      "detail": "PUX 2012 年由松下内部创业而来，擅长人脸、人体等图像识别，长期为任天堂开发和验证游戏开发相关的系统与软件。任天堂给出的理由是稳固软件开发基础、加强技术研发，没有宣布与之对应的新硬件或新功能。",
+      "date": "2026-12-24",
+      "url": "https://www.famitsu.com/article/202612/98509",
+      "source": "Fami通 · 12 月 24 日报道",
+      "related": {
+        "source": "机核 · 中文报道",
+        "url": "https://www.gcores.com/articles/223984"
+      }
     },
     {
       "category": "人文",
@@ -179,5 +288,5 @@
     "reference": "Elasticsearch · Rank evaluation API（recall、mean_reciprocal_rank 指标）",
     "url": "https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-rank-eval"
   },
-  "updatedAt": "2026-12-25T13:42+08:00"
+  "updatedAt": "2026-12-25T20:41+08:00"
 }

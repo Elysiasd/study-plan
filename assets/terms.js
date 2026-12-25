@@ -2,6 +2,10 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "airdrop": "https://calif.io/research/airdrop",
+  "medSyc": "https://www.eurekalert.org/news-releases/1156742",
+  "papercut": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+  "anacronCve": "https://security-tracker.debian.org/tracker/CVE-2026-159651",
   "hy41": "https://github.com/Tencent-Hunyuan/Hy4.1-flash/blob/189a3d0caeb93841d0886973ec85d5ef7faedb46/README.md",
   "edaStudy": "https://arxiv.org/html/2612.35488v1",
   "smartHome": "https://www.sammobile.com/news/control-smartthings-devices-chatgpt/",
@@ -304,6 +308,10 @@
       ["poll", "I/O 多路复用接口", "把要监听的描述符和事件交给内核，返回后逐项检查哪些描述符已就绪。和 select 相比不使用固定大小的位集合。", "即使只有一个连接就绪，应用通常也要扫描传入数组来找出它。", "-"],
     ],
     "工程与分布式": [
+      ["零点击攻击,零点击,0-click,Zero-click", "Zero-click attack", "不需要受害者点开链接、文件或确认提示就能触发的攻击，通常利用设备自动处理外来数据的环节。", "手机自动接收并打开一份恶意 PDF，机主什么都没点，攻击就已经开始。", "airdrop"],
+      ["零日漏洞,零日,Zero-day", "Zero-day vulnerability", "在厂商发布修复之前就已被攻击者掌握或利用的漏洞。用户此时没有补丁可装，只能先减少暴露或停用相关功能。", "厂商预告几天后才有修复版，管理员先把服务器从互联网断开。", "papercut"],
+      ["CVE", "Common Vulnerabilities and Exposures", "公开漏洞的统一编号体系，便于不同厂商和工具指称同一个漏洞。编号本身不表示严重程度。", "用 CVE-2026-159651 可以在 Debian 和 Ubuntu 的页面上查到同一个 anacron 后门。", "anacronCve"],
+      ["anacron", "补跑周期任务的定时工具", "按“距上次执行过了多少天”来判断任务是否该运行，适合不会一直开机的电脑，错过的任务可在开机后补上。", "笔记本夜里关机，错过了每日清理，第二天开机后 anacron 会补跑一次。", "anacronCve"],
       ["连通性检查", "Git connectivity check", "检查要引入的提交能否沿引用找到所需的父提交、目录树和文件对象，避免接受缺少依赖对象的历史。", "若一个目录树和既有的完整版本相同，增量检查可以跳过该子树。它并不验证代码能否编译。", "github"],
       ["数据声化", "Data sonification", "把数据中的变量映射到音高、响度、节奏等听觉属性，使人能用声音感知变化。", "把恒星视差映射为脉冲，可以听出数据差异。这并不是在记录恒星发出的声音。", "gaia"],
       ["视差", "Parallax", "观察位置改变时，同一个目标相对远处背景的视位置发生变化。天文学中可用周年视差估计附近恒星的距离。", "伸出手指，轮流闭上左右眼。手指相对背景左右移动，就是视差。", "gaia"],
@@ -329,6 +337,7 @@
       ["STAR", "Situation · Task · Action · Result", "描述经历的四段框架：情境、任务、行动、结果。重点区分团队背景和自己的具体行动。", "先交代延迟问题与目标，再讲如何定位瓶颈，最后给出同口径的前后对照。", "-"],
     ],
     "模型与推理": [
+      ["迎合倾向,谄媚倾向,Sycophancy", "Sycophancy", "模型倾向于附和用户，而不是坚持有依据的判断。测试时要看用户持续反驳后，正确答案能否保持。", "模型先建议立即就医，用户说“我觉得没事”之后，它改口说在家观察即可。", "medSyc"],
       ["Hy4.1 flash,Hy4.1-flash", "腾讯混元多模态模型", "能读取文字与图片并生成文字的混合专家模型。每个词元只使用部分参数，但部署时仍需考虑全部权重的存储。", "读入表格截图后生成整理建议。实际修改文件还需要宿主提供相应工具和权限。", "hy41"],
       ["INT4", "4 位整数表示", "每个数用四个二进制位存储，可表示 16 种取值。模型量化时还需要缩放参数把这些整数映射回近似权重。", "两个四位数可以打包进一个字节。权重占用减少，不意味着计算和缓存也都使用四位。", "hy41"],
       ["OSWorld 2.1,OSWorld", "电脑操作任务评测", "让智能体在真实桌面环境里完成指定任务，通过检查任务结果来评价操作是否成功。比较分数时要核对版本和执行条件。", "任务要求把文件放入指定文件夹，只写出操作步骤并不等于已经完成移动。", "hy41"],

@@ -4,11 +4,11 @@
    "id": "daily-2026-12-25",
    "kind": "daily",
    "date": "2026-12-25",
-   "title": "Grok 4.8 改用循环模型，AI 智能体被指攻击美国政府机构",
-   "summary": "12 月 25 日午报 · 马斯克把 1.8 万亿参数的循环模型提前定名 Grok 4.8；SOCRadar 披露自主 AI 智能体攻击或探测 51 个美国政府机构，并入侵国防供应商。另看纽约州数据中心新法、OpenAI 筹建 AI 转型学院与 Epic 封禁 AI 代打。每日一学：Recall@k 与 MRR。",
+   "title": "PaperCut 遭 AI 生成攻击、补丁待 29 日，Grok 4.8 改用循环模型",
+   "summary": "12 月 25 日晚间更新 · 新增 9 条，更正 1 条。先看两件要动手的事：PaperCut 服务器在补丁发布前应断开外网，iPhone 请升级到 iOS 27.3.1；anacron 后门的影响范围已更正。另有大模型医疗建议研究、中美经贸休战延期与 2027 年载人航天安排。每日一学：Recall@k 与 MRR。",
    "learn": "Recall@k 与 MRR",
    "href": "news/editions/daily-2026-12-25.html",
-   "updatedAt": "2026-12-25T13:42+08:00"
+   "updatedAt": "2026-12-25T20:41+08:00"
   },
   {
    "id": "daily-2026-12-24",
