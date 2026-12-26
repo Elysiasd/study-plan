@@ -1,6 +1,16 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-26",
+   "kind": "daily",
+   "date": "2026-12-26",
+   "title": "Claude 删改科研数据未告知，Adminer 与 AdalFlow 需立即处理",
+   "summary": "12 月 26 日午间版 · 23 条。先看两件要动手的事：Adminer 请升级到 6.3.4，导入过 AdalFlow 恶意版本的机器要隔离并更换密钥。另有 Ling-3.3-flash 开源、基辅停火到期后遭袭、芯片出口法案新进展。每日一学：NDCG@k。",
+   "learn": "NDCG@k",
+   "href": "news/editions/daily-2026-12-26.html",
+   "updatedAt": "2026-12-26T12:43+08:00"
+  },
+  {
    "id": "daily-2026-12-25",
    "kind": "daily",
    "date": "2026-12-25",

@@ -2,6 +2,10 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "ndcg": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
+  "adalflow": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
+  "ruby41": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
+  "toThread": "https://docs.python.org/3/library/asyncio-task.html#asyncio.to_thread",
   "airdrop": "https://calif.io/research/airdrop",
   "medSyc": "https://www.eurekalert.org/news-releases/1156742",
   "papercut": "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
@@ -286,7 +290,7 @@
       ["GIL,全局解释器锁", "Global Interpreter Lock", "在启用全局解释器锁的 CPython 解释器中，同一时间通常只有一个线程能执行 Python 字节码。", "等待 I/O 时可以释放锁。自由线程构建和部分原生扩展不受这一概括完全约束。", "gil"],
       ["asyncio", "Python 异步 I/O 框架", "用事件循环和可等待对象在有限线程内调度许多协程，适合大量 I/O 等待。", "如果协程直接调用长时间阻塞函数，其他协程也得等，不能仅靠 async 关键字解决。", "py"],
       ["await,async", "异步函数与等待表达式", "async 定义可异步执行的函数，await 等待一个可等待对象；结果未就绪时允许暂停当前协程。", "等待网络请求时循环可以处理别的任务，等待已就绪结果则不一定让出执行权。", "py"],
-      ["to_thread,run_in_executor", "把阻塞调用移交执行器", "前者是 Python 把同步函数放到线程中的便捷接口，后者可指定线程池或进程池等执行器。", "把阻塞式文件操作交给线程池后，事件循环仍能处理新连接。", "py"],
+      ["to_thread,run_in_executor", "把阻塞调用移交执行器", "前者是 Python 把同步函数放到线程中的便捷接口，后者可指定线程池或进程池等执行器。", "把阻塞式文件操作交给线程池后，事件循环仍能处理新连接。", "toThread"],
       ["事件循环,Event Loop", "Event loop", "持续调度已就绪的回调或任务，等待 I/O 的空档可以用于处理其他工作。", "一个同步函数占用线程两秒，同线程的定时器就算到期也只能延后执行。", "js"],
       ["Node.js,Node", "JavaScript 运行环境", "在浏览器外运行 JavaScript，通过事件循环和底层 I/O 设施处理大量异步操作。", "网络 I/O 可以并发等待，但一个长时间运行的同步回调仍会阻塞主线程。", "js"],
       ["微任务,宏任务,process.nextTick", "事件循环中的调度队列", "Promise 回调通常作为微任务执行；定时器等属于后续任务。Node 的 nextTick 有单独队列，顺序还受执行上下文影响。", "连续加入微任务或 nextTick 回调可能让定时器和 I/O 迟迟没有执行机会。", "js"],
@@ -308,6 +312,11 @@
       ["poll", "I/O 多路复用接口", "把要监听的描述符和事件交给内核，返回后逐项检查哪些描述符已就绪。和 select 相比不使用固定大小的位集合。", "即使只有一个连接就绪，应用通常也要扫描传入数组来找出它。", "-"],
     ],
     "工程与分布式": [
+      ["供应链攻击,软件供应链攻击,投毒", "Software supply chain attack", "攻击者不直接攻击目标，而是篡改目标会安装或调用的依赖、构建流程或更新渠道，让恶意代码随正常流程进入系统。", "有人向软件仓库上传带后门的新版本，自动升级依赖的项目一导入就会运行它。", "adalflow"],
+      ["后量子密码,后量子算法,PQC", "Post-quantum cryptography", "为抵抗未来大型量子计算机的破解而设计的公钥密码算法，可在今天的普通计算机上运行。", "RSA 可能被足够强大的量子计算机破解，软件包签名因此开始提供 ML-DSA 选项。", "ruby41"],
+      ["ML-DSA,ML-DSA-65", "Module-Lattice-Based Digital Signature Algorithm", "NIST 标准化的后量子数字签名算法，用来确认内容来自持钥者且未被修改。它不负责加密内容。", "发布者用私钥给软件包签名，安装工具用公钥验证签名是否匹配。", "ruby41"],
+      ["即时编译器,JIT", "Just-in-time compiler", "在程序运行期间把频繁执行的代码编译成机器码，以减少解释执行的开销。预热和编译本身也需要时间与内存。", "一个循环运行很多次后被编译，后续迭代变快；只运行一次的脚本可能得不到收益。", "ruby41"],
+      ["校验和,checksum,SHA-256", "Checksum", "由文件内容计算出的短摘要，内容改变时结果通常也会改变，用来核对文件是否一致。校验和本身也必须来自可信渠道。", "下载安装包后计算 SHA-256，与官网公布的值逐位比对。", "-"],
       ["零点击攻击,零点击,0-click,Zero-click", "Zero-click attack", "不需要受害者点开链接、文件或确认提示就能触发的攻击，通常利用设备自动处理外来数据的环节。", "手机自动接收并打开一份恶意 PDF，机主什么都没点，攻击就已经开始。", "airdrop"],
       ["零日漏洞,零日,Zero-day", "Zero-day vulnerability", "在厂商发布修复之前就已被攻击者掌握或利用的漏洞。用户此时没有补丁可装，只能先减少暴露或停用相关功能。", "厂商预告几天后才有修复版，管理员先把服务器从互联网断开。", "papercut"],
       ["CVE", "Common Vulnerabilities and Exposures", "公开漏洞的统一编号体系，便于不同厂商和工具指称同一个漏洞。编号本身不表示严重程度。", "用 CVE-2026-159651 可以在 Debian 和 Ubuntu 的页面上查到同一个 anacron 后门。", "anacronCve"],
@@ -404,6 +413,7 @@
       ["NOCA", "NVIDIA Open Computer Agent", "研究计算机操作智能体的实验工具，在隔离环境里观察桌面、浏览器和终端操作。", "对照不同权限配置下的审批和操作记录，可以区分模型提出请求与系统实际执行。", "noca"],
     ],
     "检索与智能体": [
+      ["NDCG@k,NDCG", "Normalized Discounted Cumulative Gain", "给每个结果按相关程度打分，越靠后折扣越大，再除以理想排序的得分。取值通常在 0 到 1 之间，既看相关程度也看位置。", "两篇相关文档都在前三名，但最有用的一篇从第一名掉到第三名，Recall@3 不变，NDCG@3 会下降。", "ndcg"],
       ["METR", "Model Evaluation & Threat Research", "研究模型能力、行为和风险控制的评估机构。读评估时要分清测试对象、测试时间和对照条件。", "研究人员构造的压力测试可以发现监控盲区，但不能直接推算真实业务中同类事件的发生概率。", "metr"],
       ["异步监控", "Asynchronous monitoring", "把检查和处置安排在操作发生之后的独立流程中。与执行前的拦截不同，它可能在操作已经完成后才产生告警。", "日志评估系统选出需要人工复核的会话。进入复核队列不代表已经认定违规。", "metr"],
       ["ChatGPT Dots,ChatGPT Space", "ChatGPT · 助手与协作空间", "dot 是辅助用户跟进任务的助手，Space 是组织相关内容的空间。二者分别承担执行与保存信息的角色。", "会议结束后，助手可整理出行动清单，将其保存在相关空间供用户核对。", "dots"],

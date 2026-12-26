@@ -510,4 +510,71 @@
       return frames;
     },
   });
+
+  SA.def("asyncio-blocking", {
+    title: "同样等 0.5 秒，心跳为什么会停？",
+    w: 420, h: 170, dt: 2500,
+    build() {
+      return [
+        ["直接调用", "time.sleep(0.5)", "等待轮到自己", "未使用", "f-o", "f-mut", "f-mut", "协程里直接调用同步函数。它没有 await，事件循环所在的线程被占住。"],
+        ["直接调用", "仍在 sleep", "0.1 秒已到，未执行", "未使用", "f-o", "f-o", "f-mut", "心跳任务的定时器已经到期，但线程回不到事件循环，没有人来唤醒它。"],
+        ["直接调用", "返回", "0.5 秒才第一次跳动", "未使用", "f-g", "f-o", "f-mut", "阻塞结束后循环才恢复。同一循环里的其他请求也会一起晚 0.5 秒。"],
+        ["改用 to_thread", "await 结果", "等待 0.1 秒", "time.sleep(0.5)", "f-mut", "f-mut", "f-o", "把同步函数交给工作线程。当前协程在 await 处挂起，线程回到事件循环。"],
+        ["改用 to_thread", "await 结果", "0.1 秒准时跳动", "仍在 sleep", "f-mut", "f-g", "f-o", "阻塞仍然存在，只是换到了别的线程，心跳可以按时执行。"],
+        ["改用 to_thread", "拿到返回值", "继续跳动", "空闲", "f-g", "f-g", "f-mut", "工作线程完成后通知事件循环，协程从 await 之后继续。"],
+      ].map(([mode, a, b, worker, sa, sb, sw, cap]) => ({
+        cap,
+        svg: label("mode", 210, 18, mode) +
+          label("loop", 145, 48, "事件循环线程") + label("pool", 345, 48, "工作线程") +
+          cell("a", 145, 80, a, sa, 170) + cell("b", 145, 130, b, sb, 170) +
+          cell("w", 345, 80, worker, sw, 130),
+      }));
+    },
+  });
+
+  SA.def("lc146", {
+    title: "容量为 2：读过的 1 为什么能留下？",
+    w: 420, h: 150, dt: 2200,
+    code: [
+      "def get(self, key):",
+      "    if key not in self.map: return -1",
+      "    x = self.map[key]",
+      "    self._remove(x); self._add(x)",
+      "    return x.v",
+      "def put(self, key, value):",
+      "    if key in self.map: self._remove(self.map[key])",
+      "    self.map[key] = Node(key, value)",
+      "    self._add(self.map[key])",
+      "    if len(self.map) > self.cap:",
+      "        old = self.tail.prev",
+      "        self._remove(old); del self.map[old.k]",
+    ],
+    build() {
+      const cap = 2, frames = [];
+      let list = [];
+      function snap(op, note, lines, result, hot) {
+        frames.push({
+          cap: note, line: lines, vars: { 操作: op, 返回: result ?? "无", 数量: list.length },
+          svg: label("op", 210, 18, op) + label("new", 62, 50, "最近使用") + label("old", 358, 50, "最久未用") +
+            line(62, 92, 358, 92, "ln c-ink") + cell("head", 62, 92, "head", "f-mut", 56) + cell("tail", 358, 92, "tail", "f-mut", 56) +
+            list.map(([k, v], i) => cell("n" + k, 145 + i * 65, 92, `${k}:${v}`, k === hot ? "f-g" : "f-a", 50)).join(""),
+        });
+      }
+      function put(k, v) {
+        list = [[k, v], ...list.filter(([x]) => x !== k)];
+        if (list.length <= cap) return snap(`put(${k}, ${v})`, `写入 ${k}，放到表头。`, [8, 9], null, k);
+        snap(`put(${k}, ${v})`, `先把 ${k} 放到表头，此时共有 ${list.length} 个节点，超出容量。`, [8, 9, 10], null, k);
+        const [old] = list.pop();
+        snap(`put(${k}, ${v})`, `删除表尾前的 ${old}，并用节点里保存的键同步删掉哈希表条目。`, [11, 12], null, k);
+      }
+      function get(k) {
+        const hit = list.find(([x]) => x === k);
+        if (!hit) return snap(`get(${k})`, `哈希表里没有 ${k}，返回 -1，链表顺序不变。`, 2, -1);
+        list = [hit, ...list.filter(([x]) => x !== k)];
+        snap(`get(${k})`, `读到 ${k} 也算使用，把它移到表头。`, [3, 4, 5], hit[1], k);
+      }
+      put(1, 1); put(2, 2); get(1); put(3, 3); get(2);
+      return frames;
+    },
+  });
 })();
