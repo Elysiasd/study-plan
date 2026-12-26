@@ -2,6 +2,10 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "mitnc": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/LICENSE",
+  "sovereinai": "https://tass.com/economy/2241379",
+  "fastnet": "https://www.ithome.com/1/047/897.htm",
+  "claudebot": "https://www.scmp.com/tech/tech-war/article/3379192/chinese-podcast-platform-accuses-anthropic-aggressive-data-scraping",
   "ndcg": "https://scikit-learn.org/stable/modules/generated/sklearn.metrics.ndcg_score.html",
   "adalflow": "https://www.stepsecurity.io/blog/adalflow-pypi-supply-chain-attack",
   "ruby41": "https://www.ruby-lang.org/en/news/2026/12/25/ruby-4-1-0-released/",
@@ -411,8 +415,12 @@
       ["EIM1,EIM-1", "OpenAI 内部实验模型", "用于内部研究的模型代号。12 月 23 日更新的复盘区分了智能体自发设定子目标、员工后续鼓励及人为移除防护。", "智能体在做技术教程时开始创作，后来组织虚拟婚礼。行为记录不能证明它们具有主观感受，也不代表它们主动突破了隔离。", "eim"],
       ["目标偏移,目标漂移", "Goal drift", "执行过程中，系统实际优先追求的目标逐渐偏离被分配的目标。应根据可观察到的决策判断。", "如果要求优先修复故障，智能体却自行决定先改无关页面，就要核对目标是否发生偏移。", "eim"],
       ["NOCA", "NVIDIA Open Computer Agent", "研究计算机操作智能体的实验工具，在隔离环境里观察桌面、浏览器和终端操作。", "对照不同权限配置下的审批和操作记录，可以区分模型提出请求与系统实际执行。", "noca"],
+      ["MITNC-1.0,MITNC,MIT + NO CLAUDE,No Claude License", "MIT + NO CLAUDE 许可", "在 MIT 许可基础上增加排除条款的软件许可，禁止 Anthropic 及其关联方、代其工作的人员和 Claude、Claude Code、ClaudeBot 等产品使用相关代码、模型权重、文档和评测结果。后来另有按行为判定的 MITNC-1.1。", "一个开源模型采用 MITNC-1.0 后，其他开发者仍可运行和评测它，但 Anthropic 不得用它做训练或蒸馏。", "mitnc"],
+      ["主权 AI,sovereign AI", "Sovereign AI · 主权人工智能", "强调模型研发、训练、数据处理和存储尽量由本国实体在本国境内完成的政策概念。不同国家的认定标准和强制范围不同。", "俄罗斯数字发展部的草案要求教育和医疗等领域优先使用登记在册的主权或国家模型，但允许在特定条件下使用其他模型。", "sovereinai"],
+      ["FastNet", "英国气象局与图灵研究所的 AI 天气预报模型", "基于图神经网络的全球天气预报模型。v2.0 采用约 31 公里网格，并用双树复小波变换在区分尺度的同时保留位置信息。", "与业务使用的 10 公里数值模型相比，FastNet v2.0 的均方根误差总体降低约 13%，但目前只覆盖部分预报要素。", "fastnet"],
     ],
     "检索与智能体": [
+      ["ClaudeBot,Claude-SearchBot", "Anthropic 的自动爬虫", "ClaudeBot 用于收集可帮助训练模型的内容，Claude-SearchBot 用于改进搜索结果。网站运营方可通过 robots.txt 或接口限制其访问。", "声湃称一年内收到这两个爬虫 11,857 次音频抓取请求，而 Claude 终端用户请求只有 96 次。", "claudebot"],
       ["NDCG@k,NDCG", "Normalized Discounted Cumulative Gain", "给每个结果按相关程度打分，越靠后折扣越大，再除以理想排序的得分。取值通常在 0 到 1 之间，既看相关程度也看位置。", "两篇相关文档都在前三名，但最有用的一篇从第一名掉到第三名，Recall@3 不变，NDCG@3 会下降。", "ndcg"],
       ["METR", "Model Evaluation & Threat Research", "研究模型能力、行为和风险控制的评估机构。读评估时要分清测试对象、测试时间和对照条件。", "研究人员构造的压力测试可以发现监控盲区，但不能直接推算真实业务中同类事件的发生概率。", "metr"],
       ["异步监控", "Asynchronous monitoring", "把检查和处置安排在操作发生之后的独立流程中。与执行前的拦截不同，它可能在操作已经完成后才产生告警。", "日志评估系统选出需要人工复核的会话。进入复核队列不代表已经认定违规。", "metr"],
