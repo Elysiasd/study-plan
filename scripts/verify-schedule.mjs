@@ -87,3 +87,12 @@ test("队列无可练习项时返回空数组，同日新技能保持输入顺�
   assert.deepEqual(queue(skills, [], today, 1), skills);
   assert.deepEqual(queue(skills, [attempt(today, 1), attempt(today, 1, false, "b")], today, 1), []);
 });
+
+test('画像回放的每个状态都与当时的排程一致，不含未来或其他技能', () => {
+  const rows = [attempt('2026-12-21',1),attempt('2026-12-24',2),attempt('2026-12-27',1,false)];
+  const seen = [];
+  const value = summarize('a', [...rows, attempt(today,1,true,'b'),attempt('2027-01-01',1)], today,
+    (row, state) => seen.push([row, state]));
+  assert.deepEqual(seen, rows.map((row,i) => [row,summary(rows.slice(0,i+1))]));
+  assert.deepEqual(value, seen.at(-1)[1]);
+});

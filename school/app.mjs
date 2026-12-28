@@ -1,5 +1,5 @@
 import { skills } from './skills.mjs?v=3';
-import { summarize } from './schedule.mjs';
+import { summarize } from './schedule.mjs?v=4';
 import { dailyPlan } from './daily.mjs?v=3';
 import { renderWeek, renderMistakes } from './insights.mjs';
 import { beijingDate, dayNumber, openJournal, questionFor } from './session.mjs?v=3';
@@ -17,7 +17,35 @@ const summary = skill => summarize(skill.id, journal.attempts, today);
 const short = iso => `${Number(iso.slice(5,7))} 月 ${Number(iso.slice(8))} 日`;
 const lesson = skill => `../${preview ? '?today=' + today : ''}#day/${skill.day}`;
 const journal = openJournal(() => preview ? { getItem: () => null, setItem() {} } : localStorage, skills);
-let day, cloud;
+let day, cloud, profile, topics;
+
+// Keep the practice and assessment forms mounted when switching views. The
+// optional report never owns a second journal, network client or persisted score.
+async function view() {
+  const showing = location.hash === '#profile';
+  const title = showing ? '个人能力画像' : '技能复测';
+  document.title = `${title} · 个人 AI 学校`;
+  document.querySelector('h1').textContent = title;
+  $('study-intro').hidden = showing;
+  $('study-view').hidden = showing;
+  $('domain').hidden = !showing;
+  $('profile-view').hidden = !showing;
+  for (const link of document.querySelectorAll('.school-nav a')) {
+    if (link.hash === (showing ? '#profile' : '#study')) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  }
+  if (!showing) return;
+  try {
+    const { createGrowthView } = await import('./growth-view.mjs');
+    profile ??= createGrowthView({skills, journal, day, today, lesson, labels, planToday, preview, topics});
+    profile.refresh();
+    $('profile-loading').hidden = true;
+    $('profile-content').hidden = false;
+  } catch {
+    $('profile-loading').hidden = false;
+    $('profile-loading').textContent = '画像暂时无法加载，请刷新重试。技能复测仍可使用。';
+  }
+}
 
 const deferKey = 'studyplan.school.defer.v1';
 let deferWarning = '';
@@ -53,6 +81,7 @@ function progress(active, currentId) {
     showQuestion();
     return true;
   });
+  if (location.hash === '#profile') profile?.refresh();
   renderWeek(skills, journal.attempts, today);
   renderMistakes(skills, journal.attempts, today, lesson, currentId);
   $('warning').textContent = [journal.warning, deferWarning].filter(Boolean).join(' ');
@@ -162,6 +191,7 @@ async function start() {
   if (!response.ok) throw Error('Missing plan');
   const plan = await response.json();
   day = dayNumber(plan.start, today);
+  topics = new Map(plan.days.map(d => [d.n, d.mod]));
   $('date').textContent = `${preview ? '预览 · ' : ''}${today} 北京时间`;
   $('week').onchange = () => renderWeek(skills, journal.attempts, today);
   $('restore').onclick = () => {
@@ -182,5 +212,11 @@ async function start() {
     await cloud.sync();
   }
   showQuestion();
+  window.addEventListener('hashchange', () => {
+    void view();
+    document.querySelector('h1').focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:'instant'});
+  });
+  await view();
 }
 start().catch(() => { panel.textContent = '无法加载练习，请检查网络后刷新重试。'; });

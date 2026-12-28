@@ -81,8 +81,15 @@ async function run(){
     assert.equal(await a.evaluate(k=>localStorage.getItem(k),authKey),auth);
     const b=await device();
     await b.reload();
+    await b.locator('nav a[href="#profile"]').click();
+    await b.locator('#profile-stats').waitFor();
+    assert.match(await b.locator('#profile-stats').innerText(),/0 \/ 12/);
     await b.locator('#cloud-toggle').click();
     await wait(b,3);
+    assert.match(await b.locator('#profile-stats').innerText(),/1 \/ 12/);
+    assert.match(await b.locator('#profile-stats dd').last().innerText(),/1 \/ 1/);
+    await b.locator('nav a[href="#study"]').click();
+    await b.locator('#exam-score').waitFor();
     assert.equal(await b.locator('#exam-score').innerText(),'首次通过 1 / 1');
     assert.equal(await b.locator('#exam button').count(),0);
     assert.equal(writes,3);

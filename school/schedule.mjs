@@ -7,11 +7,16 @@ function addDays(date, days) {
   return d.toISOString().slice(0, 10);
 }
 
-export function summarize(skillId, attempts, today) {
+// Optional visit is used by skill history to replay the exact same state transitions.
+export function summarize(skillId, attempts, today, visit) {
   let status = "new";
   let count = 0;
   let previous;
   const correctDays = new Set();
+  function snapshot() {
+    const due = previous ? addDays(previous.date, intervals[status]) : null;
+    return { status, due, count, streak: correctDays.size };
+  }
 
   for (const attempt of attempts) {
     if (attempt.skillId !== skillId || attempt.date > today) continue;
@@ -29,10 +34,9 @@ export function summarize(skillId, attempts, today) {
       }
     }
     previous = attempt;
+    if (visit) visit(attempt, snapshot());
   }
-
-  const due = previous ? addDays(previous.date, intervals[status]) : null;
-  return { status, due, count, streak: correctDays.size };
+  return snapshot();
 }
 
 export function queue(skills, attempts, today, dayNumber) {

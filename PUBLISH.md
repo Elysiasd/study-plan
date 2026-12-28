@@ -150,4 +150,4 @@ scripts/add-news.sh weekly 2026-12-07 "<SRC>"         # 周报，日期用那一
 ## 技能复测（`school/`）
 
 - 线上用户记录只允许由用户主动启用后同步到私库 `school-attempts.json`。禁止向公开站点提交记录、令牌、真实响应或用合成数据写入生产私库。保留题目 ID、选项次序和正确答案的语义，若必须重写，应迁移旧记录或保留旧题解析。
-- 修改后运行 `node scripts/verify-skills.mjs`、`node scripts/verify-school.mjs`、`node --test scripts/verify-{schedule,daily,report,school-sync}.mjs`，用 `scripts/verify-school-browser.cjs` 及 `scripts/verify-exam-browser.cjs` 做隔离验证。复测前端的模块或样式变更要同步更新引用的版本号。
+- 修改后运行 `node scripts/verify-skills.mjs`、`node scripts/verify-school.mjs`、`node --test scripts/verify-{schedule,daily,report,school-sync,profile,trends}.mjs`，用 `scripts/verify-school-browser.cjs`、`scripts/verify-exam-browser.cjs` 及 `scripts/verify-growth-browser.cjs` 做隔离验证。复测前端的模块或样式变更要同步更新引用的版本号。

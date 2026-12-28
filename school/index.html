@@ -8,14 +8,24 @@
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../assets/fonts/reading.css">
   <link rel="stylesheet" href="../assets/style.css?v=1221b">
-  <link rel="stylesheet" href="school.css?v=3">
+  <link rel="stylesheet" href="school.css?v=4">
+  <link rel="stylesheet" href="growth.css?v=1">
 </head>
 <body>
-  <header><a href="../#today"><img src="../assets/mark.svg" width="28" height="28" alt="">学习计划</a><span id="date">北京时间</span></header>
+  <header>
+    <a href="../#today"><img src="../assets/mark.svg" width="28" height="28" alt="">学习计划</a>
+    <nav class="school-nav" aria-label="个人 AI 学校">
+      <a href="#study" aria-current="page">技能复测</a><a href="#profile">能力画像</a>
+    </nav>
+    <span id="date">北京时间</span>
+  </header>
   <main>
     <p class="eyebrow">个人 AI 学校 · 试用版</p>
-    <h1>技能复测</h1>
-    <p class="intro">12 项技能 · 24 道练习 · 12 道独立验收题。按课表开放，不影响打卡。</p>
+    <div class="line">
+      <h1 tabindex="-1">技能复测</h1>
+      <select id="domain" aria-label="筛选技能领域" hidden><option value="all">全部领域</option></select>
+    </div>
+    <p class="intro" id="study-intro">12 项技能 · 24 道练习 · 12 道独立验收题。按课表开放，不影响打卡。</p>
     <div id="cloud" hidden>
       <div class="line"><span id="cloud-state" role="status"></span><div class="cloud-actions">
         <a id="cloud-link" href="../#checkin">去打卡日历连接私库 →</a>
@@ -25,7 +35,7 @@
       <details><summary>作答记录存在哪里？</summary><p>默认只存在当前浏览器。启用后沿用打卡日历的授权，将本机历史与 Elysiasd/study-plan-checkins 私库中的 school-attempts.json 合并。进入页面和提交时自动同步日期、技能和题目编号、题型、选项序号及对错。停止同步或清除本机不会删除私库记录与 Git 历史。</p></details>
     </div>
     <p id="warning" role="alert"></p>
-    <div class="layout">
+    <div class="layout" id="study-view">
       <div class="workspace">
         <section aria-label="今日练习">
           <div class="line daily"><span id="daily"></span><button id="restore" type="button" hidden>恢复暂缓</button></div>
@@ -49,8 +59,49 @@
         <details><summary>复测日期怎么算？</summary><p>答错后隔 1 天换题，答对后隔 3 天复测。连续答对两道不同题且相隔至少 3 天，就标为「暂时稳定」，7 天后再测。这里只记录练习表现。</p></details>
       </aside>
     </div>
+    <div id="profile-view" hidden>
+      <p id="profile-loading" role="status">正在整理作答记录…</p>
+      <div id="profile-content" hidden>
+        <dl id="profile-stats" aria-label="截至今天的累计表现"></dl>
+        <div class="growth-grid">
+          <section aria-labelledby="growth-title">
+            <div class="line">
+              <h2 id="growth-title">成长趋势</h2>
+              <div class="growth-filters">
+                <select id="metric" aria-label="趋势指标">
+                  <option value="stable">暂时稳定技能数</option><option value="practice">练习正确率</option>
+                  <option value="retest">复测正确率</option><option value="exam">验收通过率</option>
+                </select>
+                <select id="range" aria-label="趋势周期">
+                  <option value="4">近 4 周</option><option value="8">近 8 周</option><option value="12">近 12 周</option>
+                </select>
+              </div>
+            </div>
+            <p id="growth-note" role="status"></p>
+            <div id="growth"></div>
+            <details class="definition"><summary>这些数字怎么算？</summary>
+              <p>按北京时间周一至周日统计，本周只算到今天。稳定数是当周结束时的状态，没有作答的周沿用上次状态。连续答对不同题且相隔至少 3 天才算暂时稳定，之后答错会回落。</p>
+              <p>复测按实际作答周统计，只算到期后首次作答。学习周报按到期日归周，跨周补做时两处数字可能不同。独立验收只算每项首次提交，和练习分开统计。</p>
+            </details>
+          </section>
+          <aside aria-labelledby="priority-title"><h2 id="priority-title">下一步</h2><div id="priorities"></div></aside>
+        </div>
+        <section id="evidence" aria-labelledby="evidence-title">
+          <div class="line"><h2 id="evidence-title">技能明细</h2>
+            <select id="state-filter" aria-label="筛选技能状态">
+              <option value="all">所有状态</option><option value="attention">需要回看</option>
+              <option value="due">已到期</option><option value="review">待复测</option><option value="stable">暂时稳定</option>
+              <option value="unseen">未练习</option>
+            </select>
+          </div>
+          <p class="reading-guide">展开一项查看作答日期和状态变化。练习包含复测，未测项不计为答错。</p>
+          <div class="skill-grid headings" aria-hidden="true"><span>技能</span><span>练习状态</span><span>练习答对</span><span>复测答对</span><span>独立验收</span><span>下次复测</span></div>
+          <div id="skill-rows"></div>
+        </section>
+      </div>
+    </div>
   </main>
   <footer><span id="privacy">本机清除不会删除私库历史，也不会更改打卡。</span><button type="button" id="reset" hidden>清除本机作答记录</button></footer>
-  <script type="module" src="app.mjs?v=3"></script>
+  <script type="module" src="app.mjs?v=4"></script>
 </body>
 </html>
