@@ -15,11 +15,31 @@ export function questionFor(skill, attempts) {
   return skill.questions[(index + 1) % skill.questions.length];
 }
 
-function valid(a, skills) {
+const fields = ['skillId','questionId','date','correct','kind','choice'];
+export function valid(a, skills) {
+  if (!a || Object.keys(a).some(key => !fields.includes(key))) return false;
+  const skill = skills.find(s => s.id === a.skillId);
+  if (!skill || (a.kind !== undefined && a.kind !== 'assessment')) return false;
+  const q = a.kind ? skill.assessment : skill.questions.find(item => item.id === a.questionId);
+  if (!q || a.questionId !== q.id) return false;
+  if (a.kind || 'choice' in a) {
+    if (!Number.isInteger(a.choice) || a.choice < 0 || a.choice >= q.options.length ||
+        a.correct !== (a.choice === q.answer)) return false;
+  }
   return typeof a?.correct === 'boolean' && typeof a.date === 'string' &&
     /^20\d\d-\d\d-\d\d$/.test(a.date) && Number.isFinite(Date.parse(a.date)) &&
-    new Date(a.date).toISOString().startsWith(a.date) &&
-    skills.some(s => s.id === a.skillId && s.questions.some(q => q.id === a.questionId));
+    new Date(a.date).toISOString().startsWith(a.date);
+}
+
+// Keep distinct offline submissions in the archive. Only the first counts for each slot.
+function firstPerSlot(records, exam) {
+  const slots = new Map();
+  for (const r of records) {
+    if (Boolean(r.kind) !== exam) continue;
+    const key = exam ? r.skillId : r.skillId + ':' + r.date;
+    if (!slots.has(key)) slots.set(key, r);
+  }
+  return [...slots.values()];
 }
 
 // Malformed or newer data must never be silently overwritten by an older page.
@@ -54,10 +74,16 @@ export function openJournal(getStorage, skills) {
   }
 
   return {
-    get attempts() { return attempts; },
+    get records() { return attempts; },
+    get attempts() { return firstPerSlot(attempts, false); },
+    get assessments() { return firstPerSlot(attempts, true); },
+    replace(records) {
+      if (warning || !records.every(a => valid(a, skills))) return false;
+      return save(records) && !warning;
+    },
     get warning() { return warning; },
     add(a) {
-      if (!valid(a, skills) || attempts.some(prev => prev.skillId === a.skillId && prev.date >= a.date)) return false;
+      if (!valid(a, skills) || attempts.some(prev => prev.skillId === a.skillId && prev.kind === a.kind && (a.kind || prev.date >= a.date))) return false;
       return save([...attempts, a]);
     },
     clear() { return save([], true); },

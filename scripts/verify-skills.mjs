@@ -12,6 +12,8 @@ const topics = new Map([
   [24, "GIL"],
   [25, "asyncio"],
   [26, "to_thread"],
+  [28, "Node"], [29, "Stream"], [30, "Promise"],
+  [31, "namespace"], [32, "出网"], [33, "限流"],
 ]);
 
 const days = new Set();
@@ -34,7 +36,7 @@ for (const [index, skill] of skills.entries()) {
   assert(skill && typeof skill === "object" && !Array.isArray(skill), `skills[${index}] 应为对象`);
   const { id, day, title, questions } = skill;
   checkId(id, `skills[${index}]`);
-  assert(Number.isInteger(day) && topics.has(day), `${id} 的 day 应为 21–26 的整数`);
+  assert(Number.isInteger(day) && topics.has(day), `${id} 的 day 应为 21–33 的整数`);
   assert(!days.has(day), `第 ${day} 天有多个技能`);
   days.add(day);
 
@@ -47,7 +49,7 @@ for (const [index, skill] of skills.entries()) {
   assert(text(title, `${id}.title`).includes(keyword), `${id} 标题缺少第 ${day} 天关键词 ${keyword}`);
   assert(Array.isArray(questions) && questions.length === 2, `${id} 需有首测和变式各一题`);
 
-  for (const [i, question] of questions.entries()) {
+  for (const [i, question] of [...questions, skill.assessment].entries()) {
     const label = `${id}.questions[${i}]`;
     assert(question && typeof question === "object" && !Array.isArray(question), `${label} 应为对象`);
     const { id: qid, prompt, options, answer, explanation } = question;
@@ -64,4 +66,4 @@ for (const [index, skill] of skills.entries()) {
   }
 }
 for (const day of topics.keys()) assert(days.has(day), `缺少第 ${day} 天的技能`);
-console.log(`OK 第 21–26 天：${skills.length} 个技能，${prompts.size} 道题`);
+console.log(`OK 第 21–33 天：${skills.length} 个技能，${prompts.size - skills.length} 道练习，${skills.length} 道独立验收题`);

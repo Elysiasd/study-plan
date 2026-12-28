@@ -2,25 +2,39 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>技能复测 · 个人 AI 学校</title>
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../assets/fonts/reading.css">
   <link rel="stylesheet" href="../assets/style.css?v=1221b">
-  <link rel="stylesheet" href="school.css?v=2">
+  <link rel="stylesheet" href="school.css?v=3">
 </head>
 <body>
   <header><a href="../#today"><img src="../assets/mark.svg" width="28" height="28" alt="">学习计划</a><span id="date">北京时间</span></header>
   <main>
     <p class="eyebrow">个人 AI 学校 · 试用版</p>
     <h1>技能复测</h1>
-    <p class="intro">先做已到期的题，再试新技能。每个技能每天只记一次，不影响打卡。</p>
+    <p class="intro">12 项技能 · 24 道练习 · 12 道独立验收题。按课表开放，不影响打卡。</p>
+    <div id="cloud" hidden>
+      <div class="line"><span id="cloud-state" role="status"></span><div class="cloud-actions">
+        <a id="cloud-link" href="../#checkin">去打卡日历连接私库 →</a>
+        <button class="btn sm" id="cloud-retry" hidden>立即同步</button>
+        <button class="btn sm" id="cloud-toggle" hidden>启用私库同步</button>
+      </div></div>
+      <details><summary>作答记录存在哪里？</summary><p>默认只存在当前浏览器。启用后沿用打卡日历的授权，将本机历史与 Elysiasd/study-plan-checkins 私库中的 school-attempts.json 合并。进入页面和提交时自动同步日期、技能和题目编号、题型、选项序号及对错。停止同步或清除本机不会删除私库记录与 Git 历史。</p></details>
+    </div>
     <p id="warning" role="alert"></p>
     <div class="layout">
       <div class="workspace">
         <section aria-label="今日练习">
           <div class="line daily"><span id="daily"></span><button id="restore" type="button" hidden>恢复暂缓</button></div>
           <div id="practice"><p>正在读取课表…</p></div>
+        </section>
+        <section aria-label="独立验收" id="exam-section">
+          <div class="line"><h2>独立验收</h2><span id="exam-score"></span></div>
+          <p class="intro" id="exam-note">完成一个技能的两道不同练习后解锁。换场景、不提供提示，只计首次提交。占用今日题额，结果与练习周报分开。</p>
+          <div id="exam"></div><div id="exam-history"></div>
         </section>
         <section aria-label="学习周报">
           <div class="line"><h2>学习周报</h2><select id="week" aria-label="选择周报"><option value="0">本周</option><option value="-1">上周</option></select></div>
@@ -36,7 +50,7 @@
       </aside>
     </div>
   </main>
-  <footer><span id="privacy">记录只保存在本浏览器，不同步到云端。</span><button type="button" id="reset" hidden>清除复测记录</button></footer>
-  <script type="module" src="app.mjs?v=2"></script>
+  <footer><span id="privacy">本机清除不会删除私库历史，也不会更改打卡。</span><button type="button" id="reset" hidden>清除本机作答记录</button></footer>
+  <script type="module" src="app.mjs?v=3"></script>
 </body>
 </html>

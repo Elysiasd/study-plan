@@ -145,3 +145,9 @@ scripts/add-news.sh weekly 2026-12-07 "<SRC>"         # 周报，日期用那一
 - 构建失败多半是新一期用了 `news/build/kit.tsx` 里没有的组件，补上同名组件再运行，不要推送半成品。
 - 这一步不会改动任何例行任务；日报、周报例行任务目前不会自动调用这个脚本。
 - 资讯页面跟随学习计划的主题（`studyplan.theme`），只在点主题按钮时写入该键；不读写打卡记录 `studyplan.checkins.v1`。
+
+
+## 技能复测（`school/`）
+
+- 线上用户记录只允许由用户主动启用后同步到私库 `school-attempts.json`。禁止向公开站点提交记录、令牌、真实响应或用合成数据写入生产私库。保留题目 ID、选项次序和正确答案的语义，若必须重写，应迁移旧记录或保留旧题解析。
+- 修改后运行 `node scripts/verify-skills.mjs`、`node scripts/verify-school.mjs`、`node --test scripts/verify-{schedule,daily,report,school-sync}.mjs`，用 `scripts/verify-school-browser.cjs` 及 `scripts/verify-exam-browser.cjs` 做隔离验证。复测前端的模块或样式变更要同步更新引用的版本号。

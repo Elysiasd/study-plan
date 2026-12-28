@@ -1,5 +1,8 @@
 // 每组按首测、变式排列；answer 是正确选项的零基下标。
-export const skills = [
+import { assessments } from './assessments.mjs';
+import { nextSkills } from './skills-next.mjs';
+
+const initialSkills = [
   {
     id: "go-channel",
     day: 21,
@@ -174,4 +177,9 @@ export const skills = [
       },
     ],
   },
+];
+
+export const skills = [
+  ...initialSkills.map(skill => ({ ...skill, assessment: assessments[skill.id] })),
+  ...nextSkills,
 ];

@@ -1,8 +1,10 @@
-import { skills } from './skills.mjs?v=2';
+import { skills } from './skills.mjs?v=3';
 import { summarize } from './schedule.mjs';
-import { dailyPlan } from './daily.mjs';
+import { dailyPlan } from './daily.mjs?v=3';
 import { renderWeek, renderMistakes } from './insights.mjs';
-import { beijingDate, dayNumber, openJournal, questionFor } from './session.mjs';
+import { beijingDate, dayNumber, openJournal, questionFor } from './session.mjs?v=3';
+import { connectJournal } from './connection.mjs';
+import { renderExam } from './exam.mjs';
 
 const $ = id => document.getElementById(id);
 const panel = $('practice');
@@ -15,7 +17,7 @@ const summary = skill => summarize(skill.id, journal.attempts, today);
 const short = iso => `${Number(iso.slice(5,7))} 月 ${Number(iso.slice(8))} 日`;
 const lesson = skill => `../${preview ? '?today=' + today : ''}#day/${skill.day}`;
 const journal = openJournal(() => preview ? { getItem: () => null, setItem() {} } : localStorage, skills);
-let day;
+let day, cloud;
 
 const deferKey = 'studyplan.school.defer.v1';
 let deferWarning = '';
@@ -38,7 +40,7 @@ function saveDeferred(ids) {
 }
 
 function planToday() {
-  return dailyPlan(skills, journal.attempts, today, day, deferred);
+  return dailyPlan(skills, journal.attempts, today, day, deferred, journal.assessments);
 }
 
 function progress(active, currentId) {
@@ -46,10 +48,15 @@ function progress(active, currentId) {
   $('daily').textContent = `今日已做 ${done} 题 · 上限 ${limit} 题` + (overflow ? ` · 另有 ${overflow} 题顺延` : '');
   $('restore').hidden = !postponed.length || done >= limit;
   $('restore').textContent = `恢复暂缓（${postponed.length}）`;
+  if (!preview) renderExam(skills, journal, today, day, done < limit, record => {
+    if (!recordAnswer(record)) return false;
+    showQuestion();
+    return true;
+  });
   renderWeek(skills, journal.attempts, today);
   renderMistakes(skills, journal.attempts, today, lesson, currentId);
   $('warning').textContent = [journal.warning, deferWarning].filter(Boolean).join(' ');
-  $('reset').hidden = preview || !(journal.attempts.length || journal.warning || deferred.length || deferWarning);
+  $('reset').hidden = preview || !(journal.records.length || journal.warning || deferred.length || deferWarning);
   const tested = skills.filter(s => summary(s).count > 0).length;
   $('total').textContent = `已测 ${tested} / ${skills.length}`;
   $('progress').replaceChildren(...skills.map(skill => {
@@ -67,6 +74,16 @@ function progress(active, currentId) {
     li.append(link, detail);
     return li;
   }));
+}
+
+function recordAnswer(record) {
+  const { done, limit } = planToday();
+  if (done >= limit || (!preview && today !== beijingDate()) || !journal.add(record)) {
+    $('warning').textContent = '日期或记录已变化，本次未写入。请刷新后重试。';
+    return false;
+  }
+  void cloud?.sync();
+  return true;
 }
 
 function showQuestion(focus = false) {
@@ -113,10 +130,7 @@ function showQuestion(focus = false) {
     event.preventDefault();
     const chosen = Number(new FormData(form).get('answer'));
     const correct = chosen === q.answer;
-    if ((!preview && today !== beijingDate()) || !journal.add({skillId:skill.id, questionId:q.id, date:today, correct})) {
-      $('warning').textContent = '日期或记录已变化，本次未写入。请刷新后重试。';
-      return;
-    }
+    if (!recordAnswer({skillId:skill.id, questionId:q.id, date:today, correct, choice:chosen})) return;
     progress(skill);
     const { due, status } = summary(skill);
     const more = planToday().items.length > 0;
@@ -141,6 +155,7 @@ async function start() {
       panel.textContent = '预览日期无效，请使用 YYYY-MM-DD。';
       return;
     }
+    $('exam-note').textContent = '日期预览不开放独立验收题。';
     $('privacy').textContent = '日期预览：不读取或保存个人记录。';
   }
   const response = await fetch('../data/plan.json');
@@ -155,12 +170,17 @@ async function start() {
     showQuestion(true);
   };
   $('reset').onclick = () => {
-    if (!confirm('清除本浏览器的全部复测记录？此操作无法撤销，不影响打卡。')) return;
+    if (!confirm('停止作答同步并清除本机练习和验收记录？未同步的记录会丢失。私库历史及打卡不变，重新启用可恢复云端记录。')) return;
+    cloud?.stop();
     if (journal.clear()) {
       saveDeferred([]);
       showQuestion(true);
     } else $('warning').textContent = '无法清除记录，请刷新后重试。';
   };
+  if (!preview) {
+    cloud = connectJournal(journal, skills, today, () => showQuestion());
+    await cloud.sync();
+  }
   showQuestion();
 }
 start().catch(() => { panel.textContent = '无法加载练习，请检查网络后刷新重试。'; });
