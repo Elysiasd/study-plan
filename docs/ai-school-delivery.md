@@ -2,7 +2,14 @@
 
 2026-12-28 · [路线图与阶段门槛](ai-school-roadmap.md) · [本地启动](../README.md#个人-ai-学校试验区)
 
-**当前状态：V2.1 选做试点，未完成 7 天效果验收。** 这里的 Agent 是协作开发者，不是正在替学生上课的常驻模型。首轮工作已结束，没有新建定时任务。下表的日期是目标，不表示届时自动执行。
+**当前状态：V2.2 选做试点，未完成 7 天效果验收。** 这里的 Agent 是协作开发者，不是正在替学生上课的常驻模型。首轮工作已结束，没有新建定时任务。下表的日期是目标，不表示届时自动执行。
+
+## V2.2 本机班主任（12/28）
+
+1. **记忆**：`memory.mjs` 只保存 `studyplan.school.memory.v1`，包含设置和每技能一条笔记（日期、类型、最多 240 字）。成绩来自旧的有效作答，不再复制。纠错次数指前次练习答错、下一次到期复测答对的次数；最长间隔只看实际答对的到期复测到前一次练习相隔几天，不能推断记忆寿命。独立验收不改变复测记忆。预览使用内存；不把聊天、笔记或画像写入私库。备份仅覆盖设置和笔记，损坏、未知版本或标签页冲突不得静默覆盖。
+2. **路径**：`path.mjs` 默认兼容 `dailyPlan`；只有学生确认后才启用个性化。先安排已到期的复测，再排已开放的新课。到期项按逾期天数加上补弱优先值（需巩固 +1、稳定后回落 +3、历史至少两错 +2、验收未通过 +2、个人重点 +1，补弱合计封顶 6），同分先到期者优先。优先值不是能力分。首测先排个人重点，再按课表。今日的暂缓仅当天有效。预排每技能至多出现一次，不生成未来作答，实际提交后重排。验收自选并共享当日限额。原课表和打卡不变。
+3. **班主任**：`coach.mjs` 以中文标注例句构造本地字符一元及二元特征，用 TF-IDF 加权和余弦近邻投票做八类意图识别。低匹配或模糊问题回到帮助。只读派生事实生成固定格式建议，无自由生成、无联网推理、无自动写分。提问不会被用作指令执行，笔记正文只用于本机回看。用户可以预览、修改、拒绝建议。若分错类，可直接点八个快捷问题。测试样本是开发回归集，不代表实际用户的识别率。
+4. **下一步**：用真实试用反馈核对排序理由和问题识别；保持 1/3/7 天不变。完整作答备份迁移、V3 生成式教师和付费调用仍未启用，需要另行评估和授权。
 
 ## V2.1 增量（12/28）
 
@@ -97,14 +104,14 @@ V2.0 只支持客观题，无法从记录反推耗时、提示使用或是否真
 从 `study-plan/` 运行（最后一个日期为本轮基线，检查日常更新时换成实际北京时间）：
 
 ```sh
-node --test scripts/verify-{schedule,daily,report,school-sync,profile,trends}.mjs
+node --test scripts/verify-{schedule,daily,report,school-sync,profile,trends,memory,path,coach}.mjs
 node scripts/verify-skills.mjs && node scripts/verify-school.mjs
 node scripts/verify-checkin-sync.mjs && node scripts/verify-site.mjs 2026-12-28
 git diff --check && git status --short
 python3 -m http.server 8766 --bind 127.0.0.1
 ```
 
-若开发环境已配好 Playwright 和 Chromium，另开终端运行 `node scripts/verify-school-browser.cjs` 、`node scripts/verify-exam-browser.cjs`（模拟私库）和 `node scripts/verify-growth-browser.cjs`（合成历史）。该脚本使用独立浏览器上下文与模拟日期，不连接个人浏览器。
+若开发环境已配好 Playwright 和 Chromium，另开终端运行 `node scripts/verify-school-browser.cjs` 、`node scripts/verify-exam-browser.cjs`（模拟私库）和 `node scripts/verify-growth-browser.cjs`（合成历史）、`node scripts/verify-coach-browser.cjs`（本机记忆与路径）。该脚本使用独立浏览器上下文与模拟日期，不连接个人浏览器。
 
 浏览器：在独立测试环境固定时钟 12/28 选错 → 刷新无重复 → 12/29 换题答对 → 01/01 复测答对 → 出现 01/08；验证 `?today=2027-01-02` 不污染历史、375px 深色窄屏不溢出、无外部请求、清除复测不改打卡。预览模式每次打开都从空状态开始，不能用两个预览 URL 模拟连续记录。
 

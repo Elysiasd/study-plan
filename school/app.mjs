@@ -17,22 +17,40 @@ const summary = skill => summarize(skill.id, journal.attempts, today);
 const short = iso => `${Number(iso.slice(5,7))} 月 ${Number(iso.slice(8))} 日`;
 const lesson = skill => `../${preview ? '?today=' + today : ''}#day/${skill.day}`;
 const journal = openJournal(() => preview ? { getItem: () => null, setItem() {} } : localStorage, skills);
-let day, cloud, profile, topics;
+let day, cloud, profile, topics, memory, learningPath, coach, noteTarget;
 
 // Keep the practice and assessment forms mounted when switching views. The
 // optional report never owns a second journal, network client or persisted score.
 async function view() {
   const showing = location.hash === '#profile';
-  const title = showing ? '个人能力画像' : '技能复测';
+  const teaching = location.hash === '#coach';
+  const title = showing ? '个人能力画像' : teaching ? 'AI 班主任' : '技能复测';
   document.title = `${title} · 个人 AI 学校`;
   document.querySelector('h1').textContent = title;
-  $('study-intro').hidden = showing;
-  $('study-view').hidden = showing;
+  $('study-intro').hidden = showing || teaching;
+  $('study-view').hidden = showing || teaching;
+  $('coach-view').hidden = !teaching;
   $('domain').hidden = !showing;
   $('profile-view').hidden = !showing;
   for (const link of document.querySelectorAll('.school-nav a')) {
-    if (link.hash === (showing ? '#profile' : '#study')) link.setAttribute('aria-current','page');
+    if (link.hash === (showing ? '#profile' : teaching ? '#coach' : '#study')) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
+  }
+  if (teaching) {
+    try {
+      if (!memory) throw Error('no memory module');
+      const { createCoachView } = await import('./coach-view.mjs');
+      if (location.hash !== '#coach') return;
+      coach ??= createCoachView({skills,journal,today,day,preview,memory,getPath,apply:()=>showQuestion()});
+      coach.refresh();
+      $('coach-content').hidden = false;
+      $('coach-loading').hidden = true;
+      if (noteTarget) coach.openNote(noteTarget);
+    } catch {
+      $('coach-loading').hidden = false;
+      $('coach-loading').textContent = '班主任暂时无法加载，原有练习仍可使用。请刷新重试。';
+    } finally { noteTarget = null; }
+    return;
   }
   if (!showing) return;
   try {
@@ -67,7 +85,21 @@ function saveDeferred(ids) {
   } catch { deferWarning = '无法保存暂缓设置，本次更改仅在当前页面有效。'; }
 }
 
+// The effective journal and deferrals are replaced (not mutated) on changes.
+// Reuse one seven-day replay for the practice form, progress panel and coach.
+let cachedPath;
+function getPath(settings = memory.value.settings) {
+  const key = JSON.stringify(settings);
+  if (cachedPath?.records !== journal.records || cachedPath.deferred !== deferred || cachedPath.key !== key) {
+    const plan = learningPath({skills,attempts:journal.attempts,assessments:journal.assessments,
+      today,dayNumber:day,deferredIds:deferred,settings});
+    cachedPath = {records:journal.records,deferred,key,plan};
+  }
+  return cachedPath.plan;
+}
+
 function planToday() {
+  if (memory?.value.settings.mode === 'adaptive') return getPath();
   return dailyPlan(skills, journal.attempts, today, day, deferred, journal.assessments);
 }
 
@@ -82,6 +114,15 @@ function progress(active, currentId) {
     return true;
   });
   if (location.hash === '#profile') profile?.refresh();
+  if (location.hash === '#coach') coach?.refresh();
+  $('study-path').hidden = memory?.value.settings.mode !== 'adaptive';
+  if (!$('study-path').hidden) {
+    const link = document.createElement('a');
+    link.href = '#coach';
+    link.textContent = '个性化路径 →';
+    const reason = items[0] && items[0] === active ? getPath().reasons[active.id] : '';
+    $('study-path').replaceChildren(link, reason ? ' · ' + reason : '');
+  }
   renderWeek(skills, journal.attempts, today);
   renderMistakes(skills, journal.attempts, today, lesson, currentId);
   $('warning').textContent = [journal.warning, deferWarning].filter(Boolean).join(' ');
@@ -138,7 +179,7 @@ function showQuestion(focus = false) {
   panel.innerHTML = `<p class="eyebrow">第 ${skill.day} 天 · ${reason}</p>
     <h2 tabindex="-1"></h2><p id="prompt"></p>
     <form><fieldset aria-labelledby="prompt"></fieldset>
-    <div class="actions"><button class="btn primary">提交答案</button><button type="button" id="defer">今天先跳过</button><a href="${lesson(skill)}">回看第 ${skill.day} 天讲解 →</a></div></form>`;
+    <div class="actions"><button type="submit" class="btn primary">提交答案</button><button type="button" id="defer">今天先跳过</button><a href="${lesson(skill)}">回看第 ${skill.day} 天讲解 →</a></div></form>`;
   panel.querySelector('h2').textContent = skill.title;
   $('prompt').textContent = q.prompt;
   const form = panel.querySelector('form');
@@ -174,6 +215,22 @@ function showQuestion(focus = false) {
     $('answer').textContent = '正确答案：' + q.options[q.answer];
     $('why').textContent = q.explanation;
     if (more) panel.querySelector('button').onclick = () => showQuestion(true);
+    if (memory) {
+      const note = memory.value.notes[skill.id];
+      if (note) {
+        const recall = document.createElement('p');
+        recall.id = 'last-note';
+        recall.className = 'coach-tip';
+        recall.textContent = `上次笔记（${note.date}）：${note.text}`;
+        panel.append(recall);
+      }
+      const a = document.createElement('a');
+      a.id = 'remember';
+      a.href = '#coach';
+      a.textContent = note ? '更新卡点笔记 →' : '记下这次的卡点 →';
+      a.onclick = () => { noteTarget = skill.id; };
+      panel.append(a);
+    }
     panel.querySelector('strong').focus();
   };
 }
@@ -207,6 +264,14 @@ async function start() {
       showQuestion(true);
     } else $('warning').textContent = '无法清除记录，请刷新后重试。';
   };
+  try {
+    const [{ openMemory }, path] = await Promise.all([import('./memory.mjs'),import('./path.mjs')]);
+    learningPath = path.learningPath;
+    memory = openMemory(()=>localStorage, skills, preview);
+    $('memory-warning').textContent = memory.warning;
+  } catch {
+    $('memory-warning').textContent = '个性化模块加载失败，暂时使用标准路径。';
+  }
   if (!preview) {
     cloud = connectJournal(journal, skills, today, () => showQuestion());
     await cloud.sync();

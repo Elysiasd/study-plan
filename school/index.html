@@ -10,12 +10,13 @@
   <link rel="stylesheet" href="../assets/style.css?v=1221b">
   <link rel="stylesheet" href="school.css?v=4">
   <link rel="stylesheet" href="growth.css?v=1">
+  <link rel="stylesheet" href="coach.css?v=1">
 </head>
 <body>
   <header>
     <a href="../#today"><img src="../assets/mark.svg" width="28" height="28" alt="">学习计划</a>
     <nav class="school-nav" aria-label="个人 AI 学校">
-      <a href="#study" aria-current="page">技能复测</a><a href="#profile">能力画像</a>
+      <a href="#study" aria-current="page">技能复测</a><a href="#profile">能力画像</a><a href="#coach">AI 班主任</a>
     </nav>
     <span id="date">北京时间</span>
   </header>
@@ -35,10 +36,12 @@
       <details><summary>作答记录存在哪里？</summary><p>默认只存在当前浏览器。启用后沿用打卡日历的授权，将本机历史与 Elysiasd/study-plan-checkins 私库中的 school-attempts.json 合并。进入页面和提交时自动同步日期、技能和题目编号、题型、选项序号及对错。停止同步或清除本机不会删除私库记录与 Git 历史。</p></details>
     </div>
     <p id="warning" role="alert"></p>
+    <p id="memory-warning" role="alert"></p>
     <div class="layout" id="study-view">
       <div class="workspace">
         <section aria-label="今日练习">
           <div class="line daily"><span id="daily"></span><button id="restore" type="button" hidden>恢复暂缓</button></div>
+          <p id="study-path" hidden></p>
           <div id="practice"><p>正在读取课表…</p></div>
         </section>
         <section aria-label="独立验收" id="exam-section">
@@ -100,8 +103,65 @@
         </section>
       </div>
     </div>
+    <div id="coach-view" hidden>
+      <p id="coach-loading" role="status">正在整理学习记忆…</p>
+      <div id="coach-content" hidden>
+        <div class="coach-main">
+          <section aria-labelledby="coach-heading">
+            <div class="line"><h2 id="coach-heading">今天怎么学</h2><span id="coach-status"></span></div>
+            <div id="reply" role="status"></div>
+            <div id="quick-asks" aria-label="常用问题"></div>
+            <form id="ask" autocomplete="off"><input type="text" maxlength="160" id="ask-text" aria-label="向班主任提问" placeholder="例如：明天练什么？" required><button class="btn primary">提问</button></form>
+            <p class="coach-tip">本机意图识别，根据记录提供学习建议，不是通用聊天模型。提问不保存、不上传。</p>
+          </section>
+          <section aria-labelledby="week-heading">
+            <div class="line"><h2 id="week-heading">七天学习路径</h2><span id="plan-caption"></span></div>
+            <p class="coach-tip">只安排已知的复测和新课。完成、跳过或改变重点后重新计算，不预判未来成绩。</p>
+            <ol id="itinerary"></ol>
+          </section>
+        </div>
+        <div class="coach-side">
+          <section aria-labelledby="settings-title">
+            <div class="line"><h2 id="settings-title" tabindex="-1">调整路径</h2><span id="mode-status"></span></div>
+            <form id="path-form">
+              <label for="path-mode">安排方式</label>
+              <select id="path-mode"><option value="standard">标准 · 到期优先，按课表学习</option><option value="adaptive">个性化 · 优先补弱和个人重点</option></select>
+              <div id="path-controls" hidden>
+                <label for="path-limit">每天最多（含验收）</label>
+                <select id="path-limit"><option value="2">2 题，周日 1 题</option><option value="1">每天 1 题</option></select>
+                <label for="focus-one">个人重点 · 最多两项</label>
+                <select id="focus-one" aria-label="第一项重点"></select>
+                <select id="focus-two" aria-label="第二项重点"></select>
+              </div>
+              <p class="coach-tip">复测到期后才会安排，新课不提前解锁。修改先预览，确认后才会改变今天的练习。</p>
+              <button class="btn primary" id="apply-path" type="submit">确认应用路径</button>
+              <p id="path-message" role="status"></p>
+            </form>
+          </section>
+          <section aria-labelledby="memory-title">
+            <div class="line"><h2 id="memory-title" tabindex="-1">长期学习记忆</h2><span id="note-count"></span></div>
+            <p class="coach-tip">每项技能可留一条卡点笔记。下次建议会参考卡点类型，正文只供你回看。</p>
+            <form id="note-form" autocomplete="off">
+              <label for="note-skill">技能</label><select id="note-skill"></select>
+              <p id="recall"></p>
+              <label for="note-tag">卡点类型</label><select id="note-tag"></select>
+              <label for="note-text">给下次的自己</label>
+              <textarea id="note-text" rows="3" maxlength="240" required placeholder="当时卡在哪里？下次如何检查？"></textarea>
+              <div class="line"><button class="btn sm" id="save-note">保存笔记</button><button type="button" class="text-btn" id="forget-note" hidden>删除这条</button></div>
+              <p id="note-message" role="status"></p>
+            </form>
+            <details id="memory-tools"><summary>备份与管理</summary>
+              <p>仅备份路径偏好和卡点笔记。文件是明文，请妥善保管。恢复会替换当前记忆，不会更改作答或打卡。</p>
+              <div class="memory-actions"><button id="export-memory" class="text-btn">导出记忆</button><button id="restore-memory" class="text-btn">恢复备份</button><button id="clear-memory" class="text-btn">清除记忆</button></div>
+              <input type="file" id="import-memory" accept="application/json,.json" hidden><p id="backup-message" role="status"></p>
+            </details>
+            <p class="coach-tip">偏好和笔记只存本机，不随作答同步。请勿填写密码或其他敏感信息。</p>
+          </section>
+        </div>
+      </div>
+    </div>
   </main>
   <footer><span id="privacy">本机清除不会删除私库历史，也不会更改打卡。</span><button type="button" id="reset" hidden>清除本机作答记录</button></footer>
-  <script type="module" src="app.mjs?v=4"></script>
+  <script type="module" src="app.mjs?v=5"></script>
 </body>
 </html>
