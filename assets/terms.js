@@ -2,6 +2,11 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "umberfinch": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+  "pipc": "https://en.yna.co.kr/view/AEN20261228006200315",
+  "megaspeed": "https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441",
+  "xenith": "https://cnevpost.com/2026/12/28/xpeng-external-supply-partnership-chip-unit/",
+  "njtoken": "https://www.ithome.com/1/048/720.htm",
   "mitnc": "https://huggingface.co/inclusionAI/LingSante-Pulse-RefineICL-2/blob/main/LICENSE",
   "sovereinai": "https://tass.com/economy/2241379",
   "fastnet": "https://www.ithome.com/1/047/897.htm",
@@ -321,6 +326,7 @@
       ["供应链攻击,软件供应链攻击,投毒", "Software supply chain attack", "攻击者不直接攻击目标，而是篡改目标会安装或调用的依赖、构建流程或更新渠道，让恶意代码随正常流程进入系统。", "有人向软件仓库上传带后门的新版本，自动升级依赖的项目一导入就会运行它。", "adalflow"],
       ["后量子密码,后量子算法,PQC", "Post-quantum cryptography", "为抵抗未来大型量子计算机的破解而设计的公钥密码算法，可在今天的普通计算机上运行。", "RSA 可能被足够强大的量子计算机破解，软件包签名因此开始提供 ML-DSA 选项。", "ruby41"],
       ["ML-DSA,ML-DSA-65", "Module-Lattice-Based Digital Signature Algorithm", "NIST 标准化的后量子数字签名算法，用来确认内容来自持钥者且未被修改。它不负责加密内容。", "发布者用私钥给软件包签名，安装工具用公钥验证签名是否匹配。", "ruby41"],
+      ["TPM,TPM 2.0,可信平台模块", "Trusted Platform Module", "计算机主板或芯片内用于保存设备密钥和度量启动状态的硬件安全模块。其密钥通常与设备绑定，读取公钥等标识可用于设备识别。", "Claude Desktop 的 Umber Finch 模块被指读取 TPM 密钥、设备 ID 等字段，用于区分真实设备和账号农场。", "umberfinch"],
       ["即时编译器,JIT", "Just-in-time compiler", "在程序运行期间把频繁执行的代码编译成机器码，以减少解释执行的开销。预热和编译本身也需要时间与内存。", "一个循环运行很多次后被编译，后续迭代变快；只运行一次的脚本可能得不到收益。", "ruby41"],
       ["校验和,checksum,SHA-256", "Checksum", "由文件内容计算出的短摘要，内容改变时结果通常也会改变，用来核对文件是否一致。校验和本身也必须来自可信渠道。", "下载安装包后计算 SHA-256，与官网公布的值逐位比对。", "-"],
       ["零点击攻击,零点击,0-click,Zero-click", "Zero-click attack", "不需要受害者点开链接、文件或确认提示就能触发的攻击，通常利用设备自动处理外来数据的环节。", "手机自动接收并打开一份恶意 PDF，机主什么都没点，攻击就已经开始。", "airdrop"],
@@ -401,6 +407,7 @@
       ["抢占,Preemption", "Preemption", "资源不足时暂停一个正在运行的任务，让资源优先给其他任务。不同系统保存和恢复状态的方式不同。", "推理服务可以换出缓存，也可以释放后重算；Go 调度中的抢占则是让出执行机会。", "vllm"],
       ["投机解码,Speculative decoding", "Speculative decoding", "较轻的草稿模型先提出多个候选词元，目标模型批量验证，再按接受规则保留或修正。", "候选经常被接受时能减少串行等待；接受率低时草稿开销可能抵消收益。", "spec"],
       ["token,tokens,词元", "Token · 模型处理的基本片段", "分词器把文本映射为编号序列。一个词元可以是字符、词的一部分或一段常见文本。", "同一句中文用不同分词器可能得到不同数量的 token，不能把字数直接当费用单位。", "metrics"],
+      ["词元券,Token 券", "南京市词元（Token）券", "地方政府按企业实际调用模型或租赁智算服务的费用给予补贴的政策工具。南京分模型调用补贴和智算租赁补贴两类，单个主体每年原则上只能选一类。", "南京首批词元券的模型调用补贴不超过实际费用的 50%、单个主体最高 500 万元。", "njtoken"],
       ["prompt,提示词", "Prompt · 模型输入", "提供给模型的指令、示例和上下文。实际输入还可能包括对话历史、工具描述等。", "用户只问了一句话，但系统附加了两页文档，输入长度就不只这一句话。", "-"],
       ["usage", "用量字段", "一次模型请求的用量统计。不同供应商对缓存、推理和输出明细的包含关系可能不同。", "输入共 1000 个 token，其中缓存命中 800 个。若命中数是子项，就不能再加成 1800。", "-"],
       ["TTFT,首字延迟,首字等待时间", "Time to First Token", "从发出请求到收到首个有效输出词元的时间，通常包含排队、输入计算和网络传输。", "请求发出 200 毫秒后才出现第一个词，即使后续很快，首字等待仍是 200 毫秒。", "metrics"],
@@ -422,6 +429,7 @@
       ["FastNet", "英国气象局与图灵研究所的 AI 天气预报模型", "基于图神经网络的全球天气预报模型。v2.0 采用约 31 公里网格，并用双树复小波变换在区分尺度的同时保留位置信息。", "与业务使用的 10 公里数值模型相比，FastNet v2.0 的均方根误差总体降低约 13%，但目前只覆盖部分预报要素。", "fastnet"],
     ],
     "检索与智能体": [
+      ["代理式 AI,Agentic AI,智能体 AI", "Agentic AI", "能调用外部工具和服务、代替用户完成订票、购物等多步任务的 AI 系统。自主性越高，越需要限定权限并保留执行记录。", "韩国指南要求代理式 AI 在付款等不可逆操作前取得用户确认，并让用户查看或删除代理记住的个人信息。", "pipc"],
       ["ClaudeBot,Claude-SearchBot", "Anthropic 的自动爬虫", "ClaudeBot 用于收集可帮助训练模型的内容，Claude-SearchBot 用于改进搜索结果。网站运营方可通过 robots.txt 或接口限制其访问。", "声湃称一年内收到这两个爬虫 11,857 次音频抓取请求，而 Claude 终端用户请求只有 96 次。", "claudebot"],
       ["NDCG@k,NDCG", "Normalized Discounted Cumulative Gain", "给每个结果按相关程度打分，越靠后折扣越大，再除以理想排序的得分。取值通常在 0 到 1 之间，既看相关程度也看位置。", "两篇相关文档都在前三名，但最有用的一篇从第一名掉到第三名，Recall@3 不变，NDCG@3 会下降。", "ndcg"],
       ["MAP@k", "Mean Average Precision at k", "对每个查询，把每次命中时的精确率（命中数÷当前位置）取平均得到 AP，再对所有查询的 AP 取平均。只区分相关与不相关，不看相关度强弱。", "相关文档 A、B 排在第 1、3 名时 AP = (1/1 + 2/3) ÷ 2 ≈ 83%；排在第 2、3 名时只有约 58%。", "mapk"],
@@ -482,6 +490,8 @@
       ["Arm × Suite", "实验组与任务集", "在本站评测语境里，Arm 指被测配置，Suite 指任务集合。把两个维度分开可复用任务和评分流程。", "两种配置分别跑同样三套题，就形成六组对照结果；这里的 Arm 不指处理器架构。", "-"],
     ],
     "训练与算力": [
+      ["H800", "NVIDIA H800", "英伟达面向中国市场的数据中心 GPU，基于 Hopper 架构，常出现在芯片转运与出口管制案件里。", "新加坡检方称 Megaspeed 串谋转移的 576 台服务器装有 512 台戴尔 H800 和 64 台华硕 H800。", "megaspeed"],
+      ["TOPS", "Tera Operations per Second", "每秒万亿次运算，常用于标注芯片在低精度（如 INT8）下的峰值算力。不同精度和稀疏条件下的数字不能直接比较。", "小鹏称图灵芯片单芯片有效算力 750 TOPS，可在边缘端运行最高 300 亿参数的模型。", "xenith"],
       ["EP,专家并行", "Expert parallelism", "将不同专家网络放到不同设备，路由器把每个词元分配到其选中的专家，再收回计算结果。", "如果大量词元都被分给同一组专家，其他设备就可能空等，因此要关注负载分布。", "moe"],
       ["FFN,前馈网络", "Feed-forward network", "Transformer 中对每个位置的表示分别做非线性变换的子层，通常由多次线性投影与激活函数组成。", "注意力先让不同位置交换信息，前馈网络再在每个位置上变换特征。", "att"],
       ["warp,线程束", "Warp", "在 NVIDIA GPU 上，一个线程束是由 32 个线程组成的基本执行分组。线程可能因不同分支而需要分批执行。", "同一线程束里一半线程走不同分支时，部分计算资源可能无法同时有效工作。", "cuda"],
