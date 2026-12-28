@@ -7,7 +7,7 @@
   <link rel="icon" href="../assets/mark.svg">
   <link rel="stylesheet" href="../assets/fonts/reading.css">
   <link rel="stylesheet" href="../assets/style.css?v=1221b">
-  <link rel="stylesheet" href="school.css">
+  <link rel="stylesheet" href="school.css?v=2">
 </head>
 <body>
   <header><a href="../#today"><img src="../assets/mark.svg" width="28" height="28" alt="">学习计划</a><span id="date">北京时间</span></header>
@@ -17,7 +17,18 @@
     <p class="intro">先做已到期的题，再试新技能。每个技能每天只记一次，不影响打卡。</p>
     <p id="warning" role="alert"></p>
     <div class="layout">
-      <section aria-label="今日练习" id="practice"><p>正在读取课表…</p></section>
+      <div class="workspace">
+        <section aria-label="今日练习">
+          <div class="line daily"><span id="daily"></span><button id="restore" type="button" hidden>恢复暂缓</button></div>
+          <div id="practice"><p>正在读取课表…</p></div>
+        </section>
+        <section aria-label="学习周报">
+          <div class="line"><h2>学习周报</h2><select id="week" aria-label="选择周报"><option value="0">本周</option><option value="-1">上周</option></select></div>
+          <div id="report" aria-live="polite"></div>
+          <details><summary>统计口径</summary><p>作答计入实际练习的那一周。复测按到期日归周，次日结束前完成算按时。仍在等待作答的观察项暂不计入按时比例，补做会更新上周数据。</p></details>
+        </section>
+        <section aria-label="错题回看"><div class="line"><h2>错题回看</h2><span id="wrong-count"></span></div><div id="mistakes"></div></section>
+      </div>
       <aside aria-label="技能进度">
         <div class="line"><h2>技能进度</h2><span id="total"></span></div>
         <ol id="progress"></ol>
@@ -26,6 +37,6 @@
     </div>
   </main>
   <footer><span id="privacy">记录只保存在本浏览器，不同步到云端。</span><button type="button" id="reset" hidden>清除复测记录</button></footer>
-  <script type="module" src="app.mjs"></script>
+  <script type="module" src="app.mjs?v=2"></script>
 </body>
 </html>

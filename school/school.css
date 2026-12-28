@@ -44,3 +44,23 @@ footer { border-top: 1px solid var(--line); }
   header a { font-size: 16px; }
   .actions { justify-content: flex-start; }
 }
+.workspace { display: grid; gap: 20px; min-width: 0; }
+.workspace section { min-width: 0; }
+.workspace .line h2 { margin: 0; font-size: 19px; }
+.daily { border-bottom: 1px solid var(--line-2); padding-bottom: 12px; margin-bottom: 18px; gap: 4px; }
+.daily span { font-size: 13px; color: var(--ink-2); font-weight: 400; }
+#restore, #defer { cursor: pointer; font-size: 14px; background: none; border: none; padding: 6px 0; color: var(--accent); }
+#defer { margin-right: auto; min-height: 40px; }
+#restore:hover, #defer:hover { text-decoration: underline; }
+#week { padding: 5px 10px; font-size: 14px; background: var(--sheet); border-radius: 6px; border: 1px solid var(--line); }
+#report, #mistakes { font-size: 14px; margin-top: 12px; color: var(--ink-2); }
+#report { margin-bottom: 16px; }
+#report dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 18px 0; }
+#report dd { margin: 4px 0 0; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 650; font-size: 18px; }
+#mistakes details { padding: 12px 0; border-top: 1px solid var(--line-2); }
+#mistakes summary { color: var(--ink); font-weight: 600; }
+#mistakes a { display: inline-block; margin-top: 8px; color: var(--accent); }
+@media (max-width: 550px) {
+  #report dl { grid-template-columns: repeat(2,1fr); }
+  #practice form .actions { gap: 6px 20px; }
+}

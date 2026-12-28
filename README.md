@@ -41,6 +41,8 @@ PUBLISH.md              维护说明
 
 [升级路线图](docs/ai-school-roadmap.md) · [执行计划、多 Agent 分工与验收](docs/ai-school-delivery.md)
 
-[线上技能复测](https://elysiasd.github.io/study-plan/school/) · V2.0a 独立试点：第 21–26 天的 Go / Python 首测与间隔复测。只按本地规则推荐，不调用大模型、不代打卡。作答记录仅存当前浏览器与站点地址，不随私库打卡同步。
+[线上技能复测](https://elysiasd.github.io/study-plan/school/) · V2.0b 选做试点：第 21–26 天的 Go / Python 首测与间隔复测。只按本地规则推荐，不调用大模型、不代打卡。作答记录仅存当前浏览器与站点地址，不随私库打卡同步。
+
+从「今日学习」的学习路径下方进入，可隐藏至次日。每个北京日最多 2 题，周日 1 题。支持当天暂缓、错题回看及本周 / 上周的个人学习周报。试用区不向服务器提交答案。
 
 在仓库根目录运行 `python3 -m http.server 8766 --bind 127.0.0.1`，打开 [技能复测](http://127.0.0.1:8766/school/)。只想看流程可用 [不留记录的日期预览](http://127.0.0.1:8766/school/?today=2027-01-02)。

@@ -334,6 +334,16 @@
     } else body = L.micro ? microBody(L.micro) : '<p>试着用一分钟说明做法、取舍和验证方式。详细讲解待补充。</p>';
     return '<div class="panel-title">' + esc(item[0]) + '<span>' + item[2] + ' 分钟</span></div><article class="lcard"><h2>' + esc(item[1]) + '</h2>' + body + (i < tasks(n).length - 1 ? '<button class="btn sm advance" data-step="' + (i+1) + '">下一项 · ' + esc(tasks(n)[i+1][0]) + ' →</button>' : '') + '</article>';
   }
+  // Optional link only: the main page never reads answers or loads the school modules.
+  var schoolDismissed = '';
+  function schoolEntry(date) {
+    if (!override) {
+      if (schoolDismissed === date) return '';
+      try { if (localStorage.getItem('studyplan.school.hide') === date) return ''; } catch (e) {}
+    }
+    return '<div class="school-entry"><a href="school/' + (override ? '?today=' + date : '') + '">技能复测 <span>选做 · 每日最多 ' + (wdIso(date) === 0 ? 1 : 2) + ' 题 →</span></a>' +
+      '<button type="button" data-act="hide-school" aria-label="今天隐藏技能复测入口" title="今天隐藏">×</button></div>';
+  }
   function viewToday() {
     var t = todayIso(), n = state.day || Math.max(1,nOf(t)), d = dayOf(n), iso = isoOfN(n), isToday = iso === t;
     var items = tasks(n), active = items.length === 1 ? 0 : state.step;
@@ -341,7 +351,7 @@
     h += '<div class="daynav"><button class="btn sm" data-act="prev" aria-label="前一天" title="前一天"' + (n<=1?' disabled':'') + '>←</button>' + (!isToday ? '<button class="btn sm" data-act="today">今天</button>' : '') + '<button class="btn sm" data-act="next" aria-label="后一天" title="后一天"'+(n>=MAX_DAY?' disabled':'')+'>→</button><span class="jump"><input id="jump" type="number" min="1" max="'+MAX_DAY+'" inputmode="numeric" placeholder="第几天" aria-label="跳到第几天"><button class="btn sm" data-act="jump">跳转</button></span></div></header>';
     h += '<div class="desk" data-n="'+n+'"><section class="path"><div class="panel-title">学习路径<span>' + items.length + ' 项任务</span></div><ol class="steps">' + items.map(function(x,i){
       return '<li><button class="step" data-step="'+i+'" aria-controls="reading" aria-pressed="'+(active===i)+'"><span class="step-meta"><b>'+p2(i+1)+'</b>'+esc(x[0])+'<small>'+x[2]+' 分钟</small></span><strong>'+esc(x[1])+'</strong></button></li>';
-    }).join('') + '</ol>' + punchPanel(n,isToday) + (window.NewsTab ? NewsTab.todayCard(iso,isToday) : '') + '</section><section id="reading" aria-label="任务详情" tabindex="-1">'+detail(n,active)+'</section></div>';
+    }).join('') + '</ol>' + (isToday && n >= 21 ? schoolEntry(t) : '') + punchPanel(n,isToday) + (window.NewsTab ? NewsTab.todayCard(iso,isToday) : '') + '</section><section id="reading" aria-label="任务详情" tabindex="-1">'+detail(n,active)+'</section></div>';
     h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">'+fig('连续打卡',streaks(t).cur)+fig('累计打卡',totals().total)+'</dl></div><section class="overview" aria-label="90 天总览">'+dayGrid({tint:true,head:'week',attr:'data-day',sel:n})+'<ul class="keys">'+groupKeys()+MARK_KEYS+(!isToday?'<li><i class="sel"></i>正在查看</li>':'')+'</ul></section>';
     return h;
   }
@@ -557,6 +567,14 @@
     if (act) {
       var t = todayIso();
 
+      if (act === 'hide-school') {
+        if (!override) {
+          schoolDismissed = t;
+          try { localStorage.setItem('studyplan.school.hide', t); } catch (e) {}
+        }
+        el.closest('.school-entry').remove();
+        return;
+      }
       if (act === "p0anim") { toggleP0(el); return; }
       if (act === "sync-connect") {
         var tokEl = document.getElementById("sync-token");

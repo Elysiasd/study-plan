@@ -1,5 +1,7 @@
-import { skills } from './skills.mjs';
-import { queue, summarize } from './schedule.mjs';
+import { skills } from './skills.mjs?v=2';
+import { summarize } from './schedule.mjs';
+import { dailyPlan } from './daily.mjs';
+import { renderWeek, renderMistakes } from './insights.mjs';
 import { beijingDate, dayNumber, openJournal, questionFor } from './session.mjs';
 
 const $ = id => document.getElementById(id);
@@ -15,13 +17,39 @@ const lesson = skill => `../${preview ? '?today=' + today : ''}#day/${skill.day}
 const journal = openJournal(() => preview ? { getItem: () => null, setItem() {} } : localStorage, skills);
 let day;
 
-function remaining() {
-  return queue(skills, journal.attempts, today, day);
+const deferKey = 'studyplan.school.defer.v1';
+let deferWarning = '';
+let deferred = [];
+if (!preview) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(deferKey));
+    if (saved?.date === today && Array.isArray(saved.ids)) deferred = saved.ids;
+  } catch { deferWarning = '无法读取暂缓记录。'; }
 }
 
-function progress(active) {
-  $('warning').textContent = journal.warning;
-  $('reset').hidden = preview || !(journal.attempts.length || journal.warning);
+function saveDeferred(ids) {
+  deferred = ids;
+  if (preview) return;
+  try {
+    if (ids.length) localStorage.setItem(deferKey, JSON.stringify({date: today, ids}));
+    else localStorage.removeItem(deferKey);
+    deferWarning = '';
+  } catch { deferWarning = '无法保存暂缓设置，本次更改仅在当前页面有效。'; }
+}
+
+function planToday() {
+  return dailyPlan(skills, journal.attempts, today, day, deferred);
+}
+
+function progress(active, currentId) {
+  const {done, limit, overflow, postponed, items} = planToday();
+  $('daily').textContent = `今日已做 ${done} 题 · 上限 ${limit} 题` + (overflow ? ` · 另有 ${overflow} 题顺延` : '');
+  $('restore').hidden = !postponed.length || done >= limit;
+  $('restore').textContent = `恢复暂缓（${postponed.length}）`;
+  renderWeek(skills, journal.attempts, today);
+  renderMistakes(skills, journal.attempts, today, lesson, currentId);
+  $('warning').textContent = [journal.warning, deferWarning].filter(Boolean).join(' ');
+  $('reset').hidden = preview || !(journal.attempts.length || journal.warning || deferred.length || deferWarning);
   const tested = skills.filter(s => summary(s).count > 0).length;
   $('total').textContent = `已测 ${tested} / ${skills.length}`;
   $('progress').replaceChildren(...skills.map(skill => {
@@ -32,7 +60,9 @@ function progress(active) {
     link.href = lesson(skill);
     link.textContent = skill.title;
     const detail = document.createElement('span');
-    const when = due ? (due <= today ? '已到期' : short(due) + '再测') : (skill.day <= day ? '可首测' : '未开放');
+    let when = due ? (due <= today ? '已到期' : short(due) + '再测') : (skill.day <= day ? '可首测' : '未开放');
+    if (postponed.includes(skill)) when = '今日暂缓';
+    else if (!items.includes(skill) && (due ? due <= today : skill.day <= day)) when = '已顺延';
     detail.textContent = `第 ${skill.day} 天 · ${status === 'new' ? '' : labels[status] + ' · '}${when}`;
     li.append(link, detail);
     return li;
@@ -40,21 +70,29 @@ function progress(active) {
 }
 
 function showQuestion(focus = false) {
-  const [skill] = remaining();
-  progress(skill);
+  const { items: [skill], overflow, postponed } = planToday();
+  const q = skill && questionFor(skill, journal.attempts);
+  progress(skill, q?.id);
   if (!skill) {
     const dates = skills.map(s => summary(s).due).filter(Boolean).sort();
     panel.innerHTML = '<h2>今天没有待练习的题</h2><p></p><div class="actions"><a href="../#today">返回今日学习 →</a></div>';
-    panel.querySelector('p').textContent = dates.length ? `下次复测：${dates[0]}。新技能会按课表开放。` : '第 21 天开始首测，先按课表学习吧。';
+    if (overflow || postponed.length) panel.querySelector('h2').textContent = '今天的练习到这里';
+    panel.querySelector('p').textContent = overflow || postponed.length
+      ? '剩余技能会在明天重新排队，暂缓不计入成绩。'
+      : dates.length ? `下次复测：${dates[0]}。新技能会按课表开放。` : '第 21 天开始首测，先按课表学习吧。';
+    if (focus) {
+      const heading = panel.querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus();
+    }
     return;
   }
-  const q = questionFor(skill, journal.attempts);
   const {status} = summary(skill);
   const reason = { new: '首测', retry: '上次答错，换题巩固', review: '间隔复测', stable: '一周回顾' }[status];
   panel.innerHTML = `<p class="eyebrow">第 ${skill.day} 天 · ${reason}</p>
     <h2 tabindex="-1"></h2><p id="prompt"></p>
     <form><fieldset aria-labelledby="prompt"></fieldset>
-    <div class="actions"><button class="btn primary">提交答案</button><a href="${lesson(skill)}">回看第 ${skill.day} 天讲解 →</a></div></form>`;
+    <div class="actions"><button class="btn primary">提交答案</button><button type="button" id="defer">今天先跳过</button><a href="${lesson(skill)}">回看第 ${skill.day} 天讲解 →</a></div></form>`;
   panel.querySelector('h2').textContent = skill.title;
   $('prompt').textContent = q.prompt;
   const form = panel.querySelector('form');
@@ -66,6 +104,11 @@ function showQuestion(focus = false) {
     form.querySelector('fieldset').append(label);
   });
   if (focus) panel.querySelector('h2').focus();
+  $('defer').onclick = () => {
+    if (!preview && today !== beijingDate()) return location.reload();
+    saveDeferred([...deferred, skill.id]);
+    showQuestion(true);
+  };
   form.onsubmit = event => {
     event.preventDefault();
     const chosen = Number(new FormData(form).get('answer'));
@@ -76,7 +119,7 @@ function showQuestion(focus = false) {
     }
     progress(skill);
     const { due, status } = summary(skill);
-    const more = remaining().length > 0;
+    const more = planToday().items.length > 0;
     form.remove();
     panel.insertAdjacentHTML('beforeend', `<div class="result"><strong tabindex="-1" class="${correct ? 'correct' : 'retry'}">${correct ? '答对了' : '这次没答对'}</strong>
       <p id="choice"></p><p id="answer"></p></div><p id="why"></p>
@@ -105,11 +148,19 @@ async function start() {
   const plan = await response.json();
   day = dayNumber(plan.start, today);
   $('date').textContent = `${preview ? '预览 · ' : ''}${today} 北京时间`;
+  $('week').onchange = () => renderWeek(skills, journal.attempts, today);
+  $('restore').onclick = () => {
+    if (!preview && today !== beijingDate()) return location.reload();
+    saveDeferred([]);
+    showQuestion(true);
+  };
   $('reset').onclick = () => {
     if (!confirm('清除本浏览器的全部复测记录？此操作无法撤销，不影响打卡。')) return;
-    if (journal.clear()) showQuestion(true);
-    else $('warning').textContent = '无法清除记录，请刷新后重试。';
+    if (journal.clear()) {
+      saveDeferred([]);
+      showQuestion(true);
+    } else $('warning').textContent = '无法清除记录，请刷新后重试。';
   };
   showQuestion();
 }
-start().catch(() => { panel.textContent = '无法加载练习，请确认已通过本地 HTTP 服务打开，刷新后再试。'; });
+start().catch(() => { panel.textContent = '无法加载练习，请检查网络后刷新重试。'; });
