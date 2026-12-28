@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>技能复测 · 个人 AI 学校</title>
+  <link rel="icon" href="../assets/mark.svg">
+  <link rel="stylesheet" href="../assets/fonts/reading.css">
+  <link rel="stylesheet" href="../assets/style.css?v=1221b">
+  <link rel="stylesheet" href="school.css">
+</head>
+<body>
+  <header><a href="../#today"><img src="../assets/mark.svg" width="28" height="28" alt="">学习计划</a><span id="date">北京时间</span></header>
+  <main>
+    <p class="eyebrow">个人 AI 学校 · 试用版</p>
+    <h1>技能复测</h1>
+    <p class="intro">先做已到期的题，再试新技能。每个技能每天只记一次，不影响打卡。</p>
+    <p id="warning" role="alert"></p>
+    <div class="layout">
+      <section aria-label="今日练习" id="practice"><p>正在读取课表…</p></section>
+      <aside aria-label="技能进度">
+        <div class="line"><h2>技能进度</h2><span id="total"></span></div>
+        <ol id="progress"></ol>
+        <details><summary>复测日期怎么算？</summary><p>答错后隔 1 天换题，答对后隔 3 天复测。连续答对两道不同题且相隔至少 3 天，就标为「暂时稳定」，7 天后再测。这里只记录练习表现。</p></details>
+      </aside>
+    </div>
+  </main>
+  <footer><span id="privacy">记录只保存在本浏览器，不同步到云端。</span><button type="button" id="reset" hidden>清除复测记录</button></footer>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>

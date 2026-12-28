@@ -1,0 +1,115 @@
+import { skills } from './skills.mjs';
+import { queue, summarize } from './schedule.mjs';
+import { beijingDate, dayNumber, openJournal, questionFor } from './session.mjs';
+
+const $ = id => document.getElementById(id);
+const panel = $('practice');
+const params = new URLSearchParams(location.search);
+const preview = params.has('today');
+const date = params.get('today');
+const today = preview ? date : beijingDate();
+const labels = { new: '未测', retry: '需巩固', review: '待复测', stable: '暂时稳定' };
+const summary = skill => summarize(skill.id, journal.attempts, today);
+const short = iso => `${Number(iso.slice(5,7))} 月 ${Number(iso.slice(8))} 日`;
+const lesson = skill => `../${preview ? '?today=' + today : ''}#day/${skill.day}`;
+const journal = openJournal(() => preview ? { getItem: () => null, setItem() {} } : localStorage, skills);
+let day;
+
+function remaining() {
+  return queue(skills, journal.attempts, today, day);
+}
+
+function progress(active) {
+  $('warning').textContent = journal.warning;
+  $('reset').hidden = preview || !(journal.attempts.length || journal.warning);
+  const tested = skills.filter(s => summary(s).count > 0).length;
+  $('total').textContent = `已测 ${tested} / ${skills.length}`;
+  $('progress').replaceChildren(...skills.map(skill => {
+    const { status, due } = summary(skill);
+    const li = document.createElement('li');
+    if (skill === active) li.setAttribute('aria-current', 'step');
+    const link = document.createElement('a');
+    link.href = lesson(skill);
+    link.textContent = skill.title;
+    const detail = document.createElement('span');
+    const when = due ? (due <= today ? '已到期' : short(due) + '再测') : (skill.day <= day ? '可首测' : '未开放');
+    detail.textContent = `第 ${skill.day} 天 · ${status === 'new' ? '' : labels[status] + ' · '}${when}`;
+    li.append(link, detail);
+    return li;
+  }));
+}
+
+function showQuestion(focus = false) {
+  const [skill] = remaining();
+  progress(skill);
+  if (!skill) {
+    const dates = skills.map(s => summary(s).due).filter(Boolean).sort();
+    panel.innerHTML = '<h2>今天没有待练习的题</h2><p></p><div class="actions"><a href="../#today">返回今日学习 →</a></div>';
+    panel.querySelector('p').textContent = dates.length ? `下次复测：${dates[0]}。新技能会按课表开放。` : '第 21 天开始首测，先按课表学习吧。';
+    return;
+  }
+  const q = questionFor(skill, journal.attempts);
+  const {status} = summary(skill);
+  const reason = { new: '首测', retry: '上次答错，换题巩固', review: '间隔复测', stable: '一周回顾' }[status];
+  panel.innerHTML = `<p class="eyebrow">第 ${skill.day} 天 · ${reason}</p>
+    <h2 tabindex="-1"></h2><p id="prompt"></p>
+    <form><fieldset aria-labelledby="prompt"></fieldset>
+    <div class="actions"><button class="btn primary">提交答案</button><a href="${lesson(skill)}">回看第 ${skill.day} 天讲解 →</a></div></form>`;
+  panel.querySelector('h2').textContent = skill.title;
+  $('prompt').textContent = q.prompt;
+  const form = panel.querySelector('form');
+  q.options.forEach((text, i) => {
+    const label = document.createElement('label');
+    const radio = document.createElement('input');
+    Object.assign(radio, {type:'radio', name:'answer', value:String(i), required:true});
+    label.append(radio, text);
+    form.querySelector('fieldset').append(label);
+  });
+  if (focus) panel.querySelector('h2').focus();
+  form.onsubmit = event => {
+    event.preventDefault();
+    const chosen = Number(new FormData(form).get('answer'));
+    const correct = chosen === q.answer;
+    if ((!preview && today !== beijingDate()) || !journal.add({skillId:skill.id, questionId:q.id, date:today, correct})) {
+      $('warning').textContent = '日期或记录已变化，本次未写入。请刷新后重试。';
+      return;
+    }
+    progress(skill);
+    const { due, status } = summary(skill);
+    const more = remaining().length > 0;
+    form.remove();
+    panel.insertAdjacentHTML('beforeend', `<div class="result"><strong tabindex="-1" class="${correct ? 'correct' : 'retry'}">${correct ? '答对了' : '这次没答对'}</strong>
+      <p id="choice"></p><p id="answer"></p></div><p id="why"></p>
+      <p class="eyebrow">${labels[status]} · ${due} 再测</p>
+      <div class="actions">${more ? '<button type="button" class="btn primary">下一题</button>' : '<a class="btn primary" href="../#today">返回今日学习</a>'}
+      <a href="${lesson(skill)}">回看第 ${skill.day} 天讲解 →</a></div>`);
+    if (!correct) $('choice').textContent = '你的选择：' + q.options[chosen];
+    else $('choice').remove();
+    $('answer').textContent = '正确答案：' + q.options[q.answer];
+    $('why').textContent = q.explanation;
+    if (more) panel.querySelector('button').onclick = () => showQuestion(true);
+    panel.querySelector('strong').focus();
+  };
+}
+
+async function start() {
+  if (preview) {
+    if (!/^20\d\d-\d\d-\d\d$/.test(date) || !Number.isFinite(Date.parse(date)) || !new Date(date).toISOString().startsWith(date)) {
+      panel.textContent = '预览日期无效，请使用 YYYY-MM-DD。';
+      return;
+    }
+    $('privacy').textContent = '日期预览：不读取或保存个人记录。';
+  }
+  const response = await fetch('../data/plan.json');
+  if (!response.ok) throw Error('Missing plan');
+  const plan = await response.json();
+  day = dayNumber(plan.start, today);
+  $('date').textContent = `${preview ? '预览 · ' : ''}${today} 北京时间`;
+  $('reset').onclick = () => {
+    if (!confirm('清除本浏览器的全部复测记录？此操作无法撤销，不影响打卡。')) return;
+    if (journal.clear()) showQuestion(true);
+    else $('warning').textContent = '无法清除记录，请刷新后重试。';
+  };
+  showQuestion();
+}
+start().catch(() => { panel.textContent = '无法加载练习，请确认已通过本地 HTTP 服务打开，刷新后再试。'; });
