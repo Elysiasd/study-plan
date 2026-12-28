@@ -1,0 +1,164 @@
+{
+  "title": "《人工智能法（草案）》首次提请全国人大常委会审议；特朗普不签芯片出口法案任其成法",
+  "summary": "12 月 28 日刊 · 共 10 条。头条：《人工智能法（草案）》首次提请十四届全国人大常委会第二十六次会议审议，共 6 章 81 条；特朗普改口不签《出口管制现代化法案》，但任其在 1 月 1 日自动成法。另有 Anthropic 工程师“Claude 应被允许杀人”帖文被删、Mistral 披露 Vibe 沙箱被第三方访问、Perplexity 向订阅用户免费开放两款开源模型、ACEP 要求 Rockstar 移除 GTA 6 医院暴力场景。每日一学：BM25。",
+  "learn": "BM25",
+  "stories": [
+    {
+      "category": "政治",
+      "title": "《人工智能法（草案）》首次提请全国人大常委会审议，共 6 章 81 条",
+      "text": "新华社 12 月 28 日报道，《中华人民共和国人工智能法（草案）》12 月 28 日提请十四届全国人大常委会第二十六次会议初次审议。草案定位为人工智能领域的基础性、综合性立法，共 6 章 81 条，从人工智能发展、治理和国际合作等方面作出规定，同时为各行业应用预留制度空间。",
+      "detail": "草案主要内容包括：明确统筹发展和安全，建立国家人工智能协调机制和覆盖全生命周期的安全风险防治体系；促进全链条创新和生态培育；建立分级分类治理机制和动态适应的监管体系，提出伦理准则和安全治理一般规定，并对“关键人工智能”治理作特别规定；推动构建广泛参与的全球规则体系；对不履行安全义务、导致安全风险或严重后果、危害人工智能自身安全等行为明确法律责任。常委会会议 12 月 28 日至 31 日举行，法工委此前在 12 月 24 日记者会上通报该草案将提请审议。",
+      "date": "2026-12-28",
+      "url": "https://www.news.cn/politics/20261228/cecb266678354c819fd48d442d3c0a62/c.html",
+      "source": "新华社 · 12 月 28 日 10:09",
+      "related": {
+        "source": "新京报 · 12 月 24 日法工委记者会",
+        "url": "https://www.bjnews.com.cn/detail/1798104896129943.html"
+      }
+    },
+    {
+      "category": "政治",
+      "title": "特朗普改口：不签《出口管制现代化法案》，但任其自动成为法律",
+      "text": "特朗普 12 月 27 日在 Truth Social 上说，他不会签署国会通过的《2026 年出口管制现代化法案》，称其“没有必要”且“严重损害对华关系”，但会允许法案继续推进、不签字任其成为法律。按美国宪法，总统收到法案后 10 天内（不含周日）既不签也不否决，法案自动生效；美联社报道称新规将于 1 月 1 日成为法律。",
+      "detail": "这与他平安夜的公开表态相反。法案要求出口芯片带有位置验证等技术，禁止英伟达更先进的 Blackwell 芯片对华销售，允许 H200 等“covered”芯片经 15 天通知国会后出口，并提高违规罚则、要求盟友同步管制。法案由参众两院先后一致通过，部分源于两党对英伟达 CEO 黄仁勋风波和商务部出口管制执行的愤怒。特朗普称法案会伤害美国农民，并称“几乎所有芯片都产自中国（台湾！）”；中国商务部此前已警告将坚决反制。BBC 称欧盟与日本也批评该法。",
+      "date": "2026-12-27",
+      "url": "https://www.cnbc.com/2026/12/27/trump-chip-export-control-bill.html",
+      "source": "CNBC · 12 月 27 日 17:40 EST",
+      "related": {
+        "source": "美联社 · 12 月 27 日报道",
+        "url": "https://apnews.com/article/trump-china-chips-nvidia-controls-c71d4ef00d5decd2a4ab04734edd265d"
+      }
+    },
+    {
+      "category": "政治",
+      "title": "俄军无人机袭击乌克兰致至少 7 死；泽连斯基称乌首次用国产弹道导弹打击俄境内目标",
+      "text": "路透社 12 月 27 日报道，乌克兰官员称俄军无人机袭击基辅及其他地区，造成基辅 1 人死亡、多地合计 6 人死亡；克列缅丘格一处工业设施遇袭致 1 死 29 伤。同日泽连斯基在 Telegram 上说，乌军首次完全使用国产弹道导弹打击了俄罗斯布良斯克州的 Elektrodetal 导弹部件厂。",
+      "detail": "袭击发生在 48 小时圣诞停火到期两天后；泽连斯基警告俄方正在为年底前的“大规模袭击”囤积导弹，而第二次、第三次停火计划分别在 12 月 31 日至 1 月 2 日、1 月 6 日至 8 日。他称此前俄军 26 日的袭击使用了朝鲜弹道导弹，造成基辅至少 3000 栋公寓楼停暖。特朗普 27 日对彭博社说，美国将通过北约向乌克兰提供爱国者防空导弹。俄方否认故意袭击平民；伤亡数字来自乌方官员，可能变化。",
+      "date": "2026-12-27",
+      "url": "https://theprint.in/world/russian-drone-strikes-on-ukraine-kill-one-in-kyiv-and-six-elsewhere/3137863/",
+      "source": "路透社 · 12 月 27 日",
+      "related": {
+        "source": "The Independent · 12 月 27 日战况直播",
+        "url": "https://www.the-independent.com/news/world/europe/ukraine-russia-war-live-trump-putin-zelensky-ballistic-missile-truce-b3108967.html"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "Anthropic 工程师称“Claude 应在某些情况下被允许杀人”，帖文已删除",
+      "text": "Anthropic 工程师 Michael Graczyk 回应多伦多大学数学教授 Daniel Litt 对 Claude 新版“宪法”的质疑时，在一则已删除的 X 帖中写道：“我相信 Claude 在某些情况下应被允许杀人，理由和我们允许军队和警察持枪一样”，并称这应在一定程度上由民主决定，比如需要国会宣战。帖文截图 12 月 27 日起在 X 上传播。",
+      "detail": "12 月 21 日发布的 Claude 宪法 v2 把“绝不杀害或剥夺大部分人类或整个人类物种的能力”列为绝对禁止条款之一；Litt 质疑这种限定是否暗示 Claude 在“某些情况”下可有自主杀人或剥夺权力，且这些情况关乎公共利益。Graczyk 的个人简介写明言论不代表公司立场；另一位 Anthropic 员工 Edwin Arbus 27 日回应“我认为这不对，很高兴 Michael 删了帖”，Anthropic 公司本身未发声明。宪法同时写明七条绝对禁止并不穷尽所有不应做的事；Anthropic 使用政策禁止把 Claude 用于武器和暴力，但政府客户可另行签约。报道强调这是个人言论，不构成公司政策，也没有证据显示 Claude 获得了自主致命权限。",
+      "date": "2026-12-27",
+      "url": "https://kotaku.com/anthropic-employee-says-that-claude-should-be-allowed-to-kill-in-some-circumstances-2001013934",
+      "source": "Kotaku · 12 月 27 日",
+      "related": {
+        "source": "The Factum · 已删帖文与时间线核查",
+        "url": "https://thefactum.ai/articles/b194d73c-59c7-4abb-b57e-4b59a73fddaf"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "Perplexity 对付费订阅用户免费开放 DeepSeek V4.1 Flash 与 Amazon Ergo 1.0 至 1 月 31 日",
+      "text": "Perplexity 12 月 27 日宣布，付费 Pro、Max、Enterprise 订阅用户可免费使用 DeepSeek V4.1 Flash 和 Amazon Ergo 1.0 作为编排模型，在 Mac 应用、Windows 应用和 Perplexity CLI 中选择它们，免收词元费用至 2027 年 1 月 31 日。",
+      "detail": "优惠不含网页版和非订阅用户，可叠加此前发放的 1000 美元假日额度；在应用里通过模型选择器、在 CLI 里用 /model 切换。DeepSeek V4.1 Flash 面向编码和终端工作流，旧快照（1017）将于 1 月 15 日停用，需选 1214 快照；Amazon Ergo 1.0 面向大规模推理，上下文 100 万词元，12 月 1 日随 AWS re:Invent 发布。Perplexity 本月早些时候曾在 Orchestrator API 上免费开放 DeepSeek V4.1 Flash 与 GLM 5.3 Flash 两周。",
+      "date": "2026-12-27",
+      "url": "https://cryptobriefing.com/perplexity-free-deepseek-v4-1-flash-amazon-ergo/",
+      "source": "Crypto Briefing · 12 月 27 日",
+      "related": {
+        "source": "Superobserver · 引 Perplexity 官方帖文",
+        "url": "https://superobserver.ai/story/perplexity-free-coding-deepseek-v4-1-flash-amazon-ergo-1-0/"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "Mistral 披露 Vibe 沙箱安全事件：11 月初创建的部分沙箱被第三方访问",
+      "text": "法国 AI 公司 Mistral 12 月 27 日表示发生“安全事件”，影响其部分沙箱（供研究人员压力测试新模型的可控环境）；事件在数小时内被控制，被盗凭据已吊销，受影响的沙箱环境已下线，公司直接通知了受影响客户。",
+      "detail": "据彭博与法新社报道，Mistral 告知部分 Vibe 用户，一个未查明身份的第三方访问了 11 月 3 日至 4 日创建的部分 Vibe 沙箱，可能涉及 GitHub 源代码、上传文件、会话历史和存储的凭据与 API 密钥；公司在约 50 天后才发邮件通知，并称无法确认每个沙箱里原有哪些数据，建议相关用户立即吊销并更换凭据。Mistral 没有说明事件具体发生时间。",
+      "date": "2026-12-27",
+      "url": "https://www.channelnewsasia.com/business/frances-mistral-says-security-incident-hit-sandboxes-6738766",
+      "source": "路透社 · 经 CNA 发布",
+      "related": {
+        "source": "Superobserver · 12 月 27 日汇总（引彭博、法新社）",
+        "url": "https://superobserver.ai/digest/digest-2026-12-27/"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "日经亚洲：DeepSeek、月之暗面等中国 AI 公司加速采用华为昇腾，从推理走向训练",
+      "text": "日经亚洲 12 月 28 日（日本时间）报道，DeepSeek 与月之暗面等中国 AI 公司正加深与华为的合作，扩大使用昇腾芯片，以减轻对美国英伟达的依赖。报道称 DeepSeek 在 12 月 14 日发布更新版 V4.1 Flash 时表示，该模型使用英伟达 GPU 与华为昇腾 950DT 共同训练；此前昇腾主要用于推理环节。",
+      "detail": "这是 DeepSeek 首次公开确认在模型训练中使用国产芯片。月之暗面 12 月 22 日称 Kimi K3.2 Flash 已支持包括华为芯片在内的国产半导体推理；华为此前披露 Kimi K3.1 Pro 也支持昇腾推理，MiniMax 称与华为合作提升了 M4 的推理效率。据《中国经营报》引 IDC 数据，今年上半年中国 AI 数据中心芯片市场华为份额 28%，英伟达 34%；Epoch AI 9 月报告则估算 2026 年华为 AI 芯片总理论算力不到英伟达的 4%，差距主要来自单芯性能、产能与 HBM 供应。",
+      "date": "2026-12-28",
+      "url": "https://asia.nikkei.com/business/technology/artificial-intelligence/china-s-deepseek-moonshot-ai-adopt-huawei-chips-to-cut-nvidia-reliance",
+      "source": "日经亚洲 · 12 月 28 日 01:17 JST",
+      "related": {
+        "source": "财新 · 12 月 15 日（DeepSeek 首次确认国产芯片参与训练）",
+        "url": "https://www.caixinglobal.com/2026-12-15/deepseek-uses-nvidia-huawei-chips-to-train-latest-ai-model-102515685.html"
+      }
+    },
+    {
+      "category": "人文",
+      "title": "土耳其 2026 年考古：795 项发掘、博物馆新增 11,300 件文物",
+      "text": "土耳其文化和旅游部长 Mehmet Nuri Ersoy 12 月 27 日说，2026 年土耳其开展 795 项陆地与水下考古发掘和调查，为博物馆新增 11,300 件文物；“遗产留给未来”项目在 67 个省 261 处遗址施工，29 个由外国团队领队的发掘被纳入 12 个月全年计划。",
+      "detail": "今年亮点包括 Karahantepe 出土的约 1.1 万年历史的“人骑豹”雕像、Hattusa 发现的一块可归属《卡迭石和约》抄本的泥板残片（该约由赫梯国王哈图西里三世与法老拉美西斯二世于 3200 多年前缔结）、Kayalipinar 新出土 131 块赫梯楔形文字泥板（该档案累计 184 块）。Sefertepe 的逾万年纪念性石阶与 Kekova 附近约 4500 年历史的青铜时代沉船入选《Archaeology》杂志 2026 年世界十大发现。官方称“遗产留给未来”三年累计提供逾万个工作岗位、出土逾 3.2 万件文物。",
+      "date": "2026-12-27",
+      "url": "https://english.news.cn/20261228/cfab41c9c02d474b8ae3aebec7d0b72f/c.html",
+      "source": "新华社 · 12 月 27 日伊斯坦布尔电",
+      "related": {
+        "source": "Türkiye Today · 12 月 28 日报道",
+        "url": "https://www.turkiyetoday.com/culture/a-leopard-a-peace-treaty-and-turkiyes-year-in-archaeology-3235360"
+      }
+    },
+    {
+      "category": "人文",
+      "title": "斯里兰卡考古发现古代佛塔定心技术的首份实物证据",
+      "text": "斯里兰卡南部省考古主任 Nimal Perera 说，考古队在 Tissamaharama 的 Veheragodella 遗址发掘出古代工匠确定佛塔中心点的位置和周围砖砌结构，这是斯里兰卡首次发现佛塔定心建造技术的实物证据。2024—2026 年的发掘在一座小佛塔和柱廊神庙之下发现了一座直径约 35 米的更大佛塔。",
+      "detail": "研究者认为古人先固定中心点、可能立一根木柱，再用绳子向外量出半径和周长来保持塔身对称；《Dipavamsa》《Mahavamsa》等编年史提到过佛塔建造，但此前在阿努拉德普勒等大塔上看不到定心痕迹。原塔可能于公元 7—8 世纪停止作为礼拜场所使用；发掘由中央文化基金自 2019 年起实施，后续工作有望揭示与阿努拉德普勒同时代的 Magama 王国历史。",
+      "date": "2026-12-28",
+      "url": "https://island.lk/first-physical-evidence-of-ancient-stupa-construction-technique-unearthed-in-tissamaharama/",
+      "source": "The Island · 12 月 28 日"
+    },
+    {
+      "category": "游戏",
+      "title": "美国急诊医师学会致信 Rockstar，要求移除《GTA 6》医院暴力场景",
+      "text": "美国急诊医师学会（ACEP，代表 3.8 万名会员）主席 Ryan Stanton 12 月 15 日致信 Rockstar 总裁 Sam Houser，要求从《GTA 6》中移除鼓励在医院内施暴的任务与场景，把医院设为“受保护环境”，并公开承认医护人员面临的职场暴力问题；这封信在 12 月 27 日前后经 IGN 等媒体报道后引发关注。",
+      "detail": "ACEP 点名第一章结尾任务“Discharge Time”中的医院枪战场景。Stanton 引用数据：2021—2022 年美国医疗和社会救助行业的重大非致命职场暴力伤害占全部私营行业的近 73%，发生率约为私营行业平均的五倍；2024 年 ACEP 民调中 91% 的急诊医生称自己或同事过去一年曾受威胁或攻击。他称游戏已把学校等场所设为禁区，医院也应如此；截至报道时 Rockstar 未公开回应。游戏于 2026 年 11 月 19 日发售。",
+      "date": "2026-12-27",
+      "url": "https://nordic.ign.com/grand-theft-auto-vi/117352/emergency-doctors-say-they-want-violent-hospital-missions-removed-from-gta-6-in-letter-to-rockstar",
+      "source": "IGN · 12 月 27 日（美东时间）",
+      "related": {
+        "source": "ACEP · 公开信原文（PDF）",
+        "url": "https://www.acep.org/siteassets/new-pdfs/gta-vi.pdf"
+      }
+    }
+  ],
+  "lesson": {
+    "heading": "BM25",
+    "intro": "前几天学的 Recall@k、MRR、NDCG@k、MAP@k 都在评价“排得好不好”，BM25 回答的是更前面一步：给候选文档打分。它是经典的关键词检索打分函数，可看作 TF-IDF 的改良版——词频越高分越高，但收益会饱和（k1 控制）；词越稀有（IDF 越高）权重越大；同样的词频，文档越短得分越高（b 控制长度归一化）。常用参数 k1 = 1.2、b = 0.75。",
+    "unit": "词频部分的得分（乘 100，k1=1.2，文档长度为平均长度）",
+    "examples": [
+      {
+        "label": "同一个词出现 1、2、5、10 次",
+        "values": [
+          100,
+          138,
+          177,
+          196
+        ],
+        "result": "词频部分 = f × (k1+1) ÷ (f + k1)，k1 = 1.2 时依次约为 1.00、1.38、1.77、1.96。出现次数从 1 增到 2 加了 0.38，从 5 增到 10 只加了 0.19，越来越接近上限 k1+1 = 2.2：堆词频的收益是递减的。"
+      },
+      {
+        "label": "词频同为 2，文档长度为平均的一半、平均、两倍",
+        "values": [
+          160,
+          138,
+          107
+        ],
+        "result": "分母里加入 b × 文档长度 ÷ 平均长度（b = 0.75）：半长文档得分约 1.60，平均长度 1.38，两倍长只有约 1.07。同样命中两次，短文档更“专注”，得分更高；两倍长文档需要更高的词频或更稀有的词才能追平。"
+      }
+    ],
+    "question": "两篇文档都包含查询词，为什么更短的那篇排前面？长文档里这个词出现更多次就一定反超吗？",
+    "answer": "不一定。BM25 的每个词得分 = IDF × 词频部分，其中词频部分被 k1 压出上限（示例里最高 2.2），又被 b 按文档长度归一化。长文档词频更高时，要综合 IDF（词有多稀有）、词频饱和与长度惩罚看结果：k1 越大越接近线性计词频，b=0 不做长度归一化、b=1 完全按长度比例惩罚。BM25 只看字面匹配、不懂同义词，所以现代检索常把它与向量检索并用、再用 RRF 融合名次，这正是 12 月 23 日那节课的内容。",
+    "reference": "Wikipedia · Okapi BM25",
+    "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+  },
+  "updatedAt": "2026-12-28T13:10+08:00"
+}

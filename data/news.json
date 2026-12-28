@@ -1,6 +1,26 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-28",
+   "kind": "daily",
+   "date": "2026-12-28",
+   "title": "《人工智能法（草案）》首次提请全国人大常委会审议；特朗普不签芯片出口法案任其成法",
+   "summary": "12 月 28 日刊 · 共 10 条。头条：《人工智能法（草案）》首次提请十四届全国人大常委会第二十六次会议审议，共 6 章 81 条；特朗普改口不签《出口管制现代化法案》，但任其在 1 月 1 日自动成法。另有 Anthropic 工程师“Claude 应被允许杀人”帖文被删、Mistral 披露 Vibe 沙箱被第三方访问、Perplexity 向订阅用户免费开放两款开源模型、ACEP 要求 Rockstar 移除 GTA 6 医院暴力场景。每日一学：BM25。",
+   "learn": "BM25",
+   "href": "news/editions/daily-2026-12-28.html",
+   "updatedAt": "2026-12-28T13:10+08:00"
+  },
+  {
+   "id": "daily-2026-12-27",
+   "kind": "daily",
+   "date": "2026-12-27",
+   "title": "AI 攻击 50 余家支付机构银企直连账户；OpenAI 称证出完整强 BSD 猜想",
+   "summary": "12 月 27 日刊 · 共 23 条。先看三件大事：财新报道 50 多家第三方支付机构的银企直连结算账户遭 AI 辅助入侵，一家被盗划数百万元；Google DeepMind 给 Gemini 加密码分析护栏，禁止帮助破解常用加密；OpenAI 更新数学仓库，称内部模型证出完整强 BSD 猜想，独立验证仍在进行。另有 Claude 云会话故障致部分文件可能损坏、新加坡确认数据泄露用了 ARTEX 等 AI 攻击框架。每日一学：MAP@k。",
+   "learn": "MAP@k",
+   "href": "news/editions/daily-2026-12-27.html",
+   "updatedAt": "2026-12-28T13:10+08:00"
+  },
+  {
    "id": "daily-2026-12-26",
    "kind": "daily",
    "date": "2026-12-26",
@@ -59,6 +79,15 @@
    "learn": "达标吞吐量 Goodput",
    "href": "news/editions/daily-2026-12-21.html",
    "updatedAt": "2026-12-24T13:10+08:00"
+  },
+  {
+   "id": "weekly-2026-12-21",
+   "kind": "weekly",
+   "date": "2026-12-21",
+   "title": "12 月 21–27 日周报 · 从请求账本到排序指标",
+   "summary": "这一周的七节课沿着两本账走：周一到周二在服务端记账，周三起转到检索，看结果怎么召回、怎么打分、怎么评价。",
+   "learn": "",
+   "href": "news/editions/weekly-2026-12-21.html"
   },
   {
    "id": "daily-2026-12-20",
