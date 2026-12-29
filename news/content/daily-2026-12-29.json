@@ -1,6 +1,6 @@
 {
   "title": "7 名研究员宣誓指 OpenAI、Anthropic 为发布放宽安全标准；Anthropic 说明 Umber Finch 测试细节",
-  "summary": "12 月 29 日刊 · 共 20 条。先看四件大事：路透社披露 7 名研究员的宣誓声明，指 OpenAI、Anthropic 为发布新产品放宽安全标准；Anthropic 在帮助中心说明 Umber Finch 反欺诈测试细节，承认手机端也有类似代码并将删除数据；《金融时报》称 OpenAI 四季度未达内部目标、投资者质疑万亿美元 IPO 估值；美国国防部将长鑫存储移出 1260H「中国军事企业」名单。另看联合国安理会就美军空袭古巴召开紧急会议、摩尔线程发布 MTT S6000 与全国产化「庐山」工程、Sand.ai 开源 4820 亿参数视频模型 MAGI-2，以及 PlayStation 隐私政策允许用玩家数据训练 AI。每日一学：余弦相似度。",
+  "summary": "12 月 29 日晚间更新 · 新增 7 条，共 27 条。头条不变：路透社披露 7 名研究员的宣誓声明，指 OpenAI、Anthropic 为发布新产品放宽安全标准；Anthropic 在帮助中心说明 Umber Finch 反欺诈测试细节。晚间新增：公安部刑侦局提示多家支付机构银企直联端口遭 AI 攻击、Citrix CEM 云服务平安夜被入侵、Kakao Cloud 管理员账号被接管、蚂蚁灵波完成 60 亿元 A 轮融资、AWS 预览 Bedrock 托管 OpenAI 智能体、《幻兽帕鲁》发行方谈 Steam AI 标签，以及美军空袭古巴后国会民主党宣布提战争权力决议。每日一学：余弦相似度。",
   "learn": "余弦相似度",
   "stories": [
     {
@@ -79,6 +79,32 @@
       "related": {
         "source": "Kimi 开放平台 · K3.2 Flash 快速上手文档",
         "url": "https://platform.kimi.com/docs/guide/kimi-k3-2-flash-quickstart"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "蚂蚁灵波完成 60 亿元 A 轮融资：20 余家机构参投，蚂蚁集团持续跟投",
+      "text": "12 月 29 日，蚂蚁集团旗下的具身智能公司蚂蚁灵波科技（Robbyant）宣布完成 60 亿元人民币 A 轮融资，20 余家产业和财务投资机构参投，资金将主要用于具身原生基础模型研发与商业化落地。公司成立于 2024 年 12 月，主张「具身原生」，目标是打造机器人行业的「通用大脑」。",
+      "detail": "参投方包括中国电信人工智能基金、汇川产投、西子联合、鱼跃科技、航民股份、蓝思科技、长飞基金、杭州数据集团、西湖科创投等产业资本，以及深创投、君联资本、金石投资、北京机器人基金、浦东创投、春华资本、凯辉基金、上海国方创投、中信证券投资、前海方舟、复星锐正、长江创投等财务投资者，蚂蚁集团持续参投。公司未披露估值，路透社援引知情人士称本轮对应估值超过 200 亿元。蚂蚁灵波称已与钛虎、乐聚等机器人本体厂商及德迩象网、德马科技等集成商合作，落地工业上下料、线束整理、物流包裹分拣、生活服务等场景。",
+      "date": "2026-12-29",
+      "url": "https://finance.sina.com.cn/tech/shenji/2026-12-29/doc-inkfuexm4859295.shtml",
+      "source": "新浪科技 · 12 月 29 日",
+      "related": {
+        "source": "财新 · 12 月 29 日",
+        "url": "https://www.caixin.com/2026-12-29/102520275.html"
+      }
+    },
+    {
+      "category": "人工智能",
+      "title": "AWS 预览 Amazon Bedrock Managed Agents for OpenAI：在 Bedrock 上托管运行 Codex 智能体循环",
+      "text": "AWS 12 月 28 日发布博客，介绍进入预览的 Amazon Bedrock Managed Agents for OpenAI（BMA）。它把 OpenAI 的 Codex 智能体循环作为托管能力运行在 Bedrock 上，用于构建有状态、长时间运行的智能体：推理与会话状态留在 Bedrock，工具在客户自己控制的算力上执行，沿用现有 IAM 身份与权限。",
+      "detail": "AWS 称该服务用 IAM 与 SigV4 签名鉴权，客户不需要单独的 OpenAI API 密钥；会话可跨数小时甚至数天，支持技能、MCP 服务器和子智能体，并可用 CloudTrail 审计。预览期间不收取 BMA 额外费用，客户按 OpenAI 模型推理与所用 AWS 资源付费；预览在弗吉尼亚北部、俄亥俄、俄勒冈和孟买等区域提供。AWS 与 OpenAI 最早在 9 月 29 日宣布这一预览，本次博客补充了接入方式与会话管理细节。",
+      "date": "2026-12-28",
+      "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+      "source": "AWS 机器学习博客 · 12 月 28 日",
+      "related": {
+        "source": "PaySpace Magazine · 12 月 29 日",
+        "url": "https://payspacemagazine.com/news/aws-introduces-managed-ai-agents-powered-by-openai-models/"
       }
     },
     {
@@ -173,6 +199,45 @@
       }
     },
     {
+      "category": "科技",
+      "title": "公安部刑侦局发布风险提示：多家支付机构银企直联端口遭 AI 攻击，已有企业账户资金被盗",
+      "text": "公安部刑侦局 12 月 29 日通过微信公众号发布风险提示：近日有黑客借助 AI 攻击全球金融系统，多家支付机构的银企直联业务端口遭到入侵，已有企业账户资金被盗。黑客用 AI 工具批量扫描企业 OA、ERP 系统，查找漏洞获取控制权限，再伪造付款指令盗取资金。",
+      "detail": "提示称，犯罪分子往往选择周末、节假日、夜间作案，受害单位发现和报案不及时，资金拦截追缴难度大；凡使用银企直联自动转账的单位都可能中招，主因是技术防范不到位、财务制度不规范。公安机关建议：一旦发现异常划款或怀疑系统被入侵，立即断开相关网络通道、拔下认证工具，联系银行停用证书和直联通道、核查在途交易并申请止付，同时拨打 110 报警；不要关机断电或重启重装，保留完整操作日志。此前 12 月 26 日财新报道称，黑客借 AI 攻击 50 多家支付机构的银企直连账户，一家被盗划数百万元。",
+      "date": "2026-12-29",
+      "url": "https://news.cctv.com/2026/12/29/ARTIw4jp012Z3DdBIIY7lrNg261229.shtml",
+      "source": "央视网 · 12 月 29 日",
+      "related": {
+        "source": "中国新闻网 · 12 月 29 日",
+        "url": "https://m.chinanews.com/wap/detail/chs/zw/10756778.shtml"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "Citrix Endpoint Management 云服务平安夜遭入侵：凭证、API 密钥与客户数据被窃",
+      "text": "Citrix 12 月 28 日（美国时间）警告客户，其 Endpoint Management（CEM，原 XenMobile）云服务生产环境在 12 月 24 日遭攻击者入侵，数据被复制，包括用户名、邮箱、手机号、设备详情（含位置历史）、目录与网关设置，以及在服务中配置的凭证、令牌、证书和密钥。",
+      "detail": "Citrix 称攻击者先利用 Apache Axis 1.4 的一个漏洞（CVE-2026-90436）攻破 CEM 云服务器，进而访问服务凭证、客户数据库与备份数据；该漏洞 11 月 6 日公开、11 月 18 日被 CISA 列入已知被利用漏洞目录（CVSS 9.8），此前已被用于攻击 Atlassian Confluence Data Center 与 N-able N-central。公司称对受影响客户，服务中保存的每个凭证和密钥都按已泄露处理，包括加密存储的值；已撤销攻击者访问、在新服务器上重建 CEM 云环境、轮换托管密钥并修复漏洞，同时为本地部署版 XenMobile Server 发布热修复。Citrix 建议所有 CEM 云客户轮换 API 密钥与访问令牌（含 Apple VPP、DEP 令牌）、更换证书，重置通过 CEM 配置的 Active Directory 与 Microsoft Entra ID 凭据及设备策略中的 Wi-Fi、VPN 密码，并排查 12 月 24 日以来经该服务注册的设备与账号。受影响客户数量未披露。",
+      "date": "2026-12-29",
+      "url": "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/",
+      "source": "BleepingComputer · 12 月 29 日",
+      "related": {
+        "source": "The Hacker News · 12 月 29 日",
+        "url": "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html"
+      }
+    },
+    {
+      "category": "科技",
+      "title": "Kakao Cloud 管理员账号被接管：客户邮箱、用户名与密码泄露，韩国一月内第三家云厂商遇袭",
+      "text": "Kakao 旗下云服务 Kakao Cloud 的运营方 Kakao Enterprise 12 月 29 日确认，12 月 24 日晚约 8 时检测到外部攻击者异常访问并接管管理员账号，随后确认内部系统被未授权访问，客户的邮箱（账号）、用户名和密码泄露，访问密钥与私钥也有泄露迹象。公司已在 12 月 27 日于官网披露，重置受影响密码、封禁攻击 IP 并更换凭据。",
+      "detail": "公司称部分密码虽有单向加密，但发现有被破解的迹象，已全部重置；受影响用户数和客户企业规模未披露。Kakao Cloud 为企业与公共机构提供服务器和存储，客户包括 GS Retail、Kakao Games。这是约一个月内第三家遭攻击的韩国主要云厂商：NHN Cloud 运营的光州国家 AI 数据中心 11 月 29 日遭攻击，波及 NHN PAYCO 约 570 万个人会员和 36 万商户会员的信息；NAVER Cloud 12 月 22 日遭异常访问，约 200 家客户机构的管理员账号受影响。韩国政府已紧急召集主要云厂商安全负责人。",
+      "date": "2026-12-29",
+      "url": "https://www.koreajoongangdaily.com/business/kakaocloud-hacked-in-third-breach-of-major-korean-cloud-provider-in-a-month/13045006",
+      "source": "Korea JoongAng Daily · 12 月 29 日",
+      "related": {
+        "source": "The Asia Business Daily · 12 月 29 日",
+        "url": "https://view.asiae.co.kr/en/article/2026122914005398685"
+      }
+    },
+    {
       "category": "游戏",
       "title": "PlayStation 隐私政策允许用玩家个人数据训练 AI，且没有专门的退出选项",
       "text": "索尼互动娱乐（SIE）在 12 月下旬向 PlayStation 用户发送「全球隐私政策更新」邮件，称新版政策自 2026 年 9 月 29 日生效、用户无需操作即可生效。新版政策写明，SIE 可能用个人信息「开发和优化用户界面、游戏性能或新技术，包括开发和训练人工智能与机器学习模型」。",
@@ -212,6 +277,19 @@
       }
     },
     {
+      "category": "游戏",
+      "title": "《幻兽帕鲁》发行负责人谈 Steam AI 披露：平台不该设门槛，预计几周内推出强制 AI 标签",
+      "text": "GamesRadar+ 12 月 28 日刊出对《幻兽帕鲁》发行方 Pocketpair 公关与发行负责人 John「Bucky」Buckley 的采访。他认为 Steam 不该充当「守门人」限制谁能上架；对 Steam 的生成式 AI 披露勾选框，他说开发者「可以撒谎不勾」，Steam 也不会因此下架游戏，应由市场自己筛选。",
+      "detail": "Buckley 认为 Valve 做得对的地方在于让玩家能过滤：他预计「几周内」Steam 会像续作、成人内容一样推出强制 AI 标签，玩家可以选择忽略带该标签的游戏，并称 Valve 会在推荐算法上加更多限制。背景是 Steam 上使用生成式 AI 的新游激增，Valve 已取消原定 2027 年 2 月的 Steam 新品节，以便研究应对措施。",
+      "date": "2026-12-28",
+      "url": "https://www.gamesradar.com/games/steam-shouldnt-be-gatekeeping-says-palworld-lead-but-valves-ai-disclosures-are-still-a-good-thing-steam-always-does-right-by-the-gamers/",
+      "source": "GamesRadar+ · 12 月 28 日",
+      "related": {
+        "source": "52pk 编译 · 12 月 29 日",
+        "url": "https://news.52pk.com/shtml/20261229/7615839.shtml"
+      }
+    },
+    {
       "category": "政治",
       "title": "联合国安理会就美军空袭古巴举行紧急会议：古特雷斯谴责，卢拉致信呼吁行动",
       "text": "美军 12 月 28 日凌晨空袭古巴哈瓦那港口设施后，古巴常驻联合国代表索韦龙·古斯曼要求安理会和联合国大会举行紧急会议，并「断然否认」古巴曾研发或获得用于攻击美国的进攻性武器。俄罗斯和中国随后也要求开会；安理会本月轮值主席利比里亚宣布，安理会定于纽约时间 12 月 29 日上午就古巴局势举行公开会议。联合国秘书长古特雷斯谴责袭击违反国际法。",
@@ -235,6 +313,19 @@
       "related": {
         "source": "Axios · 12 月 27 日独家",
         "url": "https://www.axios.com/2026/12/27/trump-china-taiwan-invasion"
+      }
+    },
+    {
+      "category": "政治",
+      "title": "美军空袭古巴后国会反弹：民主党宣布下周提出战争权力决议，情报与 CIA 局长将就空袭作证",
+      "text": "美军 12 月 28 日凌晨空袭古巴后，美国国会两党议员在听取政府简报后表达不满。参议院民主党领袖舒默称，一小时的电话简报里「没有一位政府官员能指出对美国或其利益的任何直接或迫在眉睫的威胁」；众议院民主党领袖杰弗里斯宣布，下周将提出战争权力决议，禁止对古巴采取进一步军事行动。",
+      "detail": "民主党将于 1 月 3 日掌握两院多数。即将出任参议院情报委员会主席的华纳称，国家情报总监与 CIA 局长已承诺下周就空袭向委员会作证；参议院民主党人还计划迫使国防部长赫格塞思、国务卿鲁比奥等宣誓作证。共和党参议员迈克·李也质疑政府为何未向国会寻求军事力量使用授权。特朗普称政府「告诉了国会」，并重申空袭针对古巴的无人机与导弹项目；古巴否认研发进攻性武器，并宣布与美国断绝外交关系。",
+      "date": "2026-12-29",
+      "url": "https://www.bbc.com/news/articles/cwe99ne5gngdo",
+      "source": "BBC · 12 月 29 日",
+      "related": {
+        "source": "The Hill · 12 月 29 日",
+        "url": "https://thehill.com/homenews/6305054-democrats-limit-trump-cuba-strikes/"
       }
     },
     {
@@ -288,5 +379,5 @@
     "reference": "Wikipedia · Cosine similarity",
     "url": "https://en.wikipedia.org/wiki/Cosine_similarity"
   },
-  "updatedAt": "2026-12-29T14:25+08:00"
+  "updatedAt": "2026-12-29T20:45+08:00"
 }
