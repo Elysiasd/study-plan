@@ -1,6 +1,16 @@
 {
  "editions": [
   {
+   "id": "daily-2026-12-29",
+   "kind": "daily",
+   "date": "2026-12-29",
+   "title": "7 名研究员宣誓指 OpenAI、Anthropic 为发布放宽安全标准；Anthropic 说明 Umber Finch 测试细节",
+   "summary": "12 月 29 日刊 · 共 20 条。先看四件大事：路透社披露 7 名研究员的宣誓声明，指 OpenAI、Anthropic 为发布新产品放宽安全标准；Anthropic 在帮助中心说明 Umber Finch 反欺诈测试细节，承认手机端也有类似代码并将删除数据；《金融时报》称 OpenAI 四季度未达内部目标、投资者质疑万亿美元 IPO 估值；美国国防部将长鑫存储移出 1260H「中国军事企业」名单。另看联合国安理会就美军空袭古巴召开紧急会议、摩尔线程发布 MTT S6000 与全国产化「庐山」工程、Sand.ai 开源 4820 亿参数视频模型 MAGI-2，以及 PlayStation 隐私政策允许用玩家数据训练 AI。每日一学：余弦相似度。",
+   "learn": "余弦相似度",
+   "href": "news/editions/daily-2026-12-29.html",
+   "updatedAt": "2026-12-29T14:25+08:00"
+  },
+  {
    "id": "daily-2026-12-28",
    "kind": "daily",
    "date": "2026-12-28",
