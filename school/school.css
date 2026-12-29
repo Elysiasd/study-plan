@@ -1,39 +1,43 @@
-:root { --accent: #3c54be; --wash: #f6f8fd; --tint: #eef1ff; }
+:root { --accent: #445ec5; --wash: #f7f8fc; --tint: #eff2fb; }
 @media (prefers-color-scheme: dark) {
-  :root { --accent: #adbdff; --wash: #121726; --tint: #283352; }
+  :root:not([data-theme="light"]) { --accent: #a0b6ff; --wash: #161c2b; --tint: #252e45; }
 }
+html[data-theme="dark"] { --accent: #a0b6ff; --wash: #161c2b; --tint: #252e45; }
 body { background: var(--wash); width: min(1080px, 92%); margin: auto; overflow-wrap: anywhere; }
 header, footer, .line, .actions, header a { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-header, footer { padding: 18px 0; font-size: 14px; color: var(--ink-2); }
+header, footer { padding: 16px 0; font-size: 14px; color: var(--ink-2); }
 header { border-bottom: 1px solid var(--line); }
 header a { font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); gap: 8px; }
-main { margin: clamp(22px, 5vw, 52px) 0 32px; }
-.eyebrow, .line span, .actions a { font-size: 14px; color: var(--accent); font-weight: 600; }
-h1 { margin: 5px 0; font-size: clamp(28px,4vw,36px); line-height: 1.3; }
-.intro, details, li span { color: var(--ink-2); font-size: 15px; }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 325px; align-items: start; gap: 24px; margin-top: 26px; }
-section, aside { background: var(--sheet); border: 1px solid var(--line); padding: clamp(20px,3vw,36px); border-radius: 16px; }
-aside { padding: 23px; }
-h2 { font-size: 22px; margin: 6px 0 14px; line-height: 1.45; }
-aside h2 { margin: 0; font-size: 18px; }
-#prompt { font-size: 17px; }
-fieldset { border: none; padding: 0; margin: 24px 0; min-width: 0; display: grid; gap: 10px; }
-label { display: flex; align-items: baseline; gap: 12px; cursor: pointer; border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.school-name { color: var(--ink-3); margin-right: auto; }
+main { margin: clamp(24px, 5vw, 48px) 0 32px; }
+h1 { margin: 0; font-size: clamp(28px,4vw,32px); line-height: 1.3; text-wrap: balance; }
+.intro { color: var(--ink-2); font-size: 16px; }
+details, li span { color: var(--ink-2); font-size: 14px; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 24px; margin-top: 24px; }
+section, aside { background: var(--sheet); border: 1px solid var(--line); padding: 24px; border-radius: 12px; }
+h2 { font-size: 20px; font-weight: 600; margin: 0 0 12px; line-height: 1.45; text-wrap: balance; }
+aside h2 { margin: 0; }
+#prompt { font-size: 16px; }
+.eyebrow { margin: 0 0 4px; font-size: 14px; color: var(--ink-3); }
+fieldset { border: none; padding: 0; margin: 24px 0; min-width: 0; display: grid; gap: 8px; }
+label { display: flex; align-items: baseline; gap: 12px; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
 label:hover, label:has(:checked) { border-color: var(--accent); background: var(--tint); }
 input { margin: 0; accent-color: var(--accent); flex: none; }
-.actions { margin-top: 22px; }
-.actions .btn { border-radius: 8px; min-height: 44px; padding: 8px 22px; }
+.actions { margin-top: 24px; }
+.actions .btn { border-radius: 8px; min-height: 44px; padding: 8px 24px; }
 .actions .primary { background: var(--accent); color: var(--paper); border-color: transparent; }
 .actions .primary:hover { background: var(--ink); }
-ol { margin: 12px 0; list-style: none; padding: 0; }
+.actions a, .line a { font-size: 14px; color: var(--accent); font-weight: 500; }
+.line span { font-size: 14px; color: var(--ink-3); font-weight: 400; }
+ol { margin: 8px 0; list-style: none; padding: 0; }
 li { padding: 12px 0; border-bottom: 1px solid var(--line-2); }
-li a { display: block; font-size: 15px; font-weight: 600; text-decoration: none; }
+li a { display: block; font-size: 16px; font-weight: 500; text-decoration: none; }
 li a:hover { text-decoration: underline; }
 li span, details { font-size: 14px; }
 li[aria-current] a, #reset { color: var(--accent); }
 summary, #reset { cursor: pointer; }
-details p, #practice p + p { margin-top: 10px; }
-#warning:not(:empty), .result { padding: 14px 16px; margin-top: 18px; border-radius: 8px; background: var(--tint); }
+details p, #practice p + p { margin-top: 8px; }
+#warning:not(:empty), .result { padding: 16px; margin-top: 16px; border-radius: 8px; background: var(--tint); }
 #warning, .retry { color: var(--medium); }
 .correct { color: var(--easy); }
 footer { border-top: 1px solid var(--line); }
@@ -44,37 +48,37 @@ footer { border-top: 1px solid var(--line); }
   header a { font-size: 16px; }
   .actions { justify-content: flex-start; }
 }
-.workspace { display: grid; gap: 20px; min-width: 0; }
+.workspace { display: grid; gap: 24px; min-width: 0; }
 .workspace section { min-width: 0; }
-.workspace .line h2 { margin: 0; font-size: 19px; }
-.daily { border-bottom: 1px solid var(--line-2); padding-bottom: 12px; margin-bottom: 18px; gap: 4px; }
-.daily span { font-size: 13px; color: var(--ink-2); font-weight: 400; }
-#restore, #defer { cursor: pointer; font-size: 14px; background: none; border: none; padding: 6px 0; color: var(--accent); }
+.workspace .line h2 { margin: 0; font-size: 20px; }
+.daily { border-bottom: 1px solid var(--line-2); padding-bottom: 12px; margin-bottom: 16px; gap: 4px; }
+.daily span { font-size: 14px; color: var(--ink-2); font-weight: 400; }
+#restore, #defer { cursor: pointer; font-size: 14px; background: none; border: none; padding: 8px 0; color: var(--accent); }
 #defer { margin-right: auto; min-height: 40px; }
 #restore:hover, #defer:hover { text-decoration: underline; }
-#week { padding: 5px 10px; font-size: 14px; background: var(--sheet); border-radius: 6px; border: 1px solid var(--line); }
-#report, #mistakes { font-size: 14px; margin-top: 12px; color: var(--ink-2); }
+#week { padding: 8px 12px; font-size: 14px; background: var(--sheet); border-radius: 8px; border: 1px solid var(--line); }
+#report, #mistakes { font-size: 14px; margin-top: 16px; color: var(--ink-2); }
 #report { margin-bottom: 16px; }
-#report dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin: 18px 0; }
-#report dd { margin: 4px 0 0; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 650; font-size: 18px; }
+#report dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 16px 0; }
+#report dd { margin: 4px 0 0; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 20px; }
 #mistakes details { padding: 12px 0; border-top: 1px solid var(--line-2); }
 #mistakes summary { color: var(--ink); font-weight: 600; }
 #mistakes a { display: inline-block; margin-top: 8px; color: var(--accent); }
 @media (max-width: 550px) {
   #report dl { grid-template-columns: repeat(2,1fr); }
-  #practice form .actions { gap: 6px 20px; }
+  #practice form .actions { gap: 8px 16px; }
 }
 
 #cloud { margin-top: 16px; border-block: 1px solid var(--line); padding: 12px 0; font-size: 14px; }
-#cloud .line { gap: 6px 12px; }
+#cloud .line { gap: 8px 12px; }
 #cloud a { color: var(--accent); }
-#cloud details { margin-top: 5px; }
+#cloud details { margin-top: 8px; }
 .cloud-actions { display: flex; gap: 8px; align-items: center; }
 #cloud [hidden] { display:none; }
-#exam-section .intro { margin-top: 12px; }
-#exam:not(:empty) { margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-#exam select { min-width: 0; max-width: 100%; padding: 7px; font-size: 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--sheet); }
+#exam-section .intro { margin-top: 8px; }
+#exam:not(:empty) { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+#exam select { min-width: 0; max-width: 100%; padding: 8px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
 #exam form { min-width: 0; }
-#exam h3 { margin: 0 0 10px; }
-#exam-history details { margin-top: 14px; border-top: 1px solid var(--line-2); padding-top: 12px; }
+#exam h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
+#exam-history details { margin-top: 16px; border-top: 1px solid var(--line-2); padding-top: 12px; }
 #exam-history summary { font-weight: 600; color: var(--ink); }

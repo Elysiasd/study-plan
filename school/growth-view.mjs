@@ -1,11 +1,11 @@
 import { skillProfiles } from './profile.mjs';
 import { growthFromProfiles } from './trends.mjs';
+import { dateShort, dateText } from './dates.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 const names = {first:'首测', early:'提前练习', retest:'到期复测', assessment:'独立验收'};
 const domains = {go:'Go', python:'Python', node:'TS / Node', container:'Docker / 沙箱', distributed:'分布式'};
 const ratio = (n,d) => d ? `${n} / ${d}` : '—';
-const shortDate = date => date.slice(5).replace('-', '/');
 const needsReview = p => p.status === 'retry' || p.exam?.correct === false;
 
 function el(tag, text, className) {
@@ -81,8 +81,8 @@ function showGrowth(profiles, today) {
   for (const w of weeks) {
     const row = el('div',undefined,'week-row');
     const current = w === weeks.at(-1);
-    const date = el('span', `${shortDate(w.start)} – ${shortDate(w.through)}`, 'week-label');
-    date.title = `${w.start} 至 ${w.through}`;
+    const date = el('span', `${dateShort(w.start)} – ${dateShort(w.through)}`, 'week-label');
+    date.title = `${dateText(w.start)} 至 ${dateText(w.through)}`;
     if (current) date.append(el('small','本周'));
     const n = w[numerator], d = w[denominator];
     const meter = el('div',undefined,'week-bar');
@@ -137,7 +137,7 @@ function showPriorities(rows, {today, day, lesson, planToday, preview}) {
     const next = rows.map(p=>p.due).filter(Boolean).sort()[0];
     const fresh = rows.find(p=>!p.count && p.skill.day <= day);
     if (fresh) box.append(el('p','有已开放的技能尚未首测，按今日练习顺序进行。'),link('查看今日练习 →','#study'));
-    else if (next) box.append(el('p',`下一次复测在 ${next}，今天不用额外加题。`));
+    else if (next) box.append(el('p',`下一次复测在 ${dateText(next)}，今天不用额外加题。`));
     else box.append(el('p',`这一领域从第 ${rows[0].skill.day} 天开放。完成首测后，这里会给出复习建议。`));
   }
 }
@@ -153,7 +153,7 @@ function showRows(rows, {today, day, lesson, labels}) {
     const summary = el('summary',undefined,'skill-grid');
     const name = el('strong',skill.title);
     const state = p.regressed ? '已回落' : !p.count && skill.day > day ? '未开放' : labels[p.status];
-    const due = !p.due ? '—' : p.due <= today ? '已到期' : shortDate(p.due);
+    const due = !p.due ? '—' : p.due <= today ? '已到期' : dateShort(p.due);
     const exam = p.exam ? (p.exam.correct ? '通过' : '未通过') : '未验收';
     summary.append(name,el('span',state,`flag ${p.status}`));
     for (const [label,value] of [['练习答对',ratio(p.correct,p.count)], ['复测答对',ratio(p.retestCorrect,p.retested)], ['独立验收',exam], ['下次复测',due]]) {
@@ -172,8 +172,10 @@ function showRows(rows, {today, day, lesson, labels}) {
         const exam = h.type === 'assessment';
         const grade = exam ? (h.correct ? '通过' : '未通过') : (h.correct ? '答对' : '答错');
         const line = el('li');
-        line.append(el('time',h.date),el('span',names[h.type]),el('b',grade,h.correct?'correct':'retry'),
-          el('span',exam ? '单独计分' : `${labels[h.status]} · ${h.due} 再测`));
+        const time = el('time', dateShort(h.date));
+        time.dateTime = h.date;
+        line.append(time,el('span',names[h.type]),el('b',grade,h.correct?'correct':'retry'),
+          el('span',exam ? '单独计分' : `${labels[h.status]} · ${dateText(h.due)}再测`));
         log.append(line);
       }
       body.append(log);

@@ -90,7 +90,6 @@ body {
 }
 .brand {
   font-size: 19px;
-  letter-spacing: 0.02em;
   font-weight: 700;
   gap: 10px;
   text-decoration: none;
@@ -103,7 +102,7 @@ body {
 .tabs a {
   gap: 13px;
   text-decoration: none;
-  border-radius: 24px;
+  border-radius: 8px;
   padding: 10px 15px;
   font-size: 15px;
   font-weight: 500;
@@ -117,8 +116,11 @@ body {
 .appearance {
   margin: auto auto 0 4px;
   background: var(--soft);
-  border-radius: 30px;
+  border-radius: 8px;
   padding: 3px;
+}
+.appearance button {
+  border-radius: 5px;
 }
 .appearance svg {
   width: 17px;
@@ -154,7 +156,7 @@ body {
 .nw-f,
 .filters button,
 .jump input {
-  border-radius: 24px;
+  border-radius: 8px;
   border-color: var(--line);
   background: var(--sheet);
   box-shadow: var(--shadow);
@@ -212,7 +214,7 @@ body {
   width: 44px;
   height: 44px;
   background: var(--soft);
-  border-radius: 12px;
+  border-radius: 8px;
   color: var(--blue);
   font-weight: 600;
   font-size: 15px;
@@ -277,7 +279,7 @@ body {
 }
 .panel-title span,
 .step-meta small {
-  border-radius: 14px;
+  border-radius: 4px;
   padding: 2px 9px;
   background: var(--soft);
   font-size: 12px;
@@ -342,7 +344,7 @@ body {
 }
 .step strong {
   font-size: 15px;
-  font-weight: 520;
+  font-weight: 500;
   line-height: 1.55;
   margin-top: 6px;
   display: -webkit-box;
@@ -411,7 +413,7 @@ body {
 }
 .nw-today-t {
   line-height: 1.5;
-  font-weight: 540;
+  font-weight: 500;
 }
 .nw-today-go {
   grid-column: 3;
@@ -454,13 +456,13 @@ body {
   padding: clamp(16px, 1.85vw, 36px);
   font-size: var(--reading-size);
   line-height: 1.88;
-  letter-spacing: 0.012em;
+  letter-spacing: 0;
   overflow-wrap: anywhere;
 }
 .lcard h2 {
   margin: 0 0 18px;
   font-size: 1.36em;
-  font-weight: 620;
+  font-weight: 600;
   letter-spacing: 0;
   line-height: 1.5;
   text-wrap: balance;
@@ -470,7 +472,7 @@ body {
 }
 .lone {
   font-size: inherit;
-  border-radius: 10px;
+  border-radius: 8px;
   background: var(--soft);
   padding: 14px 16px;
   line-height: 1.85;
@@ -512,7 +514,7 @@ body {
 }
 .nw-kind,
 .kind {
-  border-radius: 12px;
+  border-radius: 4px;
 }
 .nw-frame {
   overflow: hidden;

@@ -60,7 +60,7 @@ async function run(){
     const file=await (await backup).path();
     assert.deepEqual(JSON.parse(require('node:fs').readFileSync(file,'utf8')),JSON.parse(saved));
     await day('2027-01-06');await page.reload();await el('#ask-text').waitFor();
-    assert.match(await el('#reply').innerText(),/2027-01-05/);
+    assert.match(await el('#reply').innerText(),/1 月 5 日/);
     assert.match(await el('#reply').innerText(),/易混概念/);
     assert.equal(await el('#note-text').inputValue(),note);
     await page.setViewportSize({width:360,height:800});await page.emulateMedia({colorScheme:'dark'});

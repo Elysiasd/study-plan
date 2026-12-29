@@ -12,10 +12,10 @@
   function utc(iso) { var m = iso.split("-"); return Date.UTC(+m[0], +m[1] - 1, +m[2]); }
   function addIso(iso, n) { var t = new Date(utc(iso) + n * 86400000); return t.getUTCFullYear() + "-" + p2(t.getUTCMonth() + 1) + "-" + p2(t.getUTCDate()); }
   function p2(n) { return n < 10 ? "0" + n : "" + n; }
-  function md(iso) { return +iso.slice(5, 7) + "月" + +iso.slice(8, 10) + "日"; }
+  function md(iso) { return +iso.slice(5, 7) + " 月 " + +iso.slice(8, 10) + " 日"; }
   function wd(iso) { return "周" + WD[new Date(utc(iso)).getUTCDay()]; }
   function kindName(k) { return k === "weekly" ? "周报" : "日报"; }
-  function when(e) { return e.kind === "weekly" ? md(e.date) + "–" + md(addIso(e.date, 6)) : md(e.date) + " " + wd(e.date); }
+  function when(e) { return e.kind === "weekly" ? md(e.date) + " – " + md(addIso(e.date, 6)) : md(e.date) + " " + wd(e.date); }
   function editionUrl(e) { return esc(e.href + (e.updatedAt ? '?v=' + encodeURIComponent(e.updatedAt) : '')); }
   function updated(e) {
     if (!e.updatedAt) return '';

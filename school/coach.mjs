@@ -1,5 +1,6 @@
 // Local intent classification, not a generative model. A question is matched to
 // labelled examples; responses can only use the small set of evidence readers below.
+import { dateText } from './dates.mjs?v=1';
 const examples = {
   today: ['今天先学什么','今天学什么','今天练什么','今天学啥','今天的任务清单','今天要做哪些题','今日学什么','需要复习哪些内容','我该做什么','下一步做什么','我现在该练哪题','今日任务','开始学习','先做哪个','从哪里开始','该复习什么','今天的学习安排'],
   why: ['为什么这样安排','为什么先做这题','推荐依据是什么','为什么要复习','为何先练这个','为什么推荐','怎么排的顺序','这题为什么排在前面'],
@@ -102,14 +103,14 @@ export function advise(intent, {profiles, notes, plan, skills, today, day, previ
   };
   if (intent === 'future') {
     if (!future.length) return {text:'接下来六天没有已知的待练项。提交新练习后，再按实际结果安排复测。'};
-    return {text:future.slice(0,3).map(w=>`${w.date}：${w.items.map(i=>name(i.id)).join('、')}`).join('；')+'。这是预排，不含尚未发生的作答。'};
+    return {text:future.slice(0,3).map(w=>`${dateText(w.date)}：${w.items.map(i=>name(i.id)).join('、')}`).join('；')+'。这是预排，不含尚未发生的作答。'};
   }
   if (intent === 'weak') {
     if (!focus.length) return {text:profiles.some(p=>p.count) ? '当前没有答错后待巩固、验收未过或手动标记的技能。继续观察下一次复测。' : '还没有练习记录。先完成一次首测，我再根据结果建议补弱方向。',action:'study'};
     const reasons = focus.map(id=>{
       const p = profiles.find(s=>s.id===id);
       const date = p.regressed || p.status === 'retry' ? p.last?.date : p.exam?.correct === false ? p.exam.date : notes[id]?.date;
-      return `${name(id)}：${obstacle(p,notes)}（${date}）`;
+      return `${name(id)}：${obstacle(p,notes)}（${dateText(date)}）`;
     });
     return {text:reasons.join('；')+'。'+method(focus[0]),proposal:{focus}};
   }
@@ -119,10 +120,10 @@ export function advise(intent, {profiles, notes, plan, skills, today, day, previ
       const latest = profiles.filter(p=>p.last).sort((a,b)=>b.last.date.localeCompare(a.last.date))[0];
       if (!latest) return {text:'还没有练习或笔记。做完首测后，可以记一句“我当时为什么选错”。',action:'notes'};
       const {mistakes, recoveries} = recallFacts(latest.history);
-      return {text:`最近练过「${name(latest.id)}」（${latest.last.date}），累计答错 ${mistakes} 次，其中 ${recoveries} 次在下一次到期复测时答对。可以补记一个卡点。`,action:'notes',id:latest.id};
+      return {text:`最近练过「${name(latest.id)}」（${dateText(latest.last.date)}），累计答错 ${mistakes} 次，其中 ${recoveries} 次在下一次到期复测时答对。可以补记一个卡点。`,action:'notes',id:latest.id};
     }
     const [id,note] = list[0];
-    return {text:`你记过 ${list.length} 项卡点。最近一条是 ${note.date} 的「${name(id)}」：${tags[note.tag]}。${method(id)}`,action:'notes',id};
+    return {text:`你记过 ${list.length} 项卡点。最近一条是 ${dateText(note.date)} 的「${name(id)}」：${tags[note.tag]}。${method(id)}`,action:'notes',id};
   }
   if (intent === 'week') {
     const start = new Date(Date.parse(today)-6*86400000).toISOString().slice(0,10);
@@ -131,7 +132,7 @@ export function advise(intent, {profiles, notes, plan, skills, today, day, previ
     const exams = events.filter(e=>e.type==='assessment');
     const rate = a => a.length ? `${a.filter(e=>e.correct).length} / ${a.length}` : '暂无记录';
     if (!events.length) return {text:'近 7 天暂无作答，不能判断是否进步。可以先完成一次练习。',action:'study'};
-    return {text:`${start} 至 ${today}，共 ${new Set(events.map(e=>e.date)).size} 天作答。练习答对 ${rate(practice)}，其中到期复测答对 ${rate(practice.filter(e=>e.type==='retest'))}；独立验收通过 ${rate(exams)}。`,action:'profile'};
+    return {text:`${dateText(start)} 至 ${dateText(today)}，共 ${new Set(events.map(e=>e.date)).size} 天作答。练习答对 ${rate(practice)}，其中到期复测答对 ${rate(practice.filter(e=>e.type==='retest'))}；独立验收通过 ${rate(exams)}。`,action:'profile'};
   }
   if (intent === 'exam') {
     if (preview) return {text:'日期预览不开放独立验收。'};
@@ -142,7 +143,7 @@ export function advise(intent, {profiles, notes, plan, skills, today, day, previ
   }
   if (intent==='today' || intent==='why') {
     if (plan.done>=plan.limit) return {text:`今日题额已用完（${plan.done} 题）。不必加题，可以复盘一个错因。`,action:'profile'};
-    if (!current) return {text:(plan.postponed?.length ? '你今天暂缓了部分练习，可恢复暂缓。' : '今天没有待练习题。')+(future.length ? `下一次预计在 ${future[0].date}。` : ''),action:'study'};
+    if (!current) return {text:(plan.postponed?.length ? '你今天暂缓了部分练习，可恢复暂缓。' : '今天没有待练习题。')+(future.length ? `下一次预计在 ${dateText(future[0].date)}。` : ''),action:'study'};
     const reason = plan.reasons[current.id];
     const order = intent === 'why' ? '先复测到期内容，再学已开放的新课。' : '';
     const prior = profiles.find(p=>p.id===current.id);

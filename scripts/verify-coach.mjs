@@ -49,7 +49,7 @@ test('不支持的要求、索取答案与修改打卡不会触发操作',()=>{
 test('空队列、上限、短期减量和跨年后续计划均不虚构练习',()=>{
   const c={...context,plan:{...context.plan,done:2,items:[],week:[...context.plan.week,{date:'2027-01-01',items:[{id:one.id}]}]}};
   assert.match(advise('today',c).text,/已完成|已用完/);
-  assert.match(advise('future',c).text,/2027-01-01/);
+  assert.match(advise('future',c).text,/1 月 1 日/);
   assert.equal(advise('lighter',c).proposal.limit,1);
 });
 

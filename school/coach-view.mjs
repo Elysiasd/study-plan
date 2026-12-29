@@ -1,6 +1,7 @@
 import { advise, classify, recallFacts, tags } from './coach.mjs';
 import { skillProfiles } from './profile.mjs';
 import { beijingDate } from './session.mjs?v=3';
+import { dateShort, dateText } from './dates.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 const prompts = {
@@ -60,7 +61,7 @@ export function createCoachView({skills, journal, day, today, preview, memory, g
     $('itinerary').closest('section').classList.toggle('draft',draft);
     $('itinerary').replaceChildren(...plan.week.map(({date,items},i)=>{
       const row = document.createElement('li');
-      const time = el('time',date.slice(5).replace('-','/')+' '+ (i===0 ? '今天' : '周'+'日一二三四五六'[new Date(date).getUTCDay()]));
+      const time = el('time',dateShort(date)+' '+ (i===0 ? '今天' : '周'+'日一二三四五六'[new Date(date).getUTCDay()]));
       time.dateTime = date;
       const body = document.createElement('div');
       for (const item of items) body.append(el('strong',titles.get(item.id)),el('p',item.reason));
@@ -113,13 +114,13 @@ export function createCoachView({skills, journal, day, today, preview, memory, g
     const p = profiles.find(s=>s.id===select.value);
     const note = memory.value.notes[select.value];
     const items = [p.count ? `练习 ${p.count} 次，答对 ${p.correct} 次` : '尚未练习'];
-    if (p.last) items.push(`${p.last.date} ${p.last.correct?'答对':'答错'}`);
+    if (p.last) items.push(`${dateText(p.last.date)} ${p.last.correct?'答对':'答错'}`);
     const facts = recallFacts(p.history);
     if (facts.mistakes) items.push(`累计错 ${facts.mistakes} 次，${facts.recoveries} 次在下次到期复测时答对`);
     if (facts.longest) items.push(`答对的复测中，最长间隔 ${facts.longest} 天`);
-    if (p.due) items.push(`${p.due} 应复测`);
+    if (p.due) items.push(`${dateText(p.due)} 应复测`);
     if (p.exam) items.push(p.exam.correct?'验收通过':'验收未通过');
-    if (note) items.push(`笔记更新于 ${note.date}`);
+    if (note) items.push(`笔记更新于 ${dateText(note.date)}`);
     $('recall').textContent = items.join(' · ');
   }
   function loadNote(id) {

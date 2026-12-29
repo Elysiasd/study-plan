@@ -1,6 +1,7 @@
 import { dailyPlan } from './daily.mjs?v=3';
 import { skillProfiles } from './profile.mjs';
 import { queue } from './schedule.mjs?v=4';
+import { dateText } from './dates.mjs?v=1';
 
 const DAY = 86400000;
 
@@ -31,13 +32,13 @@ function explain({ skill, profile, focused }, today) {
   if (focused) parts.push('个人重点');
   if (last) {
     const result = last.correct ? '练习答对' : '练习答错';
-    parts.push(`${last.date} ${regressed ? '在稳定后答错' : result}`);
+    parts.push(`${dateText(last.date)} ${regressed ? '在稳定后答错' : result}`);
     if (count - correct >= 2) parts.push(`${count} 次练习中答错 ${count - correct} 次`);
-    parts.push(`${due} 复测到期${due < today ? '（已逾期）' : ''}`);
+    parts.push(`${dateText(due)} 复测到期${due < today ? '（已逾期）' : ''}`);
   } else {
     parts.push(`课表第 ${skill.day} 天开放的新课，安排首测`);
   }
-  if (exam?.correct === false) parts.push(`${exam.date} 独立验收未通过`);
+  if (exam?.correct === false) parts.push(`${dateText(exam.date)} 独立验收未通过`);
   return parts.join('，') + '。';
 }
 

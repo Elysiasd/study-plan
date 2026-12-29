@@ -1,4 +1,5 @@
 // Independent transfer check: no practice score, hint, or automatic second try.
+import { dateText } from './dates.mjs?v=1';
 const $ = id => document.getElementById(id);
 function node(tag, text) {
   const el = document.createElement(tag);
@@ -31,7 +32,7 @@ export function renderExam(skills, journal, today, day, capacity, submit) {
     const skill = skills.find(s => s.id === result.skillId);
     const q = skill.assessment;
     const item = document.createElement('details');
-    item.append(node('summary', `${result.correct ? '通过' : '未通过'} · ${skill.title} · ${result.date}`),
+    item.append(node('summary', `${result.correct ? '通过' : '未通过'} · ${skill.title} · ${dateText(result.date)}`),
       node('p', q.prompt), node('p', '你的选择：' + q.options[result.choice]),
       node('p', '正确答案：' + q.options[q.answer]), node('p', q.explanation));
     history.append(item);

@@ -5,6 +5,7 @@ import { renderWeek, renderMistakes } from './insights.mjs';
 import { beijingDate, dayNumber, openJournal, questionFor } from './session.mjs?v=3';
 import { connectJournal } from './connection.mjs';
 import { renderExam } from './exam.mjs';
+import { dateText } from './dates.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 const panel = $('practice');
@@ -14,7 +15,6 @@ const date = params.get('today');
 const today = preview ? date : beijingDate();
 const labels = { new: '未测', retry: '需巩固', review: '待复测', stable: '暂时稳定' };
 const summary = skill => summarize(skill.id, journal.attempts, today);
-const short = iso => `${Number(iso.slice(5,7))} 月 ${Number(iso.slice(8))} 日`;
 const lesson = skill => `../${preview ? '?today=' + today : ''}#day/${skill.day}`;
 const journal = openJournal(() => preview ? { getItem: () => null, setItem() {} } : localStorage, skills);
 let day, cloud, profile, topics, memory, learningPath, coach, noteTarget;
@@ -137,7 +137,7 @@ function progress(active, currentId) {
     link.href = lesson(skill);
     link.textContent = skill.title;
     const detail = document.createElement('span');
-    let when = due ? (due <= today ? '已到期' : short(due) + '再测') : (skill.day <= day ? '可首测' : '未开放');
+    let when = due ? (due <= today ? '已到期' : dateText(due) + '再测') : (skill.day <= day ? '可首测' : '未开放');
     if (postponed.includes(skill)) when = '今日暂缓';
     else if (!items.includes(skill) && (due ? due <= today : skill.day <= day)) when = '已顺延';
     detail.textContent = `第 ${skill.day} 天 · ${status === 'new' ? '' : labels[status] + ' · '}${when}`;
@@ -166,7 +166,7 @@ function showQuestion(focus = false) {
     if (overflow || postponed.length) panel.querySelector('h2').textContent = '今天的练习到这里';
     panel.querySelector('p').textContent = overflow || postponed.length
       ? '剩余技能会在明天重新排队，暂缓不计入成绩。'
-      : dates.length ? `下次复测：${dates[0]}。新技能会按课表开放。` : '第 21 天开始首测，先按课表学习吧。';
+      : dates.length ? `下次复测：${dateText(dates[0])}。新技能会按课表开放。` : '第 21 天开始首测，先按课表学习吧。';
     if (focus) {
       const heading = panel.querySelector('h2');
       heading.tabIndex = -1;
@@ -207,7 +207,7 @@ function showQuestion(focus = false) {
     form.remove();
     panel.insertAdjacentHTML('beforeend', `<div class="result"><strong tabindex="-1" class="${correct ? 'correct' : 'retry'}">${correct ? '答对了' : '这次没答对'}</strong>
       <p id="choice"></p><p id="answer"></p></div><p id="why"></p>
-      <p class="eyebrow">${labels[status]} · ${due} 再测</p>
+      <p class="eyebrow">${labels[status]} · ${dateText(due)}再测</p>
       <div class="actions">${more ? '<button type="button" class="btn primary">下一题</button>' : '<a class="btn primary" href="../#today">返回今日学习</a>'}
       <a href="${lesson(skill)}">回看第 ${skill.day} 天讲解 →</a></div>`);
     if (!correct) $('choice').textContent = '你的选择：' + q.options[chosen];
@@ -221,7 +221,7 @@ function showQuestion(focus = false) {
         const recall = document.createElement('p');
         recall.id = 'last-note';
         recall.className = 'coach-tip';
-        recall.textContent = `上次笔记（${note.date}）：${note.text}`;
+        recall.textContent = `上次笔记（${dateText(note.date)}）：${note.text}`;
         panel.append(recall);
       }
       const a = document.createElement('a');
@@ -249,7 +249,7 @@ async function start() {
   const plan = await response.json();
   day = dayNumber(plan.start, today);
   topics = new Map(plan.days.map(d => [d.n, d.mod]));
-  $('date').textContent = `${preview ? '预览 · ' : ''}${today} 北京时间`;
+  $('date').textContent = `${preview ? '预览 · ' : ''}${dateText(today)} 北京时间`;
   $('week').onchange = () => renderWeek(skills, journal.attempts, today);
   $('restore').onclick = () => {
     if (!preview && today !== beijingDate()) return location.reload();

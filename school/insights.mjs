@@ -1,4 +1,5 @@
 import { weeklyReport } from './report.mjs';
+import { dateText } from './dates.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 function node(tag, text) {
@@ -9,7 +10,7 @@ function node(tag, text) {
 
 export function renderWeek(skills, attempts, today) {
   const week = weeklyReport(skills, attempts, today, Number($('week').value));
-  const range = `${week.start} 至 ${week.end}`;
+  const range = `${dateText(week.start)} 至 ${dateText(week.end)}`;
   const report = $('report');
   report.replaceChildren(node('p', range));
   if (!week.attempts && !week.due) {
@@ -51,7 +52,7 @@ export function renderMistakes(skills, attempts, today, lesson, currentId) {
     const skill = skills.find(s => s.id === a.skillId);
     const q = skill.questions.find(q => q.id === a.questionId);
     const item = document.createElement('details');
-    item.append(node('summary', `${skill.title} · ${a.date} · 错 ${a.count} 次`));
+    item.append(node('summary', `${skill.title} · ${dateText(a.date)} · 错 ${a.count} 次`));
     if (q.id === currentId) {
       item.append(node('p', '正在复测这道题，提交答案后可回看解析。'));
     } else {

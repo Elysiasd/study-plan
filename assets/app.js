@@ -39,7 +39,7 @@
   function seqOf(n) { return ((n - 1) % PLAN.cycle) + 1; }
   function roundOf(n) { return Math.floor((n - 1) / PLAN.cycle) + 1; }
   function dayOf(n) { return PLAN.days[seqOf(n) - 1]; }
-  function md(iso) { return +iso.slice(5, 7) + "月" + +iso.slice(8, 10) + "日"; }
+  function md(iso) { return +iso.slice(5, 7) + " 月 " + +iso.slice(8, 10) + " 日"; }
 
   function groupOf(mod) {
     var m = mod.replace(/^复习·/, "");
@@ -218,7 +218,7 @@
     var head = "", cells = "", lastM = -1;
     for (var w = 0; w < weeks; w++) {
       var lbl = "";
-      if (o.head === "month") { var m = +addIso(gridStart, w * 7).slice(5, 7); if (m !== lastM) lbl = m + "月"; lastM = m; }
+      if (o.head === "month") { var m = +addIso(gridStart, w * 7).slice(5, 7); if (m !== lastM) lbl = m + " 月"; lastM = m; }
       else { var sn = nOf(addIso(gridStart, w * 7 + 6)); if (sn >= 1 && sn <= PLAN.cycle) lbl = PLAN.days[sn - 1].week; }
       head += "<span>" + lbl + "</span>";
     }

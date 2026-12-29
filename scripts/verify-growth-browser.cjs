@@ -58,7 +58,7 @@ async function main() {
     assert.equal(await el('#growth .week-row').count(),4);
     await el('#skill-rows details').first().locator('summary').click();
     await has('#skill-rows details:first-of-type',/回落/);
-    await has('#skill-rows details:first-of-type',/2027-01-07/);
+    await has('#skill-rows details:first-of-type',/1 月 7 日/);
     await has('#skill-rows details:first-of-type',/独立验收/);
     assert(!/正确答案|你的选择|wg.Wait/.test(await el('#profile-view').innerText()));
     await el('#state-filter').selectOption('attention');

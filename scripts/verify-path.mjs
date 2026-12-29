@@ -73,7 +73,7 @@ test('真实作答决定 1/3/7 天，今日完成的可在周内复测，不预�
     assert.equal(plan.done, 3);
     assert.equal(plan.overflow, 1);
     assert.deepEqual(itinerary(plan), [[], ['retry', 'new'], [], ['review'], [], [], ['stable']]);
-    assert.match(plan.week[6].items[0].reason, /2026-12-30.*2027-01-06/);
+    assert.match(plan.week[6].items[0].reason, /12 月 30 日.*1 月 6 日/);
     assert.deepEqual(run(skills, { settings, attempts: [...attempts, attempt('new', dates[1]),
       attempt('stable', dates[2], false)], assessments: [exam('review', dates[3])] }), plan);
   }
@@ -118,7 +118,7 @@ test('久逾期优先于多项补弱叠加，所有到期复测都在重点新�
     attempt('risk', '2026-12-30', false)];
   const plan = run(skills, { attempts, assessments: [exam('risk', '2026-12-23')], settings: adaptive(2, ['new', 'risk']) });
   assert.deepEqual(itinerary(plan).flat(), ['oldest', 'risk', 'older', 'retry', 'new']);
-  assert.match(plan.reasons.oldest, /2026-12-21.*逾期/);
+  assert.match(plan.reasons.oldest, /12 月 21 日.*逾期/);
   assert.match(plan.reasons.risk, /重点.*稳定.*答错 2 次.*验收未通过/);
 });
 
@@ -129,7 +129,7 @@ test('同日到期时，稳定后回落、多次错、验收未通过和重点�
   for (const [history, assessments, focus, evidence] of [
     [[attempt('target', '2026-12-20'), attempt('target', '2026-12-23', true, 'q2'), retry], [], [], /稳定.*答错/],
     [[attempt('target', '2026-12-29', false), retry], [], [], /2 次练习中答错 2 次/],
-    [[retry], [exam('target', '2026-12-30')], [], /2026-12-30.*验收未通过/],
+    [[retry], [exam('target', '2026-12-30')], [], /12 月 30 日.*验收未通过/],
     [[retry], [], ['target'], /个人重点/],
   ]) {
     const plan = run(skills, { attempts: [plain, ...history], assessments, settings: adaptive(1, focus) });
@@ -149,7 +149,7 @@ test('暂缓只影响今日，递补、候补和暂缓都有理由，不计提�
   assert.equal(plan.done, 0);
   assert.equal(plan.overflow, 1);
   assert.deepEqual(Object.keys(plan.reasons).sort(), ['a', 'b', 'c', 'd']);
-  assert.match(plan.reasons.a, /2026-12-30.*答错/);
+  assert.match(plan.reasons.a, /12 月 30 日.*答错/);
   assert.deepEqual(itinerary(plan).slice(0, 3), [['b', 'c'], ['a', 'd'], ['later']]);
 });
 
@@ -160,7 +160,7 @@ test('乱序记录按日回放，同日取首次，理由和周预排不泄露�
     attempt('__proto__', '2026-12-29', false), attempt('__proto__', '2026-12-30')];
   const plan = run(skills, { attempts, assessments: [{ ...exam('__proto__', '2026-12-30'), ...secret }] });
   assert.ok(Object.hasOwn(plan.reasons, '__proto__'));
-  assert.match(plan.reasons.__proto__, /2026-12-30.*2 次练习中答错 2 次/);
+  assert.match(plan.reasons.__proto__, /12 月 30 日.*2 次练习中答错 2 次/);
   assert.doesNotMatch(JSON.stringify([plan.week, plan.reasons]), /私有|42|prompt|choice|answer|options|questionId|explanation/);
 });
 

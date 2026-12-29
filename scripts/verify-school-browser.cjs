@@ -65,7 +65,7 @@ async function run() {
     assert.equal(await el('fieldset').count(), 0);
     assert.match(await el('#report').innerText(), /1 \/ 1/);
     await el('#week').selectOption('-1');
-    assert.match(await el('#report').innerText(), /2026-12-28/);
+    assert.match(await el('#report').innerText(), /12 月 28 日/);
     assert.match(await el('#report').innerText(), /Go channel/);
 
     await page.setViewportSize({width: 375, height: 800});
