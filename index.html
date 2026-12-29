@@ -12,15 +12,14 @@
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/fonts/study-sc.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts/reading.css">
-<link rel="stylesheet" href="assets/style.css?v=1221c">
-<link rel="stylesheet" href="assets/desk.css?v=1228c">
+<link rel="stylesheet" href="assets/style.css?v=1229a">
+<link rel="stylesheet" href="assets/desk.css?v=1229a">
 <link rel="stylesheet" href="assets/lookup.css?v=2">
 </head>
 <body>
-<header class="mast">
-  <div class="brand-row"><a class="brand" href="#today"><img src="assets/mark.svg" alt="" width="28" height="28"><span>学习计划</span></a>
-    <button id="collapse" aria-label="折叠侧栏" aria-expanded="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg></button>
-  </div>
+<div class="shell">
+<aside class="mast">
+  <div class="brand-row"><a class="brand" href="#today"><img src="assets/mark.svg" alt="" width="28" height="28"><span>学习计划</span></a></div>
   <nav class="tabs" id="tabs" aria-label="页面导航">
     <a href="#today" data-v="today" aria-label="今日学习"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>今日学习</span></a>
     <a href="#checkin" data-v="checkin" aria-label="打卡日历"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-12 5 2 2 4-4"/></svg><span>打卡日历</span></a>
@@ -34,13 +33,14 @@
     <button data-mode="dark" aria-label="深色" title="深色"><svg viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9.1 9.1 0 1 0 11 11Z"/></svg></button>
     <button data-mode="auto" aria-label="跟随系统" title="跟随系统"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M12 17v4m-5 0h10"/></svg></button>
   </div>
-</header>
+</aside>
 <main class="wrap" id="app"><p class="loading">加载中…</p></main>
 <footer class="foot">
   <p>每天约 45 分钟，周日 10 分钟，只抓 P0，没有截止日期。内容由 AI 辅助整理，题目链接指向 leetcode.cn。</p>
   <p>动图交互参考了 <a href="https://www.hello-algo.com/">Hello 算法</a>、<a href="https://visualgo.net/">VisuAlgo</a>、<a href="https://xiaolincoding.com/">小林coding</a>、<a href="https://algorithm-visualizer.org/">Algorithm Visualizer</a>、<a href="https://thesecretlivesofdata.com/raft/">The Secret Lives of Data</a>，内容与图均为原创。</p>
   <p>日期按北京时间计算。仓库：<a href="https://github.com/Elysiasd/study-plan">Elysiasd/study-plan</a></p>
 </footer>
+</div>
 <script src="assets/anim.js?v=1221"></script>
 <script src="assets/anims-net.js?v=1221"></script>
 <script src="assets/anims-os.js?v=1221"></script>
@@ -52,6 +52,6 @@
 <script src="assets/terms.js?v=13"></script>
 <script src="assets/lookup.js?v=1"></script>
 <script src="assets/checkin-sync.js?v=1224"></script>
-<script src="assets/app.js?v=1228c"></script>
+<script src="assets/app.js?v=1229a"></script>
 </body>
 </html>

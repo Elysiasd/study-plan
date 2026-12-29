@@ -106,6 +106,12 @@ function planToday() {
 function progress(active, currentId) {
   const {done, limit, overflow, postponed, items} = planToday();
   $('daily').textContent = `今日已做 ${done} 题 · 上限 ${limit} 题` + (overflow ? ` · 另有 ${overflow} 题顺延` : '');
+  const bar = $('daily-bar');
+  if (bar) {
+    bar.style.width = (limit ? Math.min(100, Math.round(done / limit * 100)) : 0) + '%';
+    bar.parentElement.setAttribute('aria-valuemax', limit);
+    bar.parentElement.setAttribute('aria-valuenow', Math.min(done, limit));
+  }
   $('restore').hidden = !postponed.length || done >= limit;
   $('restore').textContent = `恢复暂缓（${postponed.length}）`;
   if (!preview) renderExam(skills, journal, today, day, done < limit, record => {

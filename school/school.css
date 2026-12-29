@@ -1,84 +1,139 @@
-:root { --accent: #445ec5; --wash: #f7f8fc; --tint: #eff2fb; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --accent: #a0b6ff; --wash: #161c2b; --tint: #252e45; }
-}
-html[data-theme="dark"] { --accent: #a0b6ff; --wash: #161c2b; --tint: #252e45; }
-body { background: var(--wash); width: min(1080px, 92%); margin: auto; overflow-wrap: anywhere; }
-header, footer, .line, .actions, header a { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-header, footer { padding: 16px 0; font-size: 14px; color: var(--ink-2); }
-header { border-bottom: 1px solid var(--line); }
-header a { font-weight: 700; font-size: 18px; text-decoration: none; color: var(--ink); gap: 8px; }
-.school-name { color: var(--ink-3); margin-right: auto; }
-main { margin: clamp(24px, 5vw, 48px) 0 32px; }
-h1 { margin: 0; font-size: clamp(28px,4vw,32px); line-height: 1.3; text-wrap: balance; }
-.intro { color: var(--ink-2); font-size: 16px; }
-details, li span { color: var(--ink-2); font-size: 14px; }
-.layout { display: grid; grid-template-columns: minmax(0, 1fr) 320px; align-items: start; gap: 24px; margin-top: 24px; }
-section, aside { background: var(--sheet); border: 1px solid var(--line); padding: 24px; border-radius: 12px; }
-h2 { font-size: 20px; font-weight: 600; margin: 0 0 12px; line-height: 1.45; text-wrap: balance; }
-aside h2 { margin: 0; }
-#prompt { font-size: 16px; }
-.eyebrow { margin: 0 0 4px; font-size: 14px; color: var(--ink-3); }
-fieldset { border: none; padding: 0; margin: 24px 0; min-width: 0; display: grid; gap: 8px; }
-label { display: flex; align-items: baseline; gap: 12px; cursor: pointer; border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; }
-label:hover, label:has(:checked) { border-color: var(--accent); background: var(--tint); }
-input { margin: 0; accent-color: var(--accent); flex: none; }
-.actions { margin-top: 24px; }
-.actions .btn { border-radius: 8px; min-height: 44px; padding: 8px 24px; }
-.actions .primary { background: var(--accent); color: var(--paper); border-color: transparent; }
-.actions .primary:hover { background: var(--ink); }
-.actions a, .line a { font-size: 14px; color: var(--accent); font-weight: 500; }
-.line span { font-size: 14px; color: var(--ink-3); font-weight: 400; }
-ol { margin: 8px 0; list-style: none; padding: 0; }
-li { padding: 12px 0; border-bottom: 1px solid var(--line-2); }
-li a { display: block; font-size: 16px; font-weight: 500; text-decoration: none; }
-li a:hover { text-decoration: underline; }
-li span, details { font-size: 14px; }
-li[aria-current] a, #reset { color: var(--accent); }
-summary, #reset { cursor: pointer; }
-details p, #practice p + p { margin-top: 8px; }
-#warning:not(:empty), .result { padding: 16px; margin-top: 16px; border-radius: 8px; background: var(--tint); }
-#warning, .retry { color: var(--medium); }
-.correct { color: var(--easy); }
-footer { border-top: 1px solid var(--line); }
-#reset { border: 0; background: none; padding: 4px 0; }
-@media (max-width: 830px) {
-  .layout { grid-template-columns: 1fr; gap: 16px; }
-  header { font-size: 12px; }
-  header a { font-size: 16px; }
-  .actions { justify-content: flex-start; }
-}
-.workspace { display: grid; gap: 24px; min-width: 0; }
-.workspace section { min-width: 0; }
-.workspace .line h2 { margin: 0; font-size: 20px; }
-.daily { border-bottom: 1px solid var(--line-2); padding-bottom: 12px; margin-bottom: 16px; gap: 4px; }
-.daily span { font-size: 14px; color: var(--ink-2); font-weight: 400; }
-#restore, #defer { cursor: pointer; font-size: 14px; background: none; border: none; padding: 8px 0; color: var(--accent); }
-#defer { margin-right: auto; min-height: 40px; }
-#restore:hover, #defer:hover { text-decoration: underline; }
-#week { padding: 8px 12px; font-size: 14px; background: var(--sheet); border-radius: 8px; border: 1px solid var(--line); }
-#report, #mistakes { font-size: 14px; margin-top: 16px; color: var(--ink-2); }
-#report { margin-bottom: 16px; }
-#report dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 16px 0; }
-#report dd { margin: 4px 0 0; color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 600; font-size: 20px; }
-#mistakes details { padding: 12px 0; border-top: 1px solid var(--line-2); }
-#mistakes summary { color: var(--ink); font-weight: 600; }
-#mistakes a { display: inline-block; margin-top: 8px; color: var(--accent); }
-@media (max-width: 550px) {
-  #report dl { grid-template-columns: repeat(2,1fr); }
-  #practice form .actions { gap: 8px 16px; }
-}
+/* 个人 AI 学校 · V2 专注流：沿用主站的图标栏、卡片与厚底按钮 */
+:root { --tint: var(--accent-soft); --wash: var(--paper); }
+body { overflow-wrap:anywhere; }
 
-#cloud { margin-top: 16px; border-block: 1px solid var(--line); padding: 12px 0; font-size: 14px; }
-#cloud .line { gap: 8px 12px; }
-#cloud a { color: var(--accent); }
-#cloud details { margin-top: 8px; }
-.cloud-actions { display: flex; gap: 8px; align-items: center; }
+main { grid-area:main; width:100%; max-width:960px; margin:0 auto; padding:24px 24px 64px; min-width:0; }
+.shell > footer { grid-area:foot; width:100%; max-width:960px; margin:0 auto; padding:16px 24px 40px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; border-top:1px solid var(--line); font-size:13px; color:var(--ink-3); }
+.school-nav a[aria-current="page"] { background:var(--rail-on); color:var(--rail-on-ink); }
+.school-nav a[aria-current="page"]:hover { background:var(--rail-on); color:var(--rail-on-ink); }
+
+/* 页头：居中标题，和主站一致 */
+.school-head { text-align:center; margin-bottom:18px; }
+.school-head .line { justify-content:center; gap:8px 14px; margin-top:10px; }
+.school-head h1 { margin:0; font-family:var(--serif); font-weight:700; font-size:clamp(28px, 4vw, 36px); line-height:1.25; text-wrap:balance; }
+.school-date { margin:8px 0 0; font-size:14px; color:var(--ink-3); }
+#study-intro { margin:8px auto 0; max-width:46em; text-align:center; }
+
+.line { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; }
+.line h2 { margin:0; }
+.line > span { font-size:13px; font-weight:600; color:var(--ink-3); }
+
+section, aside { background:var(--sheet); border:1px solid var(--line); border-radius:20px; padding:20px; min-width:0; }
+h2 { font-family:var(--serif); font-size:19px; font-weight:700; margin:0 0 10px; line-height:1.4; text-wrap:balance; }
+.intro { color:var(--ink-2); font-size:15px; margin:0; }
+details { color:var(--ink-2); font-size:14px; }
+details p { margin-top:8px; }
+summary { cursor:pointer; }
+details summary { font-weight:600; color:var(--ink-2); }
+details[open] > summary { color:var(--ink); }
+
+select { min-width:0; max-width:100%; min-height:38px; padding:6px 11px; border:1px solid var(--line); border-radius:11px; background:var(--sheet); box-shadow:0 2px 0 var(--line); font-size:14px; color:var(--ink); }
+select:focus-visible { outline:none; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft); }
+
+.layout { display:grid; grid-template-columns:minmax(0, 1fr) 300px; align-items:start; gap:16px; margin-top:24px; }
+.workspace { display:grid; gap:16px; min-width:0; }
+
+/* 今日练习 */
+.daily-wrap { margin-bottom:14px; }
+.daily { gap:6px 12px; }
+.daily #daily { font-size:14px; font-weight:600; color:var(--ink-2); }
+#daily-progress { margin-top:8px; height:14px; }
+#daily-progress i { width:0; }
+#restore { border:0; background:none; color:var(--accent); font-size:14px; font-weight:600; cursor:pointer; padding:6px 8px; border-radius:10px; min-height:36px; }
+#restore:hover { background:var(--accent-soft); }
+#study-path { margin:0 0 12px; font-size:14px; color:var(--ink-2); }
+#study-path a { color:var(--accent); font-weight:600; text-decoration:none; }
+
+#practice .eyebrow, #exam .eyebrow { display:inline-flex; align-items:center; height:28px; padding:0 11px; border-radius:9px; background:var(--accent-soft); color:var(--accent); font-size:13px; font-weight:700; margin:0 0 10px; }
+#practice h2 { font-size:clamp(20px, 2.6vw, 24px); line-height:1.35; margin:0 0 8px; }
+#prompt { font-size:17px; line-height:1.65; margin:0; }
+
+#practice fieldset, #exam fieldset { border:0; padding:0; margin:16px 0 0; min-width:0; display:grid; gap:10px; }
+#practice label, #exam label { display:flex; align-items:center; gap:12px; padding:13px 15px; border:2px solid var(--line); border-radius:14px; background:var(--sheet); box-shadow:0 3px 0 var(--line); cursor:pointer; font-size:16px; line-height:1.45; transition:transform .1s, box-shadow .1s, border-color .15s, background .15s; }
+#practice label:hover, #exam label:hover { border-color:color-mix(in srgb, var(--accent) 45%, var(--line)); }
+#practice label:active, #exam label:active { transform:translateY(2px); box-shadow:0 1px 0 var(--line); }
+#practice label:has(:checked), #exam label:has(:checked) { border-color:var(--accent); background:var(--accent-soft); box-shadow:0 3px 0 color-mix(in srgb, var(--accent) 35%, var(--line)); }
+#practice input[type="radio"], #exam input[type="radio"] { appearance:none; -webkit-appearance:none; flex:none; width:24px; height:24px; margin:0; display:grid; place-items:center; border:2px solid var(--line); border-radius:8px; background:var(--sheet); cursor:pointer; transition:background .15s, border-color .15s; }
+#practice input[type="radio"]:checked, #exam input[type="radio"]:checked { background:var(--accent); border-color:var(--accent); }
+#practice input[type="radio"]:checked::after, #exam input[type="radio"]:checked::after { content:""; width:5px; height:10px; border:solid var(--accent-ink); border-width:0 2.5px 2.5px 0; transform:rotate(40deg) translate(-1px, -1px); }
+#practice input[type="radio"]:focus-visible, #exam input[type="radio"]:focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
+
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px 14px; margin-top:18px; }
+.actions .btn.primary, #exam form .btn.primary { min-height:48px; padding:0 26px; border-radius:14px; font-size:16px; font-weight:700; box-shadow:0 4px 0 var(--accent-edge); }
+.actions a, #practice a, #exam-history a, #mistakes a { color:var(--accent); font-size:14px; font-weight:600; text-decoration:none; }
+.actions a:hover, #practice a:hover, #exam-history a:hover, #mistakes a:hover { text-decoration:underline; }
+#defer { margin-right:auto; border:0; background:none; color:var(--ink-2); font-size:14px; font-weight:600; cursor:pointer; padding:8px 6px; border-radius:10px; min-height:40px; }
+#defer:hover { background:var(--line-2); color:var(--ink); }
+#remember { display:inline-block; margin-top:12px; }
+
+#practice .result { margin-top:18px; padding:16px 18px; border-radius:16px; background:var(--paper); border:1px solid var(--line); }
+.result strong { display:block; margin-bottom:4px; font-size:22px; font-weight:700; line-height:1.3; }
+.result strong.correct { color:var(--green); }
+.result strong.retry { color:var(--orange); }
+.result p { margin-top:4px; font-size:15px; color:var(--ink-2); }
+#why { margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--accent-soft); font-size:15px; line-height:1.7; }
+#last-note { margin-top:10px; }
+
+/* 独立验收 */
+#exam-note { margin-top:6px; font-size:14px; color:var(--ink-2); }
+#exam:not(:empty) { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+#exam form { width:100%; }
+#exam h3 { margin:0 0 6px; font-size:20px; font-weight:700; line-height:1.35; }
+#exam-prompt { font-size:16px; margin:0; }
+#exam form .btn.primary { margin-top:16px; }
+#exam-history details { margin-top:12px; padding:12px 14px; border-radius:14px; background:var(--paper); border:1px solid var(--line); }
+#exam-history summary { font-weight:700; color:var(--ink); }
+
+/* 学习周报 */
+#report { margin-top:10px; font-size:14px; color:var(--ink-2); }
+#report > p { margin-top:6px; }
+#report dl { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:10px; margin:12px 0; }
+#report dl > div { padding:12px 14px; border-radius:14px; background:var(--paper); border:1px solid var(--line); }
+#report dt { font-size:12px; color:var(--ink-3); }
+#report dd { margin:4px 0 0; color:var(--ink); font-weight:700; font-size:20px; font-variant-numeric:tabular-nums; line-height:1.3; }
+
+/* 错题回看 */
+#mistakes { margin-top:8px; font-size:14px; color:var(--ink-2); }
+#mistakes details { padding:12px 0; border-top:1px solid var(--line-2); }
+#mistakes summary { color:var(--ink); font-weight:600; }
+#mistakes p { margin-top:6px; }
+#mistakes a { display:inline-block; margin-top:6px; }
+
+/* 技能进度 */
+#progress { list-style:none; margin:8px 0 0; padding:0; }
+#progress li { padding:10px 12px; border-radius:12px; margin-bottom:2px; }
+#progress li[aria-current="step"] { background:var(--accent-soft); }
+#progress a { display:block; font-size:15px; font-weight:600; line-height:1.4; text-decoration:none; }
+#progress a:hover { color:var(--accent); }
+#progress span { display:block; margin-top:2px; font-size:12px; color:var(--ink-3); }
+
+/* 私库同步与提示 */
+#cloud { margin-top:14px; padding:12px 16px; border-radius:16px; background:var(--sheet); border:1px solid var(--line); font-size:14px; }
+#cloud .line { gap:8px 12px; }
+#cloud a { color:var(--accent); font-weight:600; text-decoration:none; }
+#cloud details { margin-top:8px; }
+.cloud-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
 #cloud [hidden] { display:none; }
-#exam-section .intro { margin-top: 8px; }
-#exam:not(:empty) { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-#exam select { min-width: 0; max-width: 100%; padding: 8px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); }
-#exam form { min-width: 0; }
-#exam h3 { margin: 0 0 8px; font-size: 16px; font-weight: 600; }
-#exam-history details { margin-top: 16px; border-top: 1px solid var(--line-2); padding-top: 12px; }
-#exam-history summary { font-weight: 600; color: var(--ink); }
+#warning:not(:empty), #memory-warning:not(:empty) { margin-top:12px; padding:12px 16px; border-radius:14px; background:var(--orange-soft); color:var(--orange); font-size:14px; font-weight:600; }
+
+.school-head details, main > details { margin-top:10px; }
+#reset { border:0; background:none; padding:6px 10px; border-radius:10px; color:var(--red); font-weight:600; cursor:pointer; font-size:13px; }
+#reset:hover { background:var(--line-2); }
+#profile-loading, #coach-loading { margin:40px 0; text-align:center; color:var(--ink-3); }
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns:minmax(0, 1fr); gap:16px; }
+  main { padding:18px 14px 56px; }
+  .shell > footer { padding:14px 14px 32px; }
+  .actions { justify-content:flex-start; }
+  #report dl { grid-template-columns:repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  section, aside { padding:16px 14px; border-radius:18px; }
+  #practice label, #exam label { padding:12px 12px; font-size:15px; }
+  .actions .btn.primary, #exam form .btn.primary { width:100%; }
+  #defer { margin-right:0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #practice label, #exam label, #practice input[type="radio"], #exam input[type="radio"] { transition:none; }
+}

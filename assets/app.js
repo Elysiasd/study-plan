@@ -252,12 +252,37 @@
     var local = readLocal()[iso];
     var status = lv === 2 ? tick(2, true) + "今天已完整打卡" : lv === 1 ? tick(1, true) + "今天已按最低标准" : "今日待打卡";
     var btns = "";
-    if (lv < 2) btns += '<button class="btn primary" type="button" data-act="full">' + (sun ? "完成复盘打卡" : "完成打卡") + "</button>";
+    if (lv < 2) btns += '<button class="btn green big" type="button" data-act="full">' + (sun ? "完成复盘打卡" : "完成打卡") + "</button>";
     if (!sun && lv < 1) btns += '<button class="btn" type="button" data-act="min">最低标准</button>';
     if (local) btns += '<button class="btn sm" type="button" data-act="undo">撤销今天的打卡</button>';
     var note = (sun ? "" : "最低标准：复习 + 八股或算法任选一项。") + (readSync() ? "网页打卡会同步到私有云端仓库。" : "网页打卡仅存本机，可在「打卡日历」连接云端同步。");
     if (REPO[iso] && !local) note += "这一天的记录已同步到仓库，要撤销请在聊天里说。";
     return '<section class="sheet punch" aria-label="今天的打卡"><div class="punch-row"><p class="punch-state">' + status + '</p><div class="btn-row">' + btns + '</div></div><p class="note">' + note + "</p></section>";
+  }
+
+  /* V2 专注流：4 个圆形节点沿路径排开，点节点切换下方讲解 */
+  var NODE_ICONS = {
+    review: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
+    book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>',
+    code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
+    terminal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>',
+    sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>',
+    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>'
+  };
+  var NODE_POS = [[50, 40], [74, 170], [50, 300], [26, 430]];
+  var TRAIL = '<svg class="trail" viewBox="0 0 440 600" preserveAspectRatio="none" aria-hidden="true"><path d="M220 82 C 300 92, 336 140, 326 212 S 280 282, 220 342 S 150 404, 116 470"/></svg>';
+  function lead(s) { return String(s).split(/[：:，,；;（(]/)[0].trim(); }
+  function nodeIcon(n, i) { return dayOf(n).type === "sun" ? "sun" : ["review", "book", "code", "terminal"][i]; }
+  function nodeLabel(n, i) {
+    var d = dayOf(n);
+    if (d.type === "sun") return "周日复盘";
+    if (i === 0) {
+      var t = reviewText(n).replace(/^复习昨天[^：]*：(?:回顾：)?/, "").replace(/ · .*$/, "");
+      return "复习 · " + (lead(t) || "昨天");
+    }
+    if (i === 1) return "面试八股 · " + (lead(d.bagu) || d.mod);
+    if (i === 2) return "算法 · " + d.algo.id + " " + d.algo.title;
+    return "项目与 AI";
   }
 
   function tasks(n) {
@@ -346,20 +371,50 @@
   }
   function viewToday() {
     var t = todayIso(), n = state.day || Math.max(1,nOf(t)), d = dayOf(n), iso = isoOfN(n), isToday = iso === t;
-    var items = tasks(n), active = items.length === 1 ? 0 : state.step;
-    var h = '<header class="desk-head"><div class="day-label"><span class="calendar-icon">' + iso.slice(-2) + '</span><div><h1>' + (isToday ? '今日学习' : '学习计划') + ' <span>第 ' + n + ' 天</span></h1><p>' + iso.slice(0,4) + ' 年 ' + md(iso) + ' · 周' + WD[wdIso(iso)] + ' · ' + d.minutes + ' 分钟' + (roundOf(n)>1 ? ' · 第 '+roundOf(n)+' 轮' : '') + '</p></div></div>';
-    h += '<div class="daynav"><button class="btn sm" data-act="prev" aria-label="前一天" title="前一天"' + (n<=1?' disabled':'') + '>←</button>' + (!isToday ? '<button class="btn sm" data-act="today">今天</button>' : '') + '<button class="btn sm" data-act="next" aria-label="后一天" title="后一天"'+(n>=MAX_DAY?' disabled':'')+'>→</button><span class="jump"><input id="jump" type="number" min="1" max="'+MAX_DAY+'" inputmode="numeric" placeholder="第几天" aria-label="跳到第几天"><button class="btn sm" data-act="jump">跳转</button></span></div></header>';
-    h += '<div class="desk" data-n="'+n+'"><section class="path"><div class="panel-title">学习路径<span>' + items.length + ' 项任务</span></div><ol class="steps">' + items.map(function(x,i){
-      return '<li><button class="step" data-step="'+i+'" aria-controls="reading" aria-pressed="'+(active===i)+'"><span class="step-meta"><b>'+p2(i+1)+'</b>'+esc(x[0])+'<small>'+x[2]+' 分钟</small></span><strong>'+esc(x[1])+'</strong></button></li>';
-    }).join('') + '</ol>' + (isToday && n >= 21 ? schoolEntry(t) : '') + punchPanel(n,isToday) + (window.NewsTab ? NewsTab.todayCard(iso,isToday) : '') + '</section><section id="reading" aria-label="任务详情" tabindex="-1">'+detail(n,active)+'</section></div>';
-    h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">'+fig('连续打卡',streaks(t).cur)+fig('累计打卡',totals().total)+'</dl></div><section class="overview" aria-label="90 天总览">'+dayGrid({tint:true,head:'week',attr:'data-day',sel:n})+'<ul class="keys">'+groupKeys()+MARK_KEYS+(!isToday?'<li><i class="sel"></i>正在查看</li>':'')+'</ul></section>';
+    var items = tasks(n), active = items.length === 1 ? 0 : state.step, sun = d.type === "sun";
+    var topic = sun ? "周日复盘" : d.mod.replace(/^复习·/, "") + "：" + lead(d.bagu);
+    var title = isToday ? (sun ? "今天复盘这一周" : "今天学 " + topic) : "第 " + n + " 天 · " + topic;
+    var pct = Math.round((active + 1) / items.length * 100);
+    var h = '<div class="topbar"><button class="icon-btn" type="button" data-act="prev" aria-label="前一天" title="前一天"' + (n <= 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>' +
+      '<div class="progress" role="progressbar" aria-label="今日进度" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + (active + 1) + '"><i style="width:' + pct + '%"></i></div>' +
+      '<span class="count">' + (active + 1) + " / " + items.length + '</span>' +
+      '<button class="icon-btn" type="button" data-act="next" aria-label="后一天" title="后一天"' + (n >= MAX_DAY ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>';
+    h += '<header class="day-head"><div class="chip-row"><span class="chip">第 ' + n + ' 天 · 周' + WD[wdIso(iso)] + '</span>' + (!isToday ? '<button class="btn sm" type="button" data-act="today">回到今天</button>' : '') + '</div><h1>' + esc(title) + '</h1><p class="lede">' + iso.slice(0,4) + ' 年 ' + md(iso) + (roundOf(n) > 1 ? ' · 第 ' + roundOf(n) + ' 轮' : '') + '</p></header>';
+    h += '<div class="desk" data-n="' + n + '"><section class="path' + (items.length === 1 ? ' single' : '') + '" aria-label="今日学习路径">' + (items.length > 1 ? TRAIL : '') + '<ol class="steps">' + items.map(function (x, i) {
+      var cls = i < active ? " done" : i === active ? " now" : " todo";
+      var icon = NODE_ICONS[i < active ? "check" : nodeIcon(n, i)];
+      return '<li><button class="step node' + cls + ' enter" type="button" data-step="' + i + '" aria-controls="reading" aria-pressed="' + (active === i) + '" style="--x:' + NODE_POS[i][0] + '%;--y:' + NODE_POS[i][1] + 'px;--i:' + i + '"><span class="bubble" aria-hidden="true"' + (i === active ? '' : ' hidden') + '>现在学</span><span class="disc">' + icon + '</span><span class="label">' + esc(nodeLabel(n, i)) + '</span></button></li>';
+    }).join('') + '</ol></section><section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && n >= 21 ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
+    h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">' + fig('连续打卡', streaks(t).cur) + fig('累计打卡', totals().total) + '</dl></div><section class="overview" aria-label="90 天总览">' + dayGrid({tint:true,head:'week',attr:'data-day',sel:n}) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (!isToday ? '<li><i class="sel"></i>正在查看</li>' : '') + '</ul><div class="overview-act"><span class="jump"><input id="jump" type="number" min="1" max="' + MAX_DAY + '" inputmode="numeric" placeholder="跳到第几天" aria-label="跳到第几天"><button class="btn sm" type="button" data-act="jump">跳转</button></span></div></section>';
     return h;
+  }
+  function updatePathProgress(index, total) {
+    var bar = $app.querySelector(".topbar .progress"), cnt = $app.querySelector(".topbar .count");
+    if (bar) {
+      var fill = bar.querySelector("i");
+      if (fill) fill.style.width = Math.round((index + 1) / total * 100) + "%";
+      bar.setAttribute("aria-valuenow", index + 1);
+    }
+    if (cnt) cnt.textContent = (index + 1) + " / " + total;
   }
   function selectStep(index) {
     var reader = document.getElementById('reading');
-    var n = +reader.closest('.desk').dataset.n;
+    var desk = reader.closest('.desk');
+    var n = +desk.dataset.n;
     state.step = index;
-    $app.querySelectorAll('.step').forEach(function(b){b.setAttribute('aria-pressed', +b.dataset.step === index);});
+    var nodes = desk.querySelectorAll('.step');
+    nodes.forEach(function(b){
+      var i = +b.dataset.step, on = i === index;
+      b.setAttribute('aria-pressed', on);
+      b.classList.toggle('now', on);
+      b.classList.toggle('done', i < index);
+      b.classList.toggle('todo', i > index);
+      var disc = b.querySelector('.disc');
+      if (disc) disc.innerHTML = NODE_ICONS[i < index ? 'check' : nodeIcon(n, i)];
+      var bubble = b.querySelector('.bubble');
+      if (bubble) bubble.hidden = !on;
+    });
+    updatePathProgress(index, nodes.length);
     reader.innerHTML = detail(n,index);
     mountReading();
     reader.scrollTop = 0;
@@ -651,7 +706,7 @@
   }
 
   var collapse = document.getElementById('collapse');
-  collapse.onclick = function(){
+  if (collapse) collapse.onclick = function(){
     var slim = document.body.classList.toggle('slim');
     collapse.setAttribute('aria-expanded',String(!slim));
     collapse.setAttribute('aria-label',slim?'展开侧栏':'折叠侧栏');
@@ -688,10 +743,9 @@
       NewsTab.init(NEWS);
       // Update the headline without interrupting a lesson or an open article.
       if (state.view === 'today') {
-        var path = $app.querySelector('.path');
+        var foot = $app.querySelector('.desk .today-foot');
         var iso = isoOfN(+$app.querySelector('.desk').dataset.n);
-        path.querySelector('.nw-today')?.remove();
-        path.insertAdjacentHTML('beforeend', NewsTab.todayCard(iso, iso === currentDate));
+        if (foot) { foot.querySelector('.nw-today')?.remove(); foot.insertAdjacentHTML('beforeend', NewsTab.todayCard(iso, iso === currentDate)); }
       } else if (state.view === 'news' && !state.news) render();
     }).catch(function(){});
   }
