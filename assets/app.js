@@ -493,15 +493,18 @@
   /* ---------- 名词 ---------- */
   function glossMatch() {
     var q = state.q.trim().toLowerCase();
-    return PLAN.glossary.filter(function (g) { return !q || ([g.term,g.aliases,g.full,g.plain,g.example,g.where].join(" ")).toLowerCase().indexOf(q) >= 0; });
+    var rows = state.quantGloss ? PLAN.glossary.filter(g => g.where === "量化入门") : PLAN.glossary;
+    return rows.filter(function (g) { return !q || ([g.term,g.aliases,g.full,g.plain,g.example,g.where].join(" ")).toLowerCase().indexOf(q) >= 0; });
   }
   function glossRows(rows) {
     if (!rows.length) return '<tr><td colspan="3" class="muted">没有匹配的名词。试试英文缩写，或者更短的关键词。</td></tr>';
     return rows.map(function (g) { return "<tr><td>" + esc(g.term) + "</td><td>" + esc(g.plain) + "</td><td>" + esc(g.where) + "</td></tr>"; }).join("");
   }
   function viewGloss() {
-    var h = '<header class="page-head"><h1>专业名词讲解表</h1><p class="lede">悬停虚线词查看释义，点击固定。可搜索中文、缩写和英文全称。共 ' + PLAN.glossary.length + " 条。</p></header>";
-    h += '<input class="search" id="gq" type="search" placeholder="搜索名词，例如 MVCC" value="' + esc(state.q) + '" aria-label="搜索名词">';
+    var h = state.quantGloss
+      ? '<header class="page-head"><h1>量化入门 · 名词表</h1><p class="lede">点击虚线词查看英文全称和算例。<a href="#quant">返回课程</a> · <a href="#gloss">全部名词</a></p></header>'
+      : '<header class="page-head"><h1>专业名词讲解表</h1><p class="lede">悬停虚线词查看释义，点击固定。可搜索中文、缩写和英文全称。共 ' + PLAN.glossary.length + " 条。</p></header>";
+    h += '<input class="search" id="gq" type="search" placeholder="搜索名词，例如 ' + (state.quantGloss ? 'CVD' : 'MVCC') + '" value="' + esc(state.q) + '" aria-label="搜索名词">';
     h += '<table class="gloss"><thead><tr><th scope="col">名词</th><th scope="col">释义</th><th scope="col">主题</th></tr></thead><tbody id="gbody">' + glossRows(glossMatch()) + "</tbody></table>";
     return h;
   }
@@ -568,11 +571,16 @@
     }
     return any ? h : "";
   }
-  var VIEWS = { today: viewToday, checkin: viewCheckin, seq: viewSeq, p0: viewP0, gloss: viewGloss, news: function () { return window.NewsTab ? NewsTab.view(state.news) : '<p class="loading">资讯模块未加载。</p>'; } };
+  var VIEWS = {
+    today: viewToday, checkin: viewCheckin, seq: viewSeq, p0: viewP0, gloss: viewGloss,
+    quant: function () { return window.QuantCourse ? QuantCourse.view(state.lesson) : '<p class="loading">量化课程未加载，请刷新。</p>'; },
+    news: function () { return window.NewsTab ? NewsTab.view(state.news) : '<p class="loading">资讯模块未加载。</p>'; }
+  };
   function render() {
     if (!PLAN) return;
     $app.dataset.view = state.view;
     $app.innerHTML = VIEWS[state.view]();
+    if (state.view === "quant" && window.QuantCourse) QuantCourse.mount($app);
     mountReading();
     updateSyncStatus();
     if (HAS_SA) SA.cleanup();
@@ -599,6 +607,10 @@
     state.step = 1;
     state.view = Object.prototype.hasOwnProperty.call(VIEWS,m[0]) ? m[0] : "today";
     state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 && +m[1] <= MAX_DAY ? +m[1] : null;
+    state.lesson = state.view === 'quant' ? m[1] : null;
+    var quantGloss = state.view === 'gloss' && m[1] === 'quant';
+    if (Boolean(state.quantGloss) !== quantGloss) state.q = '';
+    state.quantGloss = quantGloss;
     state.news = state.view === "news" && m[1] && /^(daily|weekly)-\d{4}-\d{2}-\d{2}$/.test(m[1]) ? m[1] : null;
     render(); window.scrollTo({top:0,behavior:"instant"});
   }
