@@ -22,6 +22,7 @@
   function wdIso(iso) { return new Date(utc(iso)).getUTCDay(); }
   var WD = ["日", "一", "二", "三", "四", "五", "六"];
   function validDate(iso) { return typeof iso === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(iso) && isoUtc(utc(iso)) === iso; }
+  var legacy = new URLSearchParams(location.search).get('track') === 'backend';
   var preview = new URLSearchParams(location.search).get('today');
   var override = validDate(preview) && preview >= '2026-01-01' && preview < '2051-01-01' ? preview : null;
   function todayIso() {
@@ -43,6 +44,7 @@
   function md(iso) { return +iso.slice(5, 7) + " 月 " + +iso.slice(8, 10) + " 日"; }
 
   function groupOf(mod) {
+    if (!legacy) return StudyCourse.modules[mod];
     var m = mod.replace(/^复习·/, "");
     if (mod === "周日复盘") return "rev";
     if (/计算机网络|网络|操作系统|数据库|Redis/.test(m)) return "base";
@@ -52,7 +54,7 @@
     return "rev";
   }
   var GCOL = { base: "var(--g-base)", eng: "var(--g-eng)", llm: "var(--g-llm)", app: "var(--g-app)", rev: "var(--g-rev)" };
-  var GNAME = { base: "基础", eng: "语言与工程", llm: "大模型", app: "应用", rev: "周日复盘" };
+  var GNAME = !legacy ? {base:'基础回查',eng:'向量数据库',llm:'AI Infra',app:'研究与求职',rev:'周日复盘'} : { base: "基础", eng: "语言与工程", llm: "大模型", app: "应用", rev: "周日复盘" };
   var DIFF = { EASY: "简单", MEDIUM: "中等", HARD: "困难" };
   var KIND = { "new": "新题", redo: "限时重写", again: "重做" };
   var MAX_DAY = 9000;
@@ -281,7 +283,7 @@
     return '<div class="grid90" style="--weeks:' + weeks + '"><div class="g-cols' + (o.head === "month" ? " months" : "") + '" aria-hidden="true">' + head + '</div><div class="g-rows" aria-hidden="true"><span>一</span><span></span><span>三</span><span></span><span>五</span><span></span><span>日</span></div><div class="g-cells">' + cells + "</div></div>";
   }
   function groupKeys() {
-    return Object.keys(GNAME).map(function (k) { return '<li><i class="tint" style="--gc:' + GCOL[k] + '"></i>' + GNAME[k] + "</li>"; }).join("") + '<li><i class="rev"></i>贴简历复习</li>';
+    return Object.keys(GNAME).map(function (k) { return '<li><i class="tint" style="--gc:' + GCOL[k] + '"></i>' + GNAME[k] + "</li>"; }).join("") + (legacy ? '<li><i class="rev"></i>贴简历复习</li>' : "");
   }
   var MARK_KEYS = '<li><i class="today"></i>今天</li><li><i class="l2"></i>完整打卡</li><li><i class="l1"></i>最低标准</li>';
 
@@ -303,7 +305,7 @@
     if (lv < 2) btns += '<button class="btn green big" type="button" data-act="full">' + (sun ? "完成复盘打卡" : "完成打卡") + "</button>";
     if (!sun && lv < 1) btns += '<button class="btn" type="button" data-act="min">最低标准</button>';
     if (local) btns += '<button class="btn sm" type="button" data-act="undo">撤销今天的打卡</button>';
-    var note = (sun ? "" : "最低标准：复习 + 八股或算法任选一项。") + (readSync() ? "网页打卡会同步到私有云端仓库。" : "网页打卡仅存本机，可在「打卡日历」连接云端同步。");
+    var note = (sun ? "" : legacy ? "最低标准：复习 + 八股或算法任选一项。" : "最低标准：回想一个问题，讲清原理或跑通一次实验。") + (readSync() ? "网页打卡会同步到私有云端仓库。" : "网页打卡仅存本机，可在「打卡日历」连接云端同步。");
     if (REPO[iso] && !local) note += "这一天的记录已同步到仓库，要撤销请在聊天里说。";
     return '<section class="sheet punch" aria-label="今天的打卡"><div class="punch-row"><p class="punch-state">' + status + '</p><div class="btn-row">' + btns + '</div></div><p class="note">' + note + "</p></section>";
   }
@@ -331,7 +333,7 @@
   function learningPath(items, active) {
     var single = items.length === 1;
     var icons = single ? ['sun'] : ['review', 'book', 'code', 'terminal'];
-    var labels = single ? ['周日复盘'] : ['复习', '面试八股', '算法', '项目与 AI'];
+    var labels = single ? ['周日复盘'] : legacy ? ['复习', '面试八股', '算法', '项目与 AI'] : ['回想', '原理', '实验', '输出'];
     var steps = items.map(function (task, i) {
       var minutes = task[2] + ' 分钟';
       var title = esc(labels[i] + ' · ' + task[1] + '，' + minutes);
@@ -374,6 +376,7 @@
   function tasks(n) {
     var d = dayOf(n);
     if (d.type === 'sun') return [['周日复盘', d.sun, PLAN.minutes.sun]];
+    if (!legacy) return InfraCourse.tasks(d,PLAN.days);
     return [
       ['昨日复习', reviewText(n).replace(/^复习昨天[^：]*：(?:回顾：)?/, ''), 5],
       ['面试八股 · ' + d.mod, d.bagu, 15],
@@ -404,6 +407,7 @@
     btn.querySelector('path').setAttribute('d', focus ? 'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6' : 'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6');
   }
   function mountReading() {
+    if (!legacy) InfraCourse.mount($app);
     var bar = $app.querySelector('#reading .panel-title, .nw-read-bar');
     if (!bar) return;
     bar.insertAdjacentHTML('beforeend', '<div class="read-tools" role="group" aria-label="阅读设置">' +
@@ -435,8 +439,9 @@
   });
 
   function detail(n, i) {
-    var d = dayOf(n), item = tasks(n)[i], L = lcontent(n) || {}, body = '';
-    if (d.type === 'sun') body = sundayBody(n);
+    var d = dayOf(n), item = tasks(n)[i], L = legacy ? lcontent(n) || {} : null, body = '';
+    if (!legacy) body = InfraCourse.detail(d,i,PLAN.days,esc,hiCode);
+    else if (d.type === 'sun') body = sundayBody(n);
     else if (i === 0) body = '<p>先合上笔记，试着用自己的话讲一遍。再对照昨天的内容，找出一个没讲清楚的地方。</p>' + (n > 1 ? '<a class="btn sm" href="#day/' + (n - 1) + '">查看昨天的任务 ↗</a>' : '');
     else if (i === 1) body = L.bagu ? baguBody(L.bagu, seqOf(n)) : '<p>用一个例子解释原理，再说明适用场景和局限。详细讲解待补充。</p>';
     else if (i === 2) {
@@ -447,18 +452,25 @@
   }
   // Optional link only: the main page never reads answers or loads the school modules.
   var schoolDismissed = '';
+  function trackQuery(backend) {
+    var q = new URLSearchParams();
+    if (override) q.set('today',override);
+    if (backend) q.set('track','backend');
+    return q.size ? '?' + q : '';
+  }
   function schoolEntry(date) {
     if (!override) {
       if (schoolDismissed === date) return '';
       try { if (localStorage.getItem('studyplan.school.hide') === date) return ''; } catch (e) {}
     }
-    return '<div class="school-entry"><a href="school/' + (override ? '?today=' + date : '') + '">技能复测 <span>选做 · 每日最多 ' + (wdIso(date) === 0 ? 1 : 2) + ' 题 →</span></a>' +
+    return '<div class="school-entry"><a href="school/' + esc(trackQuery(legacy)) + '">技能复测 <span>选做 · 每日最多 ' + (wdIso(date) === 0 ? 1 : 2) + ' 题 →</span></a>' +
       '<button type="button" data-act="hide-school" aria-label="今天隐藏技能复测入口" title="今天隐藏">×</button></div>';
   }
   function viewToday() {
     var t = todayIso(), n = state.day || Math.max(1,nOf(t)), d = dayOf(n), iso = isoOfN(n), isToday = iso === t;
     var items = tasks(n), active = items.length === 1 ? 0 : state.step, sun = d.type === "sun";
-    var topic = sun ? "周日复盘" : d.mod.replace(/^复习·/, "") + "：" + lead(d.bagu);
+    var topic = d.mod;
+    if (legacy && !sun) topic = d.mod.replace(/^复习·/, "") + "：" + lead(d.bagu);
     var title = isToday ? (sun ? "今天复盘这一周" : "今天学 " + topic) : "第 " + n + " 天 · " + topic;
     var pct = Math.round((active + 1) / items.length * 100);
     var h = '<div class="topbar"><button class="icon-btn" type="button" data-act="prev" aria-label="前一天" title="前一天"' + (n <= 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>' +
@@ -467,7 +479,7 @@
       '<button class="icon-btn" type="button" data-act="next" aria-label="后一天" title="后一天"' + (n >= MAX_DAY ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>';
     h += '<header class="day-head"><div class="chip-row"><span class="chip">第 ' + n + ' 天 · 周' + WD[wdIso(iso)] + '</span>' + (!isToday ? '<button class="btn sm" type="button" data-act="today">回到今天</button>' : '') + '</div><h1>' + esc(title) + '</h1><p class="lede">' + iso.slice(0,4) + ' 年 ' + md(iso) + (roundOf(n) > 1 ? ' · 第 ' + roundOf(n) + ' 轮' : '') + '</p></header>';
     h += '<div class="desk" data-n="' + n + '">' + learningPath(items, active) +
-      '<section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && n >= 21 ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
+      '<section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && n >= (legacy ? 21 : 23) ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
     h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">' + fig('连续打卡', streaks(t).cur) + fig('累计打卡', totals().total) + '</dl></div><section class="overview" aria-label="90 天总览">' + dayGrid({tint:true,head:'week',attr:'data-day',sel:n}) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (!isToday ? '<li><i class="sel"></i>正在查看</li>' : '') + '</ul><div class="overview-act"><span class="jump"><input id="jump" type="number" min="1" max="' + MAX_DAY + '" inputmode="numeric" placeholder="跳到第几天" aria-label="跳到第几天"><button class="btn sm" type="button" data-act="jump">跳转</button></span></div></section>';
     return h;
   }
@@ -516,7 +528,7 @@
   /* ---------- 90 天 ---------- */
   function viewSeq() {
     var t = todayIso(), tn = nOf(t), S = PLAN.stats, M = PLAN.minutes, cur = tn >= 1 ? seqOf(tn) : 0;
-    var h = '<header class="page-head"><h1>' + PLAN.cycle + ' 天学习序列</h1><p class="lede">' + S.studyDays + " 个学习日，每天 " + M.study + " 分钟；" + S.sundays + " 个周日只做 " + M.sun + " 分钟复盘。一共 " + S.p0 + " 个 P0 八股点，算法 " + S.algoNew + " 道新题、" + S.algoRedo + " 道限时重写、" + S.algoAgain + " 道重做。第 " + (PLAN.cycle + 1) + " 天起从头再来一轮。</p></header>";
+    var h = !legacy ? '<header class="page-head"><h1>向量数据库与 AI Infra</h1><p class="lede">第 23 天从找图实验开始。前 22 天是基础回查，不用补课。每天 45 分钟，周日 10 分钟。打卡按日期保留，不代表新课程已完成。</p></header>' + InfraCourse.road() : '<header class="page-head"><h1>' + PLAN.cycle + ' 天学习序列</h1><p class="lede">' + S.studyDays + " 个学习日，每天 " + M.study + " 分钟；" + S.sundays + " 个周日只做 " + M.sun + " 分钟复盘。一共 " + S.p0 + " 个 P0 八股点，算法 " + S.algoNew + " 道新题、" + S.algoRedo + " 道限时重写、" + S.algoAgain + " 道重做。第 " + (PLAN.cycle + 1) + " 天起从头再来一轮。</p></header>";
     h += '<section class="overview" aria-label="' + PLAN.cycle + ' 天总览">' + dayGrid({ tint: true, head: "week", attr: "data-goto" }) + '<ul class="keys">' + groupKeys() + MARK_KEYS + '</ul><div class="overview-act">' + (cur ? '<button class="btn sm" type="button" data-goto="' + cur + '">跳到今天</button>' : "") + '<span class="note">一列是一周，从周一到周日。点格子跳到那一天；点下面任意一天打开当天任务。</span></div></section>';
     var weeks = [], by = {};
     PLAN.days.forEach(function (d) { if (!by[d.week]) { by[d.week] = []; weeks.push(d.week); } by[d.week].push(d); });
@@ -531,6 +543,7 @@
         h += '<li class="day' + (sun ? " sun" : "") + (now ? " today" : "") + '" id="d-' + d.n + '" data-day="' + d.n + '" style="' + gc(d.mod) + '">' +
           '<a class="day-when" href="#day/' + d.n + '"><b>' + d.date.slice(5).replace("-", "/") + tick(lv) + "</b>" + (now && d.date === t ? '<span class="now">今天</span>' : "<span>" + d.wd + "</span>") + "<span>第 " + d.n + " 天</span></a>";
         if (sun) h += '<div class="day-bagu">' + modTag(d.mod) + "<p>" + esc(d.sun) + "</p></div>";
+        else if (!legacy) h += '<div class="day-bagu">' + modTag(d.mod) + '<p>' + esc(d.title) + '</p></div><div class="day-algo"><span class="lbl">自测</span>' + esc(d.ask) + '</div><div class="day-micro"><span class="lbl">交付</span>' + esc(d.output.replace(/^5\s*分钟[：:]\s*/,'')) + '</div>';
         else h += '<div class="day-bagu">' + modTag(d.mod) + (dayAnimCount(d.n) ? ' <span class="kind">▶ ' + dayAnimCount(d.n) + " 个动图</span>" : "") + "<p>" + esc(d.bagu) + '</p></div><div class="day-algo"><span class="lbl">算法</span>' + algoLink(d.algo) + kindTag(d.algo) + '</div><div class="day-micro"><span class="lbl">小点</span>' + esc(d.micro) + "</div>";
         h += "</li>";
       });
@@ -548,15 +561,20 @@
       by[d.mod].push({ d: d, i: ++idx });
     });
     if (!state.mod || (state.mod !== "all" && !by[state.mod])) state.mod = "all";
-    var h = '<header class="page-head"><h1>P0 八股</h1><p class="lede">只保留各模块最常考的 ' + PLAN.stats.p0 + " 个 P0 点，一天一个。点任意一条打开当天任务。</p></header>";
+    var h = !legacy ? '<header class="page-head"><h1>实验目录</h1><p class="lede">' + idx + ' 个可运行的 Python 小实验。按主题查找，点标题打开课程；折叠项里是实验任务和验收标准。</p></header>' : '<header class="page-head"><h1>P0 八股</h1><p class="lede">只保留各模块最常考的 ' + PLAN.stats.p0 + " 个 P0 点，一天一个。点任意一条打开当天任务。</p></header>";
     h += '<div class="filters" role="group" aria-label="按模块筛选"><button type="button" data-mod="all" aria-pressed="' + (state.mod === "all") + '"' + (state.mod === "all" ? ' class="on"' : "") + ">全部<span>" + idx + "</span></button>" + groups.map(function (g) {
       return '<button type="button" data-mod="' + esc(g) + '" aria-pressed="' + (state.mod === g) + '"' + (state.mod === g ? ' class="on"' : "") + ">" + esc(g) + "<span>" + by[g].length + "</span></button>";
     }).join("") + "</div>";
     groups.forEach(function (g) {
       if (state.mod !== "all" && state.mod !== g) return;
       var items = by[g], first = items[0].d.n, last = items[items.length - 1].d.n;
-      h += '<section class="wk"><h2 class="wk-h">' + esc(g) + "<span>" + items.length + " 个 P0 点</span><span>第 " + (first === last ? first : first + "–" + last) + ' 天</span></h2><ol class="p0s">';
+      h += '<section class="wk"><h2 class="wk-h">' + esc(g) + "<span>" + items.length + (legacy ? " 个 P0 点" : " 个实验") + "</span><span>第 " + (first === last ? first : first + "–" + last) + ' 天</span></h2><ol class="' + (legacy ? 'p0s' : 'infra-index') + '">';
       items.forEach(function (x) {
+        if (!legacy) {
+          const lesson = x.d;
+          h += `<li><a href="#day/${lesson.n}"><span>第 ${lesson.n} 天</span>${esc(lesson.title)}</a><details><summary>实验与核对</summary><p>${esc(lesson.lab)}</p><p>${esc(lesson.check)}</p></details></li>`;
+          return;
+        }
         var d = x.d, Lb = LEARN.days[d.n] && LEARN.days[d.n].bagu, na = 0;
         if (Lb) Lb.points.forEach(function (p) { na += animIds(p.anim).length; });
         h += '<li class="p0" data-day="' + d.n + '" style="' + gc(d.mod) + '"><span class="p0-n">' + x.i + '</span><p class="p0-t">' + esc(d.bagu) + '</p><div class="p0-m"><a href="#day/' + d.n + '">第 ' + d.n + " 天</a>，" + md(d.date) + "<br>算法 " + esc(d.algo.id + ". " + d.algo.title) + " " + kindTag(d.algo) + (na ? ' <span class="kind">▶ ' + na + " 个动图</span>" : "") + "</div></li>";
@@ -564,7 +582,7 @@
       });
       h += "</ol></section>";
     });
-    h += '<h2 class="sec">以后加量再看</h2><details class="fold"><summary>P1、P2 方向，现在不用学</summary><div><dl class="later">' + PLAN.later.map(function (r) { return "<div><dt>" + esc(r.mod) + "</dt><dd>" + esc(r.items) + "</dd></div>"; }).join("") + "</dl></div></details>";
+    if (legacy) h += '<h2 class="sec">以后加量再看</h2><details class="fold"><summary>P1、P2 方向，现在不用学</summary><div><dl class="later">' + PLAN.later.map(function (r) { return "<div><dt>" + esc(r.mod) + "</dt><dd>" + esc(r.items) + "</dd></div>"; }).join("") + "</dl></div></details>";
     return h;
   }
 
@@ -582,7 +600,7 @@
     var h = state.quantGloss
       ? '<header class="page-head"><h1>量化入门 · 名词表</h1><p class="lede">点击虚线词查看英文全称和算例。<a href="#quant">返回课程</a> · <a href="#gloss">全部名词</a></p></header>'
       : '<header class="page-head"><h1>专业名词讲解表</h1><p class="lede">悬停虚线词查看释义，点击固定。可搜索中文、缩写和英文全称。共 ' + PLAN.glossary.length + " 条。</p></header>";
-    h += '<input class="search" id="gq" type="search" placeholder="搜索名词，例如 ' + (state.quantGloss ? 'CVD' : 'MVCC') + '" value="' + esc(state.q) + '" aria-label="搜索名词">';
+    h += '<input class="search" id="gq" type="search" placeholder="搜索名词，例如 ' + (state.quantGloss ? 'CVD' : 'HNSW') + '" value="' + esc(state.q) + '" aria-label="搜索名词">';
     h += '<table class="gloss"><thead><tr><th scope="col">名词</th><th scope="col">释义</th><th scope="col">主题</th></tr></thead><tbody id="gbody">' + glossRows(glossMatch()) + "</tbody></table>";
     return h;
   }
@@ -709,6 +727,9 @@
     cancelFlight();
     $app.dataset.view = state.view;
     $app.innerHTML = VIEWS[state.view]();
+    if (legacy && ['today','seq','p0'].includes(state.view)) {
+      $app.insertAdjacentHTML('afterbegin','<p class="note">旧版后端选修 · <a href="./' + esc(trackQuery(false)) + '#today">返回 AI Infra 主线 →</a></p>');
+    }
     if (state.view === "quant" && window.QuantCourse) QuantCourse.mount($app);
     mountReading();
     updateSyncStatus();
@@ -932,11 +953,20 @@
   /* ---------- boot ---------- */
   function j(url) { return fetch(url + "?_=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }); }
   Promise.all([
-    j("data/plan.json"),
+    StudyCourse.load('',legacy),
     j("data/checkins.json").catch(function () { REPO_OK = false; return { days: [] }; }),
     j("data/news.json").catch(function () { return { editions: [] }; }),
   ]).then(function (r) {
     PLAN = r[0];
+    const switcher = document.getElementById('track-switch');
+    switcher.href = './' + trackQuery(!legacy) + '#seq';
+    if (legacy) {
+      switcher.textContent = '返回向量数据库与 AI Infra 主线';
+      const archive = document.querySelector('[data-v=p0]');
+      archive.setAttribute('aria-label','面试八股（旧版）');
+      archive.querySelector('span').textContent = '面试八股（旧版）';
+      document.querySelector('.brand').href = './' + trackQuery(false) + '#today';
+    }
     if (window.StudyTerms) {
       // The generated plan also lists combined terms such as “MQA / GQA”.
       // Give each concept its own row, keeping plan-specific vocabulary.

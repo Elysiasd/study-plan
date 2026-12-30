@@ -28,9 +28,9 @@
   </aside>
   <main>
     <header class="school-head">
-      <div class="chip-row"><span class="chip">个人 AI 学校</span></div>
+      <div class="chip-row"><span class="chip" id="track-label">向量数据库与 AI Infra</span></div>
       <div class="line"><h1 tabindex="-1">技能复测</h1><select id="domain" aria-label="筛选技能领域" hidden><option value="all">全部领域</option></select></div>
-      <p class="intro" id="study-intro">12 项技能 · 24 道练习 · 12 道独立验收题。按课表开放，不影响打卡。</p>
+      <p class="intro" id="study-intro">按课表开放，不影响打卡。</p>
       <p class="school-date" id="date">北京时间</p>
     </header>
     <div id="cloud" hidden>
@@ -39,7 +39,7 @@
         <button class="btn sm" id="cloud-retry" hidden>立即同步</button>
         <button class="btn sm primary" id="cloud-toggle" hidden>启用私库同步</button>
       </div></div>
-      <details><summary>作答记录存在哪里？</summary><p>默认只存在当前浏览器。启用后沿用打卡日历的授权，将本机历史与 Elysiasd/study-plan-checkins 私库中的 school-attempts.json 合并。进入页面和提交时自动同步日期、技能和题目编号、题型、选项序号及对错。停止同步或清除本机不会删除私库记录与 Git 历史。</p></details>
+      <details><summary>作答记录存在哪里？</summary><p>默认只存在当前浏览器。启用后沿用打卡日历的授权，将两条路线的本机作答历史与 Elysiasd/study-plan-checkins 私库中的 school-attempts.json 合并。进入页面和提交时自动同步日期、技能和题目编号、题型、选项序号及对错。停止同步或清除本机不会删除私库记录与 Git 历史。</p></details>
     </div>
     <p id="warning" role="alert"></p>
     <p id="memory-warning" role="alert"></p>
@@ -170,8 +170,9 @@
       </div>
     </div>
   </main>
-  <footer><span id="privacy">本机清除不会删除私库历史，也不会更改打卡。</span><button type="button" id="reset" hidden>清除本机作答记录</button></footer>
+  <footer><a id="track-switch" href="?track=backend#study">旧版后端复测与记录 →</a><span id="privacy">本机清除不会删除私库历史，也不会更改打卡。</span><button type="button" id="reset" hidden>清除本机作答记录</button></footer>
 </div>
-<script type="module" src="app.mjs?v=9"></script>
+<script src="../assets/curriculum.js?v=1"></script>
+<script type="module" src="app.mjs?v=10"></script>
 </body>
 </html>

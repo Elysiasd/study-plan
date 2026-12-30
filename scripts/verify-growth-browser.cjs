@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8766/');
-const school = new URL('school/', base).href;
+const school = new URL('school/?track=backend', base).href;
 const key = 'studyplan.school.v1';
 const event = (date, skillId, questionId, correct, kind) => ({date,skillId,questionId,correct,kind});
 const synthetic = [
@@ -94,7 +94,7 @@ async function main() {
     await has('#growth-note', /暂无|还没有/);
     await noOverflow();
     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),JSON.stringify(synthetic));
-    await page.goto(school+'?today=2027-01-19#profile');
+    await page.goto(school+'&today=2027-01-19#profile');
     await has('#growth-note',/暂无|还没有/);
     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),JSON.stringify(synthetic));
     await page.goto(school+'#profile');

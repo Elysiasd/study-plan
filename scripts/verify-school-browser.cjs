@@ -28,7 +28,7 @@ async function run() {
       await el('#why').waitFor();
     };
     await day('2027-01-02');
-    await page.goto(base.href);
+    await page.goto(new URL('?track=backend',base).href);
     await el('.school-entry button').click();
     await page.reload();
     await el('.desk').waitFor();
@@ -72,7 +72,7 @@ async function run() {
     await page.emulateMedia({colorScheme: 'dark'});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const old = await read(journal);
-    await page.goto(new URL('?today=2027-01-02#today', base).href);
+    await page.goto(new URL('?track=backend&today=2027-01-02#today', base).href);
     await el('.school-entry a').click();
     await el('#prompt').waitFor();
     assert(page.url().includes('today=2027-01-02'));
@@ -80,7 +80,7 @@ async function run() {
     await submit(1);
     assert.equal(await read(journal), old);
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.goto(new URL('school/', base).href);
+    await page.goto(new URL('school/?track=backend', base).href);
     page.once('dialog', d => d.accept());
     await el('#reset').click();
     assert.equal(await read(journal), null);

@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8766/');
-const school = new URL('school/', base).href;
+const school = new URL('school/?track=backend', base).href;
 const repo = 'Elysiasd/study-plan-checkins';
 const api = `https://api.github.com/repos/${repo}`;
 const historyKey = 'studyplan.school.v1';
@@ -95,7 +95,7 @@ async function run(){
     assert.equal(writes,3);
     assert(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const n=calls;
-    await b.goto(school+'?today=2027-01-04');
+    await b.goto(school+'&today=2027-01-04');
     await b.locator('#prompt').waitFor();
     assert(!await b.locator('#cloud').isVisible());
     assert.equal(calls,n);

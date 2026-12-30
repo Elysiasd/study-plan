@@ -4,7 +4,7 @@ import { dateShort, dateText } from './dates.mjs?v=1';
 
 const $ = id => document.getElementById(id);
 const names = {first:'首测', early:'提前练习', retest:'到期复测', assessment:'独立验收'};
-const domains = {go:'Go', python:'Python', node:'TS / Node', container:'Docker / 沙箱', distributed:'分布式'};
+const domains = {intent:'意图转译', vector:'向量检索', index:'向量索引', eval:'检索评测', storage:'存储系统', gpu:'GPU 性能', train:'训练系统', infer:'推理系统', go:'Go', python:'Python', node:'TS / Node', container:'Docker / 沙箱', distributed:'分布式'};
 const ratio = (n,d) => d ? `${n} / ${d}` : '—';
 const needsReview = p => p.status === 'retry' || p.exam?.correct === false;
 

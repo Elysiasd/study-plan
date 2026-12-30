@@ -9,7 +9,7 @@ GitHub Pages 从 `main` 根目录发布。主站是静态文件，资讯有构�
 
    每日新增 `news/content/daily-YYYY-MM-DD.json`，参考 `daily-2026-12-21.json`。选取最近约 24 小时的 AI、科技、政治、人文和游戏资讯；补历史日期时用当时已发表的来源。逐项查证，优先第一手来源，`date` 记录所链原文标注的发布日期（精确时间可换算北京时间，只有日期则沿用原文），`updatedAt` 填本站实际更新的北京时间，格式 YYYY-MM-DDTHH:mm+08:00。区分事件、首次公开和转述的时间，不把新转载当新发布。重要事件附 `related: {source,url}` 作交叉引用，可用 `detail` 说明背景和证据边界。区分事实与评论。查不到就明确留缺，不编造。配一节不同主题的 AI 每日一学、可切换示例和自测。模板见 `news/build/Brief.tsx`，不用 Canvas。
 3. 周一另加上周一日期命名的 `weekly-YYYY-MM-DD.json`，总结上一完整自然周，review 按日期链接七期日报。旧版 TSX 仍可构建，不能与 JSON 同名。
-4. 查看 `data/plan.json`，保持未来七天学习讲解、算法和动图有覆盖。仅在必要时改脚本；若更新了主站 JS 或 CSS，记得更新 `index.html` 对应资源版本。
+4. **默认主线是向量数据库与 AI Infra。** 查看 `data/infra/` 与 `assets/curriculum.js`，保持未来七天的原理、实验、自测与交付有覆盖。不要按旧计划继续出 Go / Node 项目八股、补 LeetCode 或覆盖新课；`data/plan.json` 只提供原始日历和旧版选修。仅在必要时改脚本；若更新了主站 JS 或 CSS，记得更新 `index.html` 对应资源版本。
    **术语查词**：新增课程、日报和周报时，核对技术名词，特别是“每日一学”标题与正文缩写。编辑 `assets/terms.js`，每条含规范名和别名（英文逗号分隔）、全称、准确定义、具体例子和参考链接键；没有可靠链接时用 `-`，不要编造引用或用同形缩写覆盖已有词。英文短词注意大小写。主站由 `assets/lookup.js` 标注，资讯由 `news/build/terms-runtime.js` 统一生成服务端和客户端标记，不手改生成物。改词库时同步更新 `index.html` 和 `news/build/build.mjs` 的 `terms.js` 版本号，重建后测试悬停、点击固定、触屏和 Escape。
 
 5. 首次或依赖变化运行 `npm ci --prefix news --no-audit --no-fund`，之后运行：
@@ -58,7 +58,13 @@ scripts/checkin.sh 2026-12-09 none       # 撤销 12-09
 
 连续打卡规则（在 `assets/app.js` 的 `streaks()`）：周日也算一天；漏掉的周日不断连续；今天还没打卡不算断。
 
-## 从计划页刷新 plan.json
+## 维护新主线
+
+课程源为 `data/infra/{foundations,vector,systems,capstone}.json`，按整数 `day` 关联原始日历；周日任务由 `assets/curriculum.js` 提供。更新字段后运行 `node scripts/verify-site.mjs` 与 `node scripts/verify-infra-browser.cjs http://127.0.0.1:8766/`。标准库示例应单独运行，禁止用真实个人数据构造公开课。扩展实验按 README 运行。
+
+复测使用 `school/infra-skills.mjs`；`school/skills.mjs` 是归档。两套 ID 不得复用。同步层保留全部 ID，按当前路线投影到复测、班主任、画像、周报中。笔记和暂缓各自隔离。登录与打卡沿用原有设置；量化保持独立。
+
+## 仅在明确要求修改后端归档时，从旧计划页刷新 plan.json
 
 计划页（Canvas `661d273d-7f90-44f4-adf4-84992546888b`）是内容来源。计划页改了以后：
 
@@ -90,7 +96,7 @@ python3 -m http.server 8765      # 然后打开 http://localhost:8765/
 grep -rniE "[0-9]{11}|@[a-z0-9.-]+\.[a-z]{2,}" . --exclude-dir=.git
 ```
 
-## 学习内容与动图
+## 旧版选修的学习内容与动图
 
 每天页面 `#day/N`（旧链接 `#today/N` 仍可用）选择任务后在右侧或下方显示对应讲解。数据和代码分开放：
 

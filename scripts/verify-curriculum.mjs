@@ -1,0 +1,56 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import '../assets/curriculum.js';
+import '../assets/infra.js';
+import { skills } from '../school/infra-skills.mjs';
+import { skills as archive } from '../school/skills.mjs';
+import { openJournal } from '../school/session.mjs';
+import { openMemory } from '../school/memory.mjs';
+import { union } from '../school/cloud.mjs';
+import { learningPath } from '../school/path.mjs';
+
+const read = path => JSON.parse(readFileSync(new URL(`../data/${path}.json`,import.meta.url)));
+const calendar = read('plan');
+const lessons = StudyCourse.parts.flatMap(name => read(`infra/${name}`));
+const {days} = StudyCourse.build(calendar,lessons);
+assert.equal(days.length,90);
+assert.equal(lessons.length,77);
+assert.equal(new Set(lessons.map(l=>l.title)).size,77);
+for (const d of days) {
+  assert.equal(d.date,calendar.days[d.n-1].date);
+  if (d.type==='sun') { assert.ok(d.sun && d.minutes===10);continue; }
+  for (const field of ['title','concept','lab','check','output','code','ask','answer']) assert.ok(d[field]?.trim(),`D${d.n} ${field}`);
+  assert.doesNotMatch(JSON.stringify(d),/goroutine|GMP 调度|Go 语言|AI-Inbox|Node\.js|后端八股|LeetCode/i);
+  assert.deepEqual(InfraCourse.tasks(d,days).map(item=>item[2]),[5,15,20,5]);
+  assert.ok(!d.algo && !d.bagu);
+}
+for(const skill of skills) assert.equal(days[skill.day-1].type,'study');
+assert.equal(days[22].date,'2026-12-30');
+assert.equal(days[22].mod,'意图转译');
+assert.equal(days[70].mod,'推理系统');
+const catalog=[...archive,...skills];
+const db=new Map();
+const device=()=>({getItem:k=>db.get(k)??null,setItem:(k,v)=>db.set(k,v),removeItem:k=>db.delete(k)});
+const open=chosen=>openJournal(device,catalog,chosen);
+const old={skillId:'go-channel',questionId:'channel-samples',date:'2026-12-29',correct:false};
+const now={skillId:'query-intent',questionId:'intent-repair-manuals',date:'2026-12-30',choice:1,correct:true};
+assert(open(archive).add(old));
+const j=open(skills);
+assert.deepEqual(j.attempts,[]);
+assert.equal(j.warning,'');
+assert.equal(learningPath({skills,attempts:j.attempts,today:now.date,dayNumber:23}).items[0].id,now.skillId);
+assert(!j.add(old));assert(j.add(now));
+assert.deepEqual(open(archive).attempts,[old]);
+assert.deepEqual(open(skills).attempts,[now]);
+assert.deepEqual(union([old],open(skills).records),[old,now]);
+assert(j.clear());assert.deepEqual(open(archive).records,[old]);
+db.set('studyplan.school.v1','{corrupt');
+assert.equal(open(skills).clear(),false);
+assert.equal(db.get('studyplan.school.v1'),'{corrupt');
+const oldNotes=openMemory(device,archive);
+assert(oldNotes.setNote('go-channel',{tag:'review',date:old.date,text:'old'}));
+const newNotes=openMemory(device,skills,false,'studyplan.school.infra.memory.v1');
+assert.deepEqual(newNotes.value.notes,{});
+assert(!newNotes.restore(oldNotes.dump()));assert(newNotes.clear());
+assert.deepEqual(openMemory(device,archive).value,oldNotes.value);
+console.log('OK main track: 77 labs, 13 reviews; history, quotas, sync and note isolation');

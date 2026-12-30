@@ -17,4 +17,4 @@ p.days.forEach((d, i) => {
     if (!d.bagu || !d.micro || !d.reviewText) fail("缺字段 " + d.n);
   } else if (!d.sun) fail("缺周日文案 " + d.n);
 });
-console.log("OK", p.days.length, "days;", p.days[0].date, p.days[0].wd, "→", p.days[89].date, p.days[89].wd, JSON.stringify(p.stats));
+console.log("OK shared calendar / backend archive", p.days.length, "days;", p.days[0].date, p.days[0].wd, "→", p.days[89].date, p.days[89].wd, JSON.stringify(p.stats));

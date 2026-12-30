@@ -1,7 +1,7 @@
 // Synthetic isolated browser only. Any external request (including GitHub) fails.
 const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
-const root = new URL('school/',process.argv[2] || 'http://127.0.0.1:8766/').href;
+const root = new URL('school/?track=backend',process.argv[2] || 'http://127.0.0.1:8766/').href;
 const memoryKey = 'studyplan.school.memory.v1';
 const journalKey = 'studyplan.school.v1';
 async function run(){
@@ -72,7 +72,7 @@ async function run(){
     page.once('dialog',d=>d.accept());await el('#import-memory').setInputFiles(file);
     await page.waitForFunction(k=>localStorage.getItem(k)!==null,memoryKey);
     assert.deepEqual(JSON.parse(await read(memoryKey)),JSON.parse(saved));
-    await page.goto(root+'?today=2027-01-07#coach');await el('#ask-text').waitFor();
+    await page.goto(root+'&today=2027-01-07#coach');await el('#ask-text').waitFor();
     assert.equal(await el('#note-text').inputValue(),'');
     await el('#note-text').fill('preview');await click('#save-note');
     assert.equal(await read(memoryKey),saved);assert.equal(await read(journalKey),answers);

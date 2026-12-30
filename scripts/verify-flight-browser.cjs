@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8766/').href;
-const fixed = '?today=2026-12-29';
+const fixed = '?today=2026-12-30';
 
 async function examine(browser, width, reducedMotion) {
   const page = await browser.newPage({viewport:{width,height:width>760?960:844},reducedMotion});

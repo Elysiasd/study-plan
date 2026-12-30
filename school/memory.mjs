@@ -45,7 +45,7 @@ function copyNote(input) {
   return { date, text, tag };
 }
 
-export function openMemory(getStorage, skills, preview = false) {
+export function openMemory(getStorage, skills, preview = false, key = KEY) {
   const ids = new Set(skills.map(skill => skill.id).filter(id => typeof id === 'string' &&
     id.trim() && id !== 'prototype' && !Object.hasOwn(Object.prototype, id)));
   // 为转义后的字符和缩进留出余量，在解析前限制导入大小。
@@ -77,7 +77,7 @@ export function openMemory(getStorage, skills, preview = false) {
   if (!preview) {
     try {
       storage = getStorage();
-      snapshot = storage.getItem(KEY);
+      snapshot = storage.getItem(key);
     } catch {
       storage = null;
       warning = TEMPORARY;
@@ -97,14 +97,14 @@ export function openMemory(getStorage, skills, preview = false) {
     if (storage) {
       // 比较原文而非重新序列化的对象；即使清除损坏记录也不能删除别处的新版本。
       try {
-        if (storage.getItem(KEY) !== snapshot) {
+        if (storage.getItem(key) !== snapshot) {
           conflict = true;
           warning = CONFLICT;
           return false;
         }
         const raw = clear ? null : JSON.stringify(next);
-        if (clear) storage.removeItem(KEY);
-        else storage.setItem(KEY, raw);
+        if (clear) storage.removeItem(key);
+        else storage.setItem(key, raw);
         snapshot = raw;
         damaged = false;
         warning = '';

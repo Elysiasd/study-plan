@@ -4,6 +4,8 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 import vm from "node:vm";
 import "./verify-plan.mjs";
+import "./verify-curriculum.mjs";
+import "./verify-infra-skills.mjs";
 import "../assets/terms.js";
 const terms = globalThis.StudyTerms;
 const matched = (text) => {
@@ -76,7 +78,8 @@ for (const d of days.filter((d) => d.type === "study")) {
   assert.ok(matched(d.bagu).length, `No term for day ${d.n}`);
   const lesson = LEARN.days[d.n],
     algo = LEARN.algos[d.algo.id];
-  if (cutoff && d.date <= cutoff)
+  // The archived backend series is frozen; only its existing lessons have animations.
+  if (cutoff && d.date <= cutoff && d.n <= 26)
     assert.ok(lesson?.bagu && lesson.micro && algo, "missing lesson " + d.n);
   for (const node of [...(lesson?.bagu.points || []), lesson?.micro, algo]) {
     for (const id of [node?.anim].flat().filter(Boolean))

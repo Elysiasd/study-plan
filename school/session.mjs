@@ -43,7 +43,11 @@ function firstPerSlot(records, exam) {
 }
 
 // Malformed or newer data must never be silently overwritten by an older page.
-export function openJournal(getStorage, skills) {
+export function openJournal(getStorage, skills, activeSkills = skills) {
+  // The archive and the sync protocol still recognize every original ID. Only
+  // the selected course supplies evidence to quotas, reports, and coaching.
+  const active = new Set(activeSkills.map(s => s.id));
+  const inCourse = a => active.has(a.skillId);
   let storage, snapshot, attempts = [], warning = '';
   try {
     storage = getStorage();
@@ -75,17 +79,22 @@ export function openJournal(getStorage, skills) {
 
   return {
     get records() { return attempts; },
-    get attempts() { return firstPerSlot(attempts, false); },
-    get assessments() { return firstPerSlot(attempts, true); },
+    get attempts() { return firstPerSlot(attempts.filter(inCourse), false); },
+    get assessments() { return firstPerSlot(attempts.filter(inCourse), true); },
     replace(records) {
       if (warning || !records.every(a => valid(a, skills))) return false;
       return save(records) && !warning;
     },
     get warning() { return warning; },
     add(a) {
-      if (!valid(a, skills) || attempts.some(prev => prev.skillId === a.skillId && prev.kind === a.kind && (a.kind || prev.date >= a.date))) return false;
+      if (!valid(a, skills) || !inCourse(a) || attempts.some(prev => prev.skillId === a.skillId && prev.kind === a.kind && (a.kind || prev.date >= a.date))) return false;
       return save([...attempts, a]);
     },
-    clear() { return save([], true); },
+    clear() {
+      // A damaged shared file cannot safely be partitioned by course.
+      if (warning && activeSkills !== skills) return false;
+      const kept = attempts.filter(a => !inCourse(a));
+      return save(kept, !kept.length);
+    },
   };
 }
