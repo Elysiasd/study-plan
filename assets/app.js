@@ -316,9 +316,14 @@
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>',
     code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
     terminal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>',
+    verify: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
     sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
   };
-  var TRAIL = '<svg class="trail" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M100 48 C158 53 205 4 300 32 S414 78 500 48 C582 17 634 24 700 32"/></svg>';
+  function learningTrail(count) {
+    var path = count === 5 ? 'M80 48 C133 48 187 32 240 32 S347 48 400 48 S507 32 560 32 S667 48 720 48'
+      : 'M100 48 C158 53 205 4 300 32 S414 78 500 48 C582 17 634 24 700 32';
+    return '<svg class="trail" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="' + path + '"/></svg>';
+  }
   var PLANE = `<svg class="plane" viewBox="0 0 76 64" aria-hidden="true" focusable="false">
     <path d="M5 23 71 5 46 58 32 37 23 49 22 32Z" fill="var(--plane-paper)"/>
     <path d="m5 23 66-18-49 27Z" fill="#93b8ff"/>
@@ -332,8 +337,8 @@
 
   function learningPath(items, active) {
     var single = items.length === 1;
-    var icons = single ? ['sun'] : ['review', 'book', 'code', 'terminal'];
-    var labels = single ? ['周日复盘'] : legacy ? ['复习', '面试八股', '算法', '项目与 AI'] : ['回想', '原理', '实验', '输出'];
+    var icons = single ? ['sun'] : legacy ? ['review', 'book', 'code', 'terminal'] : ['review', 'book', 'code', 'verify', 'terminal'];
+    var labels = single ? ['周日复盘'] : legacy ? ['复习', '面试八股', '算法', '项目与 AI'] : ['回想', '原理', '实验', '验收', '复盘'];
     var steps = items.map(function (task, i) {
       var minutes = task[2] + ' 分钟';
       var title = esc(labels[i] + ' · ' + task[1] + '，' + minutes);
@@ -341,7 +346,7 @@
         '<span class="disc">' + NODE_ICONS[icons[i]] + (i === active ? PLANE : '') + '</span>' +
         '<span class="label"><b>' + labels[i] + '</b><small>' + minutes + '</small></span></button></li>';
     });
-    return '<section class="path' + (single ? ' single' : '') + '" aria-label="今日学习路径">' + (single ? '' : TRAIL) + '<ol class="steps">' + steps.join('') + '</ol></section>';
+    return '<section class="path' + (single ? ' single' : '') + '" aria-label="今日学习路径">' + (single ? '' : learningTrail(items.length)) + '<ol class="steps">' + steps.join('') + '</ol></section>';
   }
 
   // Move the same SVG between real layout anchors. Interrupt a flight at its
@@ -440,7 +445,12 @@
 
   function detail(n, i) {
     var d = dayOf(n), item = tasks(n)[i], L = legacy ? lcontent(n) || {} : null, body = '';
-    if (!legacy) body = InfraCourse.detail(d,i,PLAN.days,esc,hiCode);
+    if (!legacy) {
+      body = InfraCourse.detail(d,i,PLAN.days,esc,hiCode);
+      if (i === 2 && [29,30,33,42,47].indexOf(d.n) >= 0) {
+        body += '<p>' + labLink('', '进阶：用四关实验检验过滤与召回率 →') + '</p>';
+      }
+    }
     else if (d.type === 'sun') body = sundayBody(n);
     else if (i === 0) body = '<p>先合上笔记，试着用自己的话讲一遍。再对照昨天的内容，找出一个没讲清楚的地方。</p>' + (n > 1 ? '<a class="btn sm" href="#day/' + (n - 1) + '">查看昨天的任务 ↗</a>' : '');
     else if (i === 1) body = L.bagu ? baguBody(L.bagu, seqOf(n)) : '<p>用一个例子解释原理，再说明适用场景和局限。详细讲解待补充。</p>';
@@ -457,6 +467,15 @@
     if (override) q.set('today',override);
     if (backend) q.set('track','backend');
     return q.size ? '?' + q : '';
+  }
+  function labLink(topic, text) {
+    var params = new URLSearchParams();
+    if (override) params.set('today',override);
+    if (topic) params.set('topic',topic);
+    return '<a href="school/challenge.html' + (params.size ? '?' + esc(params.toString()) : '') + '">' + text + '</a>';
+  }
+  function labEntry() {
+    return '<div class="school-entry">' + labLink('', '向量检索进阶实验 <span>四关验收 →</span>') + '</div>';
   }
   function schoolEntry(date) {
     if (!override) {
@@ -479,7 +498,7 @@
       '<button class="icon-btn" type="button" data-act="next" aria-label="后一天" title="后一天"' + (n >= MAX_DAY ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>';
     h += '<header class="day-head"><div class="chip-row"><span class="chip">第 ' + n + ' 天 · 周' + WD[wdIso(iso)] + '</span>' + (!isToday ? '<button class="btn sm" type="button" data-act="today">回到今天</button>' : '') + '</div><h1>' + esc(title) + '</h1><p class="lede">' + iso.slice(0,4) + ' 年 ' + md(iso) + (roundOf(n) > 1 ? ' · 第 ' + roundOf(n) + ' 轮' : '') + '</p></header>';
     h += '<div class="desk" data-n="' + n + '">' + learningPath(items, active) +
-      '<section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && n >= (legacy ? 21 : 23) ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
+      '<section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && !legacy && !sun ? labEntry() : '') + (isToday && n >= (legacy ? 21 : 23) ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
     h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">' + fig('连续打卡', streaks(t).cur) + fig('累计打卡', totals().total) + '</dl></div><section class="overview" aria-label="90 天总览">' + dayGrid({tint:true,head:'week',attr:'data-day',sel:n}) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (!isToday ? '<li><i class="sel"></i>正在查看</li>' : '') + '</ul><div class="overview-act"><span class="jump"><input id="jump" type="number" min="1" max="' + MAX_DAY + '" inputmode="numeric" placeholder="跳到第几天" aria-label="跳到第几天"><button class="btn sm" type="button" data-act="jump">跳转</button></span></div></section>';
     return h;
   }
@@ -562,6 +581,7 @@
     });
     if (!state.mod || (state.mod !== "all" && !by[state.mod])) state.mod = "all";
     var h = !legacy ? '<header class="page-head"><h1>实验目录</h1><p class="lede">' + idx + ' 个可运行的 Python 小实验。按主题查找，点标题打开课程；折叠项里是实验任务和验收标准。</p></header>' : '<header class="page-head"><h1>P0 八股</h1><p class="lede">只保留各模块最常考的 ' + PLAN.stats.p0 + " 个 P0 点，一天一个。点任意一条打开当天任务。</p></header>";
+    h += '<p class="note">' + labLink('basics','基础实验 · 计网、操作系统、数据库等 →') + (legacy ? '' : '　' + labLink('', '向量检索进阶实验 →')) + '</p>';
     h += '<div class="filters" role="group" aria-label="按模块筛选"><button type="button" data-mod="all" aria-pressed="' + (state.mod === "all") + '"' + (state.mod === "all" ? ' class="on"' : "") + ">全部<span>" + idx + "</span></button>" + groups.map(function (g) {
       return '<button type="button" data-mod="' + esc(g) + '" aria-pressed="' + (state.mod === g) + '"' + (state.mod === g ? ' class="on"' : "") + ">" + esc(g) + "<span>" + by[g].length + "</span></button>";
     }).join("") + "</div>";
@@ -673,7 +693,7 @@
     return h + "</section>";
   }
   function baguBody(B, key) {
-    var h = '<div class="lone">' + B.one + "</div>" + codeMod(key);
+    var h = '<p>' + labLink(key, '先做本节四关实验 →') + '</p><div class="lone">' + B.one + "</div>" + codeMod(key);
     B.points.forEach(function (pt, i) {
       h += '<div class="kp"><h4><span class="kn">' + (i + 1) + "</span>" + esc(pt.h) + "</h4><ul>" + pt.li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + animHtml(pt.anim) + "</div>";
     });
@@ -780,6 +800,15 @@
       state.quantGloss = quantGloss;
       state.news = state.view === "news" && m[1] && /^(daily|weekly)-\d{4}-\d{2}-\d{2}$/.test(m[1]) ? m[1] : null;
       render(); window.scrollTo({top:0,behavior:"instant"});
+      // A lab return only moves focus. Never infer or write a check-in from the URL.
+      if (m[0] === 'today' && m[1] === 'punch' && m[2] === todayIso() && !override) {
+        var panel = $app.querySelector('.punch');
+        if (panel) {
+          panel.tabIndex = -1;
+          panel.focus({preventScroll:true});
+          panel.scrollIntoView({block:'center',behavior:'instant'});
+        }
+      }
     };
     if (booted && !reducedMotion() && document.startViewTransition) {
       try {

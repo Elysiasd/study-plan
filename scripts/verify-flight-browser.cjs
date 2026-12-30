@@ -15,7 +15,7 @@ async function examine(browser, width, reducedMotion) {
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.evaluate(() => document.getAnimations().filter(a => a.effect.getTiming().iterations === Infinity).length), 0);
   assert(await loc('.lcard h2').evaluate(x => x.getBoundingClientRect().bottom < innerHeight));
-  assert.deepEqual(await loc('.node small').allTextContents(), ['5 分钟','15 分钟','20 分钟','5 分钟']);
+  assert.deepEqual(await loc('.node small').allTextContents(), ['5 分钟','10 分钟','20 分钟','5 分钟','5 分钟']);
   // Inspect the animation on click, not after a remote browser round trip.
   const started = await loc('.node[data-step="2"]').evaluate(button => {
     button.click();
@@ -25,7 +25,7 @@ async function examine(browser, width, reducedMotion) {
   await page.waitForFunction(y => Math.abs(document.querySelector('#reading').getBoundingClientRect().top-y) < 3, width>760 ? 96 : 152);
   assert.equal(await loc('.node[aria-pressed=true]').getAttribute('data-step'),'2');
   await page.evaluate(() => {
-    for (const i of [0,1,3,2,1]) document.querySelector(`.step[data-step="${i}"]`).click();
+    for (const i of [0,1,3,4,2,1]) document.querySelector(`.step[data-step="${i}"]`).click();
   });
   await loc('.plane').evaluate(e => Promise.all(e.getAnimations().map(a => a.finished)));
   assert.equal(await loc('.node[aria-pressed=true]').getAttribute('data-step'),'1');

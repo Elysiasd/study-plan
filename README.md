@@ -2,7 +2,7 @@
 
 [今天](https://elysiasd.github.io/study-plan/#today) · [路线](https://elysiasd.github.io/study-plan/#seq) · [实验目录](https://elysiasd.github.io/study-plan/#p0) · [复测](https://elysiasd.github.io/study-plan/school/)
 
-从第 23 天（2026-12-30）直接开始，无需回补前 22 天。每个学习日 45 分钟：5 分钟闭卷回想、15 分钟读原理、20 分钟运行实验、5 分钟留下图表或口述。周日只复盘 10 分钟。打卡沿用日期，不能据此判断新课是否学过。
+从第 23 天（2026-12-30）直接开始，无需回补前 22 天。每个学习日 45 分钟：5 分钟闭卷回想、10 分钟读原理、20 分钟运行实验、5 分钟独立验收、5 分钟复盘并留下证据。周日只复盘 10 分钟。打卡沿用日期，不能据此判断新课是否学过。
 
 | 天数 | 主线 | 要留下的证据 |
 |---|---|---|
@@ -14,6 +14,13 @@
 77 个必修示例都只需 Python 3 标准库；硬件建模示例不等于 GPU 实测。另有 [Milvus Lite 实验](labs/filtered_search.py)：在项目根目录执行 `uv run --python 3.12 labs/filtered_search.py`，验证合格集合与 Top-K 截断顺序。脚本使用虚构数据和临时库。
 
 [旧版后端与算法](https://elysiasd.github.io/study-plan/?track=backend#seq) 与 [旧版答题记录](https://elysiasd.github.io/study-plan/school/?track=backend#profile) 在页脚按需进入。它们不参与主线排程。量化入门仍是独立选修。
+
+## 四关实验
+
+- [向量检索](school/challenge.html)：按距离建立过滤真值，计算 Recall@3；权衡 P95 与召回率；构造两倍候选仍漏召回的反例；推导最坏候选数和传输量。压测数据是模拟值。
+- [基础实验目录](school/challenge.html?topic=basics)：按原课表编号连接已经有讲解的 23 课（计网、操作系统、数据库、Redis、Go、Python）。每课依次还原事件、判断故障、重算条件、独立验收并复盘。可从原课进入，也能回看原课。不会调整主线课表或消耗技能复测题额。
+- 按北京时间与主题生成、分开续做。首答与订正分别统计，复盘文字不自动打分。四关通过后可导出 Markdown，或跳回「今日学习」手动确认打卡等级。打开页面、提交或导出均不会打卡。`?today=YYYY-MM-DD` 仅预览。
+- 四关实验的草稿、复盘与提交记录仅在本浏览器 `studyplan.lab.v1.<主题>.<北京日期>`，跨日不补签。保存失败时先导出。它们不属于技能复测的私库同步、备份或清除范围，清除网站数据会丢失。请勿填写敏感信息。
 
 ## 飞行手记
 

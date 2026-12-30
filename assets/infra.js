@@ -22,8 +22,8 @@
     };
   }
   function tasks(d,days) {
-    return [['闭卷回想',review(d,days).title,5], [d.mod,d.title,15],
-      ['动手实验','改一个条件，检查结果',20], ['研究记录','留下今天的证据',5]];
+    return [['闭卷回想',review(d,days).title,5], [d.mod,d.title,10],
+      ['动手实验','改一个条件，检查结果',20], ['独立验收',d.ask,5], ['研究记录','留下今天的证据',5]];
   }
   const photos = [['A',2024,'海湾',80,95],['B',2023,'海湾',99,99],['C',2024,'山谷',95,90],['D',2024,'海湾',85,60],['E',2024,'海湾',70,75]];
   function simulator(day) {
@@ -90,12 +90,13 @@
     const example = `<figure class="code-card"><figcaption class="code-head"><b>最小实验</b><span class="code-lang">Python 3</span></figcaption><pre tabindex="0" aria-label="Python 示例"><code>${hiCode(d.code,'py')}</code></pre></figure>`;
     if (i===1) {
       const ref = d.n===33 ? ['Milvus Lite · 本地向量数据库入门','https://milvus.io/docs/milvus_lite.md'] : references[d.mod];
-      return `<p class="lone">${esc(d.concept)}</p>` + simulator(d.n) + example + reveal(d.ask,d.answer) +
+      return `<p class="lone">${esc(d.concept)}</p>` + simulator(d.n) + example +
         (ref ? `<a class="infra-ref" target="_blank" rel="noopener" href="${ref[1]}">${ref[0]} ↗</a>` : '');
     }
     if (i===2) return `<p>${esc(d.lab)}</p>` + simulator(d.n) + example +
       '<p class="note">复制到本机 Python 3 运行，只需标准库。先预测输出，再改一个变量重跑。</p>' + reveal('核对实验结果与适用边界',d.check) + extension(d);
-    return `<p class="lone">${esc(d.output)}</p><p>按「问题 → 对照 → 结果 → 局限」写四行。模拟值和实测值分列，没测过的不要填。</p>`+reveal('答辩追问：'+d.ask,d.answer);
+    if (i===3) return '<p>关掉示例，用新输入推导一次。说清适用条件，并举一个会改变结论的反例。</p>'+reveal('答完再核对',d.answer);
+    return `<p class="lone">${esc(d.output)}</p><p>按「问题 → 对照 → 结果 → 局限」写四行。模拟值和实测值分列，没测过的不要填。复盘后再到下方确认打卡。</p>`;
   }
   root.InfraCourse={tasks,detail,road,mount};
 })(globalThis);

@@ -37,7 +37,7 @@ async function run(){
         const ready=new Promise(resolve=>window.addEventListener('hashchange',()=>requestAnimationFrame(()=>resolve()),{once:true}));
         location.hash='#day/'+i;await ready;
         if(document.documentElement.scrollWidth>innerWidth || !document.querySelector(`.desk[data-n="${i}"]`) ||
-          (document.querySelectorAll('.node').length===4 && !document.querySelector('pre code'))) bad.push(i);
+          (document.querySelectorAll('.node').length!==1 && (document.querySelectorAll('.node').length!==5 || !document.querySelector('pre code')))) bad.push(i);
       }return bad;
     });
     assert.deepEqual(issues,[]);

@@ -21,7 +21,7 @@ for (const d of days) {
   if (d.type==='sun') { assert.ok(d.sun && d.minutes===10);continue; }
   for (const field of ['title','concept','lab','check','output','code','ask','answer']) assert.ok(d[field]?.trim(),`D${d.n} ${field}`);
   assert.doesNotMatch(JSON.stringify(d),/goroutine|GMP 调度|Go 语言|AI-Inbox|Node\.js|后端八股|LeetCode/i);
-  assert.deepEqual(InfraCourse.tasks(d,days).map(item=>item[2]),[5,15,20,5]);
+  assert.deepEqual(InfraCourse.tasks(d,days).map(item=>item[2]),[5,10,20,5,5]);
   assert.ok(!d.algo && !d.bagu);
 }
 for(const skill of skills) assert.equal(days[skill.day-1].type,'study');

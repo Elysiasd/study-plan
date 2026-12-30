@@ -276,6 +276,9 @@ async function start() {
     $('exam-note').textContent = '日期预览不开放独立验收题。';
     $('privacy').textContent = '日期预览：不读取或保存个人记录。';
   }
+  $('basics-link').href = 'challenge.html?topic=basics' + (preview ? '&today='+today : '');
+  $('challenge-link').hidden = legacy;
+  $('challenge-link').href = 'challenge.html'+query(false);
   $('track-switch').href = './'+query(!legacy)+'#study';
   $('track-switch').textContent = legacy ? '回到 AI Infra 主线 →' : '旧版后端复测与记录 →';
   $('track-label').textContent = legacy ? '后端选修 · 旧版' : '向量数据库与 AI Infra';

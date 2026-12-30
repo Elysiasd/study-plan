@@ -17,6 +17,8 @@ GitHub Pages 从 `main` 根目录发布。主站是静态文件，资讯有构�
 ```bash
 npm run build --prefix news
 node scripts/verify-site.mjs "$(TZ=Asia/Shanghai date +%F)"
+node scripts/verify-challenge.mjs        # 23 门基础实验 + 向量检索，90 个日期
+# 本地服务器与 Playwright 就绪后：node scripts/verify-challenge-browser.cjs http://127.0.0.1:8765/
 node scripts/verify-checkin-sync.mjs     # 改动 assets/checkin-sync.js 或 app.js 的同步逻辑时
 git diff --check
 ```

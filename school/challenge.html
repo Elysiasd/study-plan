@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>今日实验 · 过滤与 Top-K · 飞行手记</title>
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="icon" href="../assets/mark.svg" />
+    <link rel="stylesheet" href="challenge.css?v=1" />
+    <script type="module" src="challenge.mjs?v=1"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="course">
+          <a class="brand" href="../#today"
+            ><svg viewBox="0 0 32 28" aria-hidden="true">
+              <path d="M1 10 31 1 20 26 12 16 9 22 8 14Z" fill="#e0e3f6" />
+              <path d="M8 14 31 1 11 16 9 22Z" fill="#686a94" />
+              <path d="M11 16 31 1 20 26Z" fill="#acaedf" /></svg
+            ><span id="brand-text">飞行手记</span></a
+          ><span class="sep">/</span><span id="subject">向量检索</span><span class="sep part">/</span
+          ><a class="part" href="./#study">AI 学校</a>
+        </div>
+
+        <span id="stamp" class="trackState">四关实验</span>
+      </header>
+      <p id="warn" role="alert"></p>
+      <div class="head">
+        <div>
+          <h1 tabindex="-1"></h1>
+          <p class="lead"></p>
+        </div>
+        <div class="progress"></div>
+      </div>
+      <section id="mission">
+        <noscript>互动实验需要启用 JavaScript。</noscript>
+        <form hidden id="answer" autocomplete="off" novalidate>
+          <section id="map">
+            <figure class="stage" aria-label="选择三个点"><svg id="plot" aria-hidden="true"></svg></figure>
+            <div class="entry">
+              <div class="tools">
+                <span>● 公开</span><span>◇ 受限</span><button type="button" id="view">换成俯视图</button>
+              </div>
+              <output class="sequence" aria-label="已选文档"></output>
+            </div>
+          </section>
+          <section id="panel" class="lesson"></section>
+          <div class="actions">
+            <button id="undo" type="button" class="control">撤回上一个</button
+            ><button class="primary" id="submit">提交排序</button>
+          </div>
+          <p id="message" role="status"></p>
+        </form>
+      </section>
+      <section id="report" hidden>
+        <div class="lesson">
+          <div class="receipt" id="evidence"></div>
+          <h2>实验结论</h2>
+          <p id="note"></p>
+          <div class="actions" id="links">
+            <a class="primary" id="check" hidden>去今日学习确认打卡 →</a
+            ><button id="export" class="link">导出实验记录</button>
+          </div>
+          <p id="store" class="quiet" role="status"></p>
+        </div>
+      </section>
+      <p class="source"><a id="source" hidden>回看原课讲解与图解 →</a></p>
+    </main>
+  </body>
+</html>
