@@ -66,19 +66,19 @@ async function view() {
   }
 }
 
-// 左侧图标栏的选中底块跟随当前页滑动。
-function syncRail() {
+// 侧栏的当前位置标记跟随当前页滑动。
+function syncRail(immediate) {
   const nav = document.querySelector('.school-nav');
   const ind = nav?.querySelector('.rail-ind'), on = nav?.querySelector('a[aria-current="page"]');
   if (!ind || !on) return;
-  const first = !nav.classList.contains('rail-ready');
-  if (first) ind.style.transition = 'none';
+  const snap = immediate || !nav.classList.contains('rail-ready');
+  if (snap) ind.style.transition = 'none';
   ind.style.width = on.offsetWidth + 'px';
   ind.style.height = on.offsetHeight + 'px';
   ind.style.transform = `translate(${on.offsetLeft}px,${on.offsetTop}px)`;
-  if (first) { void ind.offsetWidth; ind.style.transition = ''; nav.classList.add('rail-ready'); }
+  if (snap) { void ind.offsetWidth; ind.style.transition = ''; nav.classList.add('rail-ready'); }
 }
-window.addEventListener('resize', syncRail);
+window.addEventListener('resize', () => syncRail(true));
 
 const deferKey = 'studyplan.school.defer.v1';
 let deferWarning = '';
@@ -118,7 +118,6 @@ function planToday() {
   return dailyPlan(skills, journal.attempts, today, day, deferred, journal.assessments);
 }
 
-let lastDone = null;
 function progress(active, currentId) {
   const {done, limit, overflow, postponed, items} = planToday();
   $('daily').textContent = `今日已做 ${done} 题 · 上限 ${limit} 题` + (overflow ? ` · 另有 ${overflow} 题顺延` : '');
@@ -128,12 +127,7 @@ function progress(active, currentId) {
     const wrap = bar.parentElement;
     wrap.setAttribute('aria-valuemax', limit);
     wrap.setAttribute('aria-valuenow', Math.min(done, limit));
-    if (lastDone !== null && done > lastDone) {
-      wrap.classList.remove('bump'); void wrap.offsetWidth; wrap.classList.add('bump');
-      clearTimeout(wrap._bumpT); wrap._bumpT = setTimeout(() => wrap.classList.remove('bump'), 600);
-    }
   }
-  lastDone = done;
   $('restore').hidden = !postponed.length || done >= limit;
   $('restore').textContent = `恢复暂缓（${postponed.length}）`;
   if (!preview) renderExam(skills, journal, today, day, done < limit, record => {

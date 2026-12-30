@@ -308,29 +308,67 @@
     return '<section class="sheet punch" aria-label="今天的打卡"><div class="punch-row"><p class="punch-state">' + status + '</p><div class="btn-row">' + btns + '</div></div><p class="note">' + note + "</p></section>";
   }
 
-  /* V2 专注流：4 个圆形节点沿路径排开，点节点切换下方讲解 */
+  /* 飞行手记：书签只表示阅读位置，不能据此推断已完成。 */
   var NODE_ICONS = {
     review: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>',
     code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>',
     terminal: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 17 6-6-6-6M12 19h8"/></svg>',
-    sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>',
-    check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>'
+    sun: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>'
   };
-  var NODE_POS = [[50, 40], [74, 170], [50, 300], [26, 430]];
-  var TRAIL = '<svg class="trail" viewBox="0 0 440 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M220 82 C 300 92, 336 140, 326 212 S 280 282, 220 342 S 150 404, 116 470"/></svg>';
+  var TRAIL = '<svg class="trail" viewBox="0 0 800 80" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M100 48 C158 53 205 4 300 32 S414 78 500 48 C582 17 634 24 700 32"/></svg>';
+  var PLANE = `<svg class="plane" viewBox="0 0 76 64" aria-hidden="true" focusable="false">
+    <path d="M5 23 71 5 46 58 32 37 23 49 22 32Z" fill="var(--plane-paper)"/>
+    <path d="m5 23 66-18-49 27Z" fill="#93b8ff"/>
+    <path d="M22 32 71 5 26 35l-3 14Z" fill="#3151c5"/>
+    <path d="m23 49 3-14 7 3Z" fill="#1c348f"/>
+    <path d="M26 35 71 5 46 58Z" fill="#5276ef"/>
+    <path d="M5 23 71 5 46 58 30 40l-7 9-1-17Z M22 32 71 5 26 35l4 5 M26 35l-3 14" fill="none" stroke="var(--plane-edge)" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="m43 30 14-12" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
   function lead(s) { return String(s).split(/[：:，,；;（(]/)[0].trim(); }
-  function nodeIcon(n, i) { return dayOf(n).type === "sun" ? "sun" : ["review", "book", "code", "terminal"][i]; }
-  function nodeLabel(n, i) {
-    var d = dayOf(n);
-    if (d.type === "sun") return "周日复盘";
-    if (i === 0) {
-      var t = reviewText(n).replace(/^复习昨天[^：]*：(?:回顾：)?/, "").replace(/ · .*$/, "");
-      return "复习 · " + (lead(t) || "昨天");
-    }
-    if (i === 1) return "面试八股 · " + (lead(d.bagu) || d.mod);
-    if (i === 2) return "算法 · " + d.algo.id + " " + d.algo.title;
-    return "项目与 AI";
+
+  function learningPath(items, active) {
+    var single = items.length === 1;
+    var icons = single ? ['sun'] : ['review', 'book', 'code', 'terminal'];
+    var labels = single ? ['周日复盘'] : ['复习', '面试八股', '算法', '项目与 AI'];
+    var steps = items.map(function (task, i) {
+      var minutes = task[2] + ' 分钟';
+      var title = esc(labels[i] + ' · ' + task[1] + '，' + minutes);
+      return '<li><button class="step node" type="button" data-step="' + i + '" aria-controls="reading" aria-pressed="' + (i === active) + '" title="' + title + '" aria-label="' + title + '">' +
+        '<span class="disc">' + NODE_ICONS[icons[i]] + (i === active ? PLANE : '') + '</span>' +
+        '<span class="label"><b>' + labels[i] + '</b><small>' + minutes + '</small></span></button></li>';
+    });
+    return '<section class="path' + (single ? ' single' : '') + '" aria-label="今日学习路径">' + (single ? '' : TRAIL) + '<ol class="steps">' + steps.join('') + '</ol></section>';
+  }
+
+  // Move the same SVG between real layout anchors. Interrupt a flight at its
+  // current screen position, including on a rapid reversal or resize.
+  var flight;
+  function cancelFlight() {
+    if (flight) flight.cancel();
+    flight = null;
+  }
+  if (window.matchMedia) matchMedia('(prefers-reduced-motion: reduce)').addEventListener?.('change', cancelFlight);
+  function moveBookmark(path, index) {
+    var steps = path.querySelectorAll('.node');
+    var plane = path.querySelector('.plane');
+    var target = steps[index].querySelector('.disc');
+    if (plane.parentElement === target) return;
+    var from = plane.getBoundingClientRect();
+    cancelFlight();
+    steps.forEach(function (step, i) { step.setAttribute('aria-pressed', String(i === index)); });
+    target.appendChild(plane);
+    if (reducedMotion() || !plane.animate || !from.width) return;
+    var to = plane.getBoundingClientRect();
+    var x = from.left - to.left, y = from.top - to.top;
+    var direction = Math.sign(-x);
+    flight = plane.animate([
+      { transform: `translate(${x}px,${y}px) rotate(${-7*direction}deg)` },
+      { transform: `translate(${x*.45}px,-22px) rotate(${8*direction}deg)`, offset:.53 },
+      { transform: 'translate(0,1px) rotate(2deg)', offset:.87 },
+      { transform: 'none' }
+    ], {duration:Math.min(360,240+Math.abs(x)*.22),easing:'cubic-bezier(.25,.68,.34,1)'});
   }
 
   function tasks(n) {
@@ -424,15 +462,12 @@
     var title = isToday ? (sun ? "今天复盘这一周" : "今天学 " + topic) : "第 " + n + " 天 · " + topic;
     var pct = Math.round((active + 1) / items.length * 100);
     var h = '<div class="topbar"><button class="icon-btn" type="button" data-act="prev" aria-label="前一天" title="前一天"' + (n <= 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>' +
-      '<div class="progress" role="progressbar" aria-label="今日进度" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + (active + 1) + '"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="progress" role="progressbar" aria-label="当前学习位置" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + (active + 1) + '"><i style="width:' + pct + '%"></i></div>' +
       '<span class="count">' + (active + 1) + " / " + items.length + '</span>' +
       '<button class="icon-btn" type="button" data-act="next" aria-label="后一天" title="后一天"' + (n >= MAX_DAY ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>';
     h += '<header class="day-head"><div class="chip-row"><span class="chip">第 ' + n + ' 天 · 周' + WD[wdIso(iso)] + '</span>' + (!isToday ? '<button class="btn sm" type="button" data-act="today">回到今天</button>' : '') + '</div><h1>' + esc(title) + '</h1><p class="lede">' + iso.slice(0,4) + ' 年 ' + md(iso) + (roundOf(n) > 1 ? ' · 第 ' + roundOf(n) + ' 轮' : '') + '</p></header>';
-    h += '<div class="desk" data-n="' + n + '"><section class="path' + (items.length === 1 ? ' single' : '') + '" aria-label="今日学习路径">' + (items.length > 1 ? TRAIL : '') + '<ol class="steps">' + items.map(function (x, i) {
-      var cls = i < active ? " done" : i === active ? " now" : " todo";
-      var icon = NODE_ICONS[i < active ? "check" : nodeIcon(n, i)];
-      return '<li><button class="step node' + cls + ' enter" type="button" data-step="' + i + '" aria-controls="reading" aria-pressed="' + (active === i) + '" style="--x:' + NODE_POS[i][0] + '%;--y:' + NODE_POS[i][1] + 'px;--i:' + i + '"><span class="bubble" aria-hidden="true"' + (i === active ? '' : ' hidden') + '>现在学</span><span class="disc">' + icon + '</span><span class="label">' + esc(nodeLabel(n, i)) + '</span></button></li>';
-    }).join('') + '</ol></section><section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && n >= 21 ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
+    h += '<div class="desk" data-n="' + n + '">' + learningPath(items, active) +
+      '<section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && n >= 21 ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
     h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">' + fig('连续打卡', streaks(t).cur) + fig('累计打卡', totals().total) + '</dl></div><section class="overview" aria-label="90 天总览">' + dayGrid({tint:true,head:'week',attr:'data-day',sel:n}) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (!isToday ? '<li><i class="sel"></i>正在查看</li>' : '') + '</ul><div class="overview-act"><span class="jump"><input id="jump" type="number" min="1" max="' + MAX_DAY + '" inputmode="numeric" placeholder="跳到第几天" aria-label="跳到第几天"><button class="btn sm" type="button" data-act="jump">跳转</button></span></div></section>';
     return h;
   }
@@ -454,27 +489,10 @@
     var reader = document.getElementById('reading');
     var desk = reader.closest('.desk');
     var n = +desk.dataset.n;
-    var fresh = [];
+    var path = desk.querySelector('.path');
     state.step = index;
-    var nodes = desk.querySelectorAll('.step');
-    nodes.forEach(function(b){
-      var i = +b.dataset.step, on = i === index, was = b.classList.contains('now');
-      b.setAttribute('aria-pressed', on);
-      b.classList.toggle('now', on);
-      b.classList.toggle('done', i < index);
-      b.classList.toggle('todo', i > index);
-      var disc = b.querySelector('.disc');
-      if (disc) disc.innerHTML = NODE_ICONS[i < index ? 'check' : nodeIcon(n, i)];
-      if (on && !was && disc) fresh.push(disc);
-      var bubble = b.querySelector('.bubble');
-      if (bubble) bubble.hidden = !on;
-    });
-    fresh.forEach(function (disc) {
-      disc.classList.remove('bump'); void disc.offsetWidth; disc.classList.add('bump');
-      clearTimeout(disc._bumpT);
-      disc._bumpT = setTimeout(function () { disc.classList.remove('bump'); }, 480);
-    });
-    updatePathProgress(index, nodes.length);
+    moveBookmark(path, index);
+    updatePathProgress(index, path.querySelectorAll('.step').length);
     reader.innerHTML = detail(n,index);
     mountReading();
     reader.scrollTop = 0;
@@ -688,6 +706,7 @@
   };
   function render() {
     if (!PLAN) return;
+    cancelFlight();
     $app.dataset.view = state.view;
     $app.innerHTML = VIEWS[state.view]();
     if (state.view === "quant" && window.QuantCourse) QuantCourse.mount($app);
@@ -711,20 +730,20 @@
     var h = view === "today" && state.day != null ? "#day/" + state.day : "#" + view;
     if (location.hash !== h) location.hash = h; else render();
   }
-  // 左侧图标栏的选中底块：跟随当前页滑动，而不是直接换背景色。
-  function syncRail() {
+  // 当前位置随页面滑动。
+  function syncRail(immediate) {
     var nav = document.getElementById("tabs");
     if (!nav) return;
     var ind = nav.querySelector(".rail-ind"), on = nav.querySelector("a.on");
     if (!ind || !on) return;
-    var first = !nav.classList.contains("rail-ready");
-    if (first) ind.style.transition = "none";
+    var snap = immediate || !nav.classList.contains("rail-ready");
+    if (snap) ind.style.transition = "none";
     ind.style.width = on.offsetWidth + "px";
     ind.style.height = on.offsetHeight + "px";
     ind.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
-    if (first) { void ind.offsetWidth; ind.style.transition = ""; nav.classList.add("rail-ready"); }
+    if (snap) { void ind.offsetWidth; ind.style.transition = ""; nav.classList.add("rail-ready"); }
   }
-  window.addEventListener("resize", syncRail);
+  window.addEventListener("resize", function () { syncRail(true); });
   var booted = false;
   function route() {
     var apply = function () {

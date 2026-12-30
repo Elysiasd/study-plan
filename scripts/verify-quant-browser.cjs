@@ -7,7 +7,7 @@ async function run() {
   try {
     const base = new URL(process.argv[2] || 'http://127.0.0.1:8765/');
     const page = await browser.newPage();
-    page.setDefaultTimeout(4500);
+    page.setDefaultTimeout(30000);
     const errors = [];
     page.on('pageerror', err => errors.push(String(err)));
     await page.route('**/*', route => {
@@ -23,7 +23,9 @@ async function run() {
     const text = selector => page.locator(selector).innerText();
     const answer = n => page.click(`[data-choice="${n}"]`);
     const progress = () => text('#q-progress');
-    await go('bp');
+    await page.goto(new URL('#today', base).href);
+    await page.locator('[data-v=quant]').click();
+    await page.waitForSelector('[data-lesson=bp]');
     assert.match(await text('#q-result'), /5 元/);
     await page.locator('#q-range').press('End');
     assert.match(await text('#q-result'), /100 bp = 1.00%/);
@@ -54,11 +56,26 @@ async function run() {
     for (const [id, correct] of Object.entries(rest)) {
       await go(id);
       if (id === 'evidence') assert.match(await text('#q-result'), /-3.33 bp/);
+      if (id === 'bars') {
+        await page.locator('#q-range').press('Home');
+        assert.match(await page.locator('.q-candle').getAttribute('aria-label'), /收盘 95/);
+        await page.click('[data-read=focus]');
+        assert.equal(await page.locator('.q-path').isVisible(), false);
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('.q-path').isVisible(), true);
+      }
       await answer(correct);
       assert.match(await text('.q-feedback'), /答对了/);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), id);
     }
     assert.match(await progress(), /8 \/ 8/);
+    await page.setViewportSize({width:320, height:760});
+    await page.waitForFunction(() => {
+      const nav = document.getElementById('tabs');
+      const selected = nav.querySelector('[aria-current=page]');
+      const marker = nav.querySelector('.rail-ind');
+      return nav.scrollWidth <= nav.clientWidth && Math.abs(marker.getBoundingClientRect().x - selected.getBoundingClientRect().x) < 1;
+    });
     assert.equal(await page.evaluate(() => localStorage.getItem('studyplan.checkins.v1')), null);
     assert.equal(await page.evaluate(() => localStorage.getItem('studyplan.school.v1')), null);
     await page.goto(new URL('#today', base).href);

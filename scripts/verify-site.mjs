@@ -27,6 +27,8 @@ assert.deepEqual(matched("量化入门、量化、5 bp、CVD、K 线"), ["量化
 assert.deepEqual(matched("随 k 线性增长、防止损害"), []);
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const read = (file) => fs.readFileSync(file, "utf8");
+const termsSrc = read('index.html').match(/assets\/terms\.js\?v=[\w.-]+/)?.[0];
+assert.ok(termsSrc && read('news/build/build.mjs').includes(termsSrc), '词库版本与资讯模板不一致');
 const { editions } = JSON.parse(read("data/news.json"));
 const { days } = JSON.parse(read("data/plan.json"));
 const cutoff = process.argv[2]; // optional Beijing date, require coverage through that day
@@ -36,7 +38,7 @@ for (const e of editions) {
   const html = read(e.href);
   assert.ok(html.includes(`../assets/js/${e.id}.js`), e.id);
   assert.ok(
-    html.includes("assets/lookup.js") && html.includes("assets/terms.js"),
+    html.includes("assets/lookup.js") && html.includes(termsSrc + '"'),
     e.id,
   );
   if (e.learn)
