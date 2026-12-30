@@ -2,6 +2,10 @@
 // Shared by the static app, the news renderer and its server-side build.
 (function () {
   const sources = {
+  "quantbars": "https://github.com/binance/binance-public-data",
+  "quantbias": "https://www.freqtrade.io/en/stable/lookahead-analysis/",
+  "quantcenter": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda351.htm",
+  "quantci": "https://www.itl.nist.gov/div898/handbook/eda/section3/eda352.htm",
   "umberfinch": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
   "pipc": "https://en.yna.co.kr/view/AEN20261228006200315",
   "megaspeed": "https://www.channelnewsasia.com/singapore/nvidia-megaspeed-charged-alleged-criminal-proceeds-6738441",
@@ -562,6 +566,34 @@
       ["SGLang", "结构化大模型程序与推理系统", "为多次模型调用、并发执行和前缀复用等提供程序接口与推理运行时。", "多个分支共用长提示时，可以复用一部分前缀状态，而不必每个分支全部重算。", "radix"],
       ["PyTorch", "张量计算与深度学习框架", "提供张量运算、自动求导和神经网络模块，可以在 CPU 和 GPU 等设备上执行计算。", "训练时先算出损失，再调用反向传播得到各个参数的梯度。", "-"],
     ],
+    "量化入门": [
+      ["量化研究,量化入门,量化交易", "Quantitative finance", "把市场问题写成能用数据检查的规则，比较结果和误差。这里的量化不是把模型权重改成低精度。", "先定义什么叫价格创新低，再比较两组事件随后一小时的平均收益。", "-"],
+      ["基点,bp,bps", "Basis point", "一个百分点的百分之一。把基点数除以 10,000，才是能直接相乘的小数。", "5 bp = 0.05% = 0.0005。1 万元的 5 bp 是 5 元。", "-"],
+      ["百分点", "Percentage point", "两个百分数直接相减得到的差，用来描述比例变化。", "正确率从 50% 到 51%，增加 1 个百分点，相对提高 2%。", "-"],
+      ["收益率", "Rate of return", "一段时间赚或亏的钱除以起始金额。比较之前要对齐时间跨度和费用口径。", "100 元变成 102 元，未扣费收益率为 2%，也就是 200 bp。", "-"],
+      ["毛收益", "Gross return", "还没减掉交易成本的收益。看单位，可能是金额也可能是比例。", "价格从 100 到 100.08，毛收益率是 8 bp。", "-"],
+      ["净收益", "Net return", "从毛收益里扣除已计入的成本后剩下的结果。", "毛赚 8 元，买卖共花 10 元，净亏 2 元。", "-"],
+      ["单边成本", "One-way cost", "买入一次或卖出一次的成本。按成交额计费时，两次的基数未必相同。", "买入额 10,000 元、卖出额 10,100 元，单边 5 bp，合计 10.05 元。", "-"],
+      ["滑点", "Slippage", "实际成交价与预期成交价的偏差，方向可能有利也可能不利。", "本想按 100 元买入，实际成交价 100.02 元，多付 2 bp。", "-"],
+      ["点差,买卖价差", "Bid–ask spread", "同一时刻最低卖价与最高买价的差，不是平台手续费。", "最高买价 99.99，最低卖价 100.01，点差 0.02。", "-"],
+      ["现货", "Spot market", "交易标的本身，而不是一份约定未来交割的合约。", "BTCUSDT 现货的价格表示买一个比特币要用多少 USDT。", "quantbars"],
+      ["K 线,K线,OHLC,蜡烛图", "Open, High, Low, Close", "把一段时间的开盘价、最高价、最低价和收盘价汇总到一根图形里。", "一根 15 分钟 K 线只给出四个价格，不能告诉你先到最高价还是先到最低价。", "quantbars"],
+      ["成交量", "Trading volume", "统计窗口内成交的数量。每笔交易有买有卖，数量只算一次。", "买方买 3 个、卖方卖 3 个，同一笔成交量是 3 个，不是 6 个。", "quantbars"],
+      ["成交额", "Turnover in quote currency", "各笔成交价格乘数量再相加，单位是计价货币。", "成交 3 个，每个 20 元，成交额 60 元。", "quantbars"],
+      ["主动买入,主动买量", "Taker buy volume", "买方发起交易，直接与挂在卖方的订单成交。统计这种成交的数量，就是主动买量。", "有人挂单卖 5 个，你立即买走其中 2 个，主动买量增加 2。", "quantbars"],
+      ["CVD,累计成交量差", "Cumulative Volume Delta", "把每段主动买量减主动卖量，再从选定起点逐段累加。它不是买卖人数差。", "前两段净主动量为 +20、−8，从零开始的 CVD 依次为 20、12。", "-"],
+      ["底背离,CVD 背离", "Bullish divergence (course definition)", "本课限定：当前收盘价低于之前 19 根的最低收盘价，而 CVD 没有低于它自己同期的最低值。", "价格前低 100、现在 99；CVD 前低 −10、现在 −8，满足定义，但不保证反弹。", "-"],
+      ["止损", "Stop loss", "预先设定亏损到某个条件时尝试退出的规则，不保证按指定价成交。", "100 元买入，计划在 98 元退出；价格跳到 97 元时，可能比计划多亏。", "-"],
+      ["风险单位,R 倍数", "R-multiple", "用一笔交易最初计划承担的风险金额作为 1R，盈亏除以它就是 R 倍数。", "计划最多亏 50 元，实际赚 75 元，是 +1.5R，不是账户上涨 150%。", "-"],
+      ["回撤,最大回撤", "Drawdown", "从此前峰值跌下来的比例。观察期内最深的一次就是最大回撤。", "账户从 100 升至 120 再降至 90，从峰值回撤 25%，不是 10%。", "-"],
+      ["胜率", "Win rate", "盈利次数除以总次数，要说明是否扣费、如何处理持平。", "三次分别赚 1、赚 1、亏 5，胜率约 67%，合计却亏 3。", "-"],
+      ["均值,平均数", "Arithmetic mean", "把所有数相加再除以个数。极端值会明显影响结果。", "−10、1、3 的均值是 −2。", "quantcenter"],
+      ["中位数", "Median", "将数据排序后取中间值；个数为偶数时通常取中间两个数的平均。", "−10、1、3 的中位数是 1，虽然均值为负。", "quantcenter"],
+      ["回测", "Backtest", "按历史时间顺序模拟当时能做的决策，观察规则在过去的结果。", "用昨天收盘后才知道的数据做决定，不能假设昨天开盘时就成交了。", "quantbias"],
+      ["前视偏差,未来函数", "Look-ahead bias", "把做决定时还不知道的信息提前拿来用，造成不真实的历史表现。", "在上午 10 点使用当天最终收盘价选股，就提前看了答案。", "quantbias"],
+      ["样本外,时间留出", "Out-of-sample evaluation", "先留出未用于挑选规则的数据，定好规则后才在其上检查表现。", "用上半年定规则，下半年只评一次；反复看下半年改规则后，就需要新数据。", "-"],
+      ["置信区间", "Confidence interval", "用样本给估计值划一个不确定范围。95% 说的是在假设满足时重复抽样构造区间的长期覆盖率。", "两组均值差的 95% 区间跨过零，不能排除真实差异为零，不等于证明两组一样。", "quantci"],
+    ],
     "算法与数据结构": [
       ["动态规划", "Dynamic programming", "把问题拆成可复用的子问题，明确状态、初值和状态转移，按依赖关系求解。", "爬楼梯每次走一阶或两阶时，到第 n 阶的方法数等于到前两阶的方法数之和。", "algs"],
       ["二分查找,二分搜索", "Binary search", "通过有序性或单调条件，每轮比较排除约一半候选范围。", "找第一个不小于 8 的数时，中点已满足条件也不能立即停止，左侧可能还有更早的答案。", "algs"],
@@ -604,6 +636,9 @@
     let from = 0;
     for (const match of text.matchAll(pattern)) {
       const word = match[0], entry = lookup(word);
+      // Neither “随 k 线性增长” nor “防止损害” describes a market event.
+      if (entry.term === 'K 线' && text[match.index + word.length] === '性') continue;
+      if (entry.term === '止损' && text[match.index - 1] === '防') continue;
       // Case distinguishes the ReAct agent pattern from React, and SQL SELECT from select(2).
       if (['ReAct','STAR','Go','select','poll','Clock','Node','oracle'].includes(entry.term) && word !== entry.term && !['Golang','Node.js'].includes(word)) continue;
       if (['SM','SP','FD','OS','CP','EP','TP','PP','DP','IB','IP','KV','PR','CA','AI','ET','LT','RC','RR','RL','VM'].includes(word.toUpperCase()) && word !== word.toUpperCase()) continue;

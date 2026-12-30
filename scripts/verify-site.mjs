@@ -23,6 +23,8 @@ assert.deepEqual(
   matched("HTTP/2、KV  Cache、B+树、ReAct、React、SELECT、Golang、BootAgent"),
   ["HTTP/2", "KV Cache", "B+ 树", "ReAct", "Go"],
 );
+assert.deepEqual(matched("量化入门、量化、5 bp、CVD、K 线"), ["量化研究", "量化", "基点", "CVD", "K 线"]);
+assert.deepEqual(matched("随 k 线性增长、防止损害"), []);
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
 const read = (file) => fs.readFileSync(file, "utf8");
 const { editions } = JSON.parse(read("data/news.json"));
