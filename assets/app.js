@@ -14,6 +14,7 @@
 
   /* ---------- helpers ---------- */
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function reducedMotion() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
   function p2(n) { return n < 10 ? "0" + n : "" + n; }
   function utc(iso) { var m = iso.split("-"); return Date.UTC(+m[0], +m[1] - 1, +m[2]); }
   function isoUtc(ms) { var t = new Date(ms); return t.getUTCFullYear() + "-" + p2(t.getUTCMonth() + 1) + "-" + p2(t.getUTCDate()); }
@@ -206,6 +207,53 @@
 
   /* ---------- shared pieces ---------- */
   function fig(label, num) { return "<div><dt>" + label + "</dt><dd>" + num + "<span>天</span></dd></div>"; }
+  function figNums() {
+    return Array.prototype.map.call(document.querySelectorAll(".progress-head .figs dd"), function (d) {
+      return parseInt(d.firstChild && d.firstChild.nodeValue, 10) || 0;
+    });
+  }
+  // 打卡后数字滚动到新值；保留 <dd> 里的「天」字节点。
+  function countFigs(from, to) {
+    if (reducedMotion()) return;
+    var dds = document.querySelectorAll(".progress-head .figs dd");
+    var t0 = performance.now(), dur = 620;
+    Array.prototype.forEach.call(dds, function (dd, i) {
+      var a = from[i] || 0, b = to[i] || 0;
+      if (a === b || !dd.firstChild) return;
+      function step(now) {
+        var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        dd.firstChild.nodeValue = String(Math.round(a + (b - a) * e));
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  // 打卡按钮处散出一圈纸屑，纯 WAAPI，不引第三方库。
+  function burst(rect, count) {
+    if (reducedMotion() || typeof Element.prototype.animate !== "function") return;
+    var host = document.createElement("div");
+    host.className = "burst"; host.setAttribute("aria-hidden", "true");
+    var cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    var colors = ["var(--accent)", "var(--green)", "#e0a100", "#d9622b", "#7c5cd6"];
+    for (var i = 0; i < count; i++) {
+      var p = document.createElement("i");
+      p.style.left = cx + "px"; p.style.top = cy + "px";
+      p.style.background = colors[i % colors.length];
+      host.appendChild(p);
+      var ang = Math.PI * 2 * i / count + (Math.random() - .5) * .5;
+      var dist = 70 + Math.random() * 90;
+      var dx = Math.round(Math.cos(ang) * dist), dy = Math.round(Math.sin(ang) * dist - 40);
+      var rot = Math.round((Math.random() - .5) * 540);
+      var dur = 720 + Math.random() * 280;
+      p.animate([
+        { transform: "translate(-50%,-50%) scale(.4) rotate(0deg)", opacity: 1 },
+        { transform: "translate(calc(-50% + " + Math.round(dx * .7) + "px), calc(-50% + " + Math.round(dy * .7) + "px)) scale(1) rotate(" + Math.round(rot * .5) + "deg)", opacity: 1, offset: .5 },
+        { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + (dy + 70) + "px)) scale(.7) rotate(" + rot + "deg)", opacity: 0 }
+      ], { duration: dur, easing: "cubic-bezier(.2,.7,.3,1)", fill: "forwards" });
+    }
+    document.body.appendChild(host);
+    setTimeout(function () { if (host.parentNode) host.parentNode.removeChild(host); }, 1300);
+  }
 
   // 稿纸格：一天一格，一列一周（周一到周日）。
   // o.tint 按主题上色；o.head 列头用周次（week）还是月份（month）；o.attr 是格子上的跳转属性；o.sel 是正在看的第 N 天。
@@ -270,7 +318,7 @@
     check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5L19 7"/></svg>'
   };
   var NODE_POS = [[50, 40], [74, 170], [50, 300], [26, 430]];
-  var TRAIL = '<svg class="trail" viewBox="0 0 440 600" preserveAspectRatio="none" aria-hidden="true"><path d="M220 82 C 300 92, 336 140, 326 212 S 280 282, 220 342 S 150 404, 116 470"/></svg>';
+  var TRAIL = '<svg class="trail" viewBox="0 0 440 600" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M220 82 C 300 92, 336 140, 326 212 S 280 282, 220 342 S 150 404, 116 470"/></svg>';
   function lead(s) { return String(s).split(/[：:，,；;（(]/)[0].trim(); }
   function nodeIcon(n, i) { return dayOf(n).type === "sun" ? "sun" : ["review", "book", "code", "terminal"][i]; }
   function nodeLabel(n, i) {
@@ -352,7 +400,7 @@
     var d = dayOf(n), item = tasks(n)[i], L = lcontent(n) || {}, body = '';
     if (d.type === 'sun') body = sundayBody(n);
     else if (i === 0) body = '<p>先合上笔记，试着用自己的话讲一遍。再对照昨天的内容，找出一个没讲清楚的地方。</p>' + (n > 1 ? '<a class="btn sm" href="#day/' + (n - 1) + '">查看昨天的任务 ↗</a>' : '');
-    else if (i === 1) body = L.bagu ? baguBody(L.bagu) : '<p>用一个例子解释原理，再说明适用场景和局限。详细讲解待补充。</p>';
+    else if (i === 1) body = L.bagu ? baguBody(L.bagu, seqOf(n)) : '<p>用一个例子解释原理，再说明适用场景和局限。详细讲解待补充。</p>';
     else if (i === 2) {
       var a = d.algo;
       body = '<p class="tags"><span class="diff ' + a.diff + '">' + DIFF[a.diff] + '</span> ' + kindTag(a) + (a.solved ? ' · 已通过' : '') + '</p><p>' + (a.kind === 'redo' ? '先不看旧代码，限时 15 分钟重写，再对照题解。' : '先独立思考 10 分钟，再对照思路和边界条件。') + '</p><a class="btn sm primary" href="' + esc(a.url) + '" target="_blank" rel="noopener">去 LeetCode 做题 ↗</a>' + algoBody(a);
@@ -395,24 +443,36 @@
       if (fill) fill.style.width = Math.round((index + 1) / total * 100) + "%";
       bar.setAttribute("aria-valuenow", index + 1);
     }
-    if (cnt) cnt.textContent = (index + 1) + " / " + total;
+    if (cnt) {
+      cnt.textContent = (index + 1) + " / " + total;
+      cnt.classList.remove("bump"); void cnt.offsetWidth; cnt.classList.add("bump");
+      clearTimeout(cnt._bumpT);
+      cnt._bumpT = setTimeout(function () { cnt.classList.remove("bump"); }, 420);
+    }
   }
   function selectStep(index) {
     var reader = document.getElementById('reading');
     var desk = reader.closest('.desk');
     var n = +desk.dataset.n;
+    var fresh = [];
     state.step = index;
     var nodes = desk.querySelectorAll('.step');
     nodes.forEach(function(b){
-      var i = +b.dataset.step, on = i === index;
+      var i = +b.dataset.step, on = i === index, was = b.classList.contains('now');
       b.setAttribute('aria-pressed', on);
       b.classList.toggle('now', on);
       b.classList.toggle('done', i < index);
       b.classList.toggle('todo', i > index);
       var disc = b.querySelector('.disc');
       if (disc) disc.innerHTML = NODE_ICONS[i < index ? 'check' : nodeIcon(n, i)];
+      if (on && !was && disc) fresh.push(disc);
       var bubble = b.querySelector('.bubble');
       if (bubble) bubble.hidden = !on;
+    });
+    fresh.forEach(function (disc) {
+      disc.classList.remove('bump'); void disc.offsetWidth; disc.classList.add('bump');
+      clearTimeout(disc._bumpT);
+      disc._bumpT = setTimeout(function () { disc.classList.remove('bump'); }, 480);
     });
     updatePathProgress(index, nodes.length);
     reader.innerHTML = detail(n,index);
@@ -420,7 +480,7 @@
     reader.scrollTop = 0;
     if (HAS_SA) { SA.cleanup(); SA.mountAll(reader); }
     reader.focus({preventScroll:true});
-    if (matchMedia('(max-width: 960px)').matches || reader.getBoundingClientRect().top < 0) reader.scrollIntoView({block:'start'});
+    reader.scrollIntoView({ block: "start", behavior: reducedMotion() ? "auto" : "smooth" });
   }
 
   /* ---------- 打卡 ---------- */
@@ -523,8 +583,58 @@
     return '<div class="tblwrap"><table class="ltable"><thead><tr>' + t.head.map(function (h) { return "<th>" + h + "</th>"; }).join("") + "</tr></thead><tbody>" +
       t.rows.map(function (r) { return "<tr>" + r.map(function (c, i) { return i === 0 ? "<th>" + c + "</th>" : "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table></div>";
   }
-  function baguBody(B) {
-    var h = '<div class="lone">' + B.one + "</div>";
+  /* ---------- 核心代码小模块（数据在 assets/lesson-code.js） ---------- */
+  var CODE_LANG = { go: "Go", c: "C", sql: "SQL", py: "Python", lua: "Lua", js: "JS", pseudo: "伪代码" };
+  var CODE_KW = {
+    go: "func var const type struct interface map chan go defer return if else for range switch case default select break continue package import nil true false make new len cap append string int int64 any error bool",
+    c: "int void char long struct if else for while return break continue switch case default sizeof NULL static const typedef ssize_t errno",
+    sql: "SELECT FROM WHERE AND OR NOT INSERT INTO VALUES UPDATE SET DELETE CREATE INDEX ON TABLE BEGIN COMMIT ROLLBACK PRAGMA ORDER BY DESC ASC LIMIT JOIN LEFT RIGHT INNER IS NULL FOR SESSION TRANSACTION ISOLATION LEVEL",
+    py: "import from as def class async await return if elif else for while in not and or is None True False with try except finally raise pass lambda yield",
+    lua: "local function end if then else elseif for while do return and or not nil true false",
+    js: "function return if else for while const let var true false null new",
+    pseudo: "if else for while return function on raise true false break continue in"
+  };
+  var CODE_COM = { go: "//", c: "//", sql: "--", py: "#", lua: "--", js: "//", pseudo: "//" };
+  function hiCode(src, lang) {
+    var kw = {}, list = (CODE_KW[lang] || CODE_KW.pseudo).split(" ");
+    list.forEach(function (k) { kw[k] = 1; });
+    var com = (CODE_COM[lang] || "//").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    var str = lang === "sql" ? "'(?:[^']|'')*'" : lang === "py" ? "'[^']*'|\"[^\"]*\"" : "\"(?:\\\\.|[^\"\\\\])*\"|'(?:\\\\.|[^'\\\\])*'";
+    var re = new RegExp("(" + com + "[^\\n]*)|(" + str + ")|\\b(\\d+)\\b|([A-Za-z_][A-Za-z0-9_]*)", "g");
+    var upper = lang === "sql";
+    return String(src).split("\n").map(function (line) {
+      var out = "", last = 0, m;
+      re.lastIndex = 0;
+      while ((m = re.exec(line))) {
+        out += esc(line.slice(last, m.index));
+        if (m[1]) { out += '<span class="c-com">' + esc(m[1]) + "</span>"; last = line.length; break; }
+        if (m[2]) out += '<span class="c-str">' + esc(m[2]) + "</span>";
+        else if (m[3]) out += '<span class="c-num">' + esc(m[3]) + "</span>";
+        else if (m[4]) out += (upper ? kw[m[4].toUpperCase()] : kw[m[4]]) ? '<span class="c-kw">' + esc(m[4]) + "</span>" : esc(m[4]);
+        last = re.lastIndex;
+      }
+      if (last < line.length) out += esc(line.slice(last));
+      return out;
+    }).join("\n");
+  }
+  function codeMod(key) {
+    var C = key != null && window.LEARN_CODE && window.LEARN_CODE[key];
+    if (!C) return "";
+    var h = '<section class="code-mod" aria-label="核心技术与核心代码">';
+    if (C.tech && C.tech.length) {
+      h += '<div class="cm-head"><span class="cm-k">核心技术</span><span class="cm-sub">' + C.tech.length + ' 个</span></div><ul class="tech-list">' +
+        C.tech.map(function (t) { return "<li><b>" + esc(t[0]) + "</b><span>" + esc(t[1]) + "</span></li>"; }).join("") + "</ul>";
+    }
+    if (C.code && C.code.length) {
+      h += '<div class="cm-head cm-head-code"><span class="cm-k">核心代码</span><span class="cm-sub">先看懂这几行，再看下面的要点</span></div>';
+      C.code.forEach(function (c) {
+        h += '<figure class="code-card"><figcaption class="code-head"><b>' + esc(c.t) + '</b><span class="code-lang">' + esc(CODE_LANG[c.lang] || c.lang) + '</span></figcaption><pre tabindex="0" aria-label="' + esc(c.t) + '"><code>' + hiCode(c.src, c.lang) + "</code></pre>" + (c.note ? '<p class="code-note">' + c.note + "</p>" : "") + "</figure>";
+      });
+    }
+    return h + "</section>";
+  }
+  function baguBody(B, key) {
+    var h = '<div class="lone">' + B.one + "</div>" + codeMod(key);
     B.points.forEach(function (pt, i) {
       h += '<div class="kp"><h4><span class="kn">' + (i + 1) + "</span>" + esc(pt.h) + "</h4><ul>" + pt.li.map(function (x) { return "<li>" + x + "</li>"; }).join("") + "</ul>" + animHtml(pt.anim) + "</div>";
     });
@@ -584,6 +694,7 @@
       a.classList.toggle("on", on);
       if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
     });
+    syncRail();
     var gq = document.getElementById("gq");
     if (gq) gq.addEventListener("input", function () { state.q = gq.value; document.getElementById("gbody").innerHTML = glossRows(glossMatch()); });
   }
@@ -592,15 +703,43 @@
     var h = view === "today" && state.day != null ? "#day/" + state.day : "#" + view;
     if (location.hash !== h) location.hash = h; else render();
   }
+  // 左侧图标栏的选中底块：跟随当前页滑动，而不是直接换背景色。
+  function syncRail() {
+    var nav = document.getElementById("tabs");
+    if (!nav) return;
+    var ind = nav.querySelector(".rail-ind"), on = nav.querySelector("a.on");
+    if (!ind || !on) return;
+    var first = !nav.classList.contains("rail-ready");
+    if (first) ind.style.transition = "none";
+    ind.style.width = on.offsetWidth + "px";
+    ind.style.height = on.offsetHeight + "px";
+    ind.style.transform = "translate(" + on.offsetLeft + "px," + on.offsetTop + "px)";
+    if (first) { void ind.offsetWidth; ind.style.transition = ""; nav.classList.add("rail-ready"); }
+  }
+  window.addEventListener("resize", syncRail);
+  var booted = false;
   function route() {
-    document.body.classList.remove('reading-only');
-    var m = (location.hash || "#today").slice(1).split("/");
-    if (m[0] === "day") m[0] = "today";
-    state.step = 1;
-    state.view = Object.prototype.hasOwnProperty.call(VIEWS,m[0]) ? m[0] : "today";
-    state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 && +m[1] <= MAX_DAY ? +m[1] : null;
-    state.news = state.view === "news" && m[1] && /^(daily|weekly)-\d{4}-\d{2}-\d{2}$/.test(m[1]) ? m[1] : null;
-    render(); window.scrollTo({top:0,behavior:"instant"});
+    var apply = function () {
+      document.body.classList.remove('reading-only');
+      var m = (location.hash || "#today").slice(1).split("/");
+      if (m[0] === "day") m[0] = "today";
+      state.step = 1;
+      state.view = Object.prototype.hasOwnProperty.call(VIEWS,m[0]) ? m[0] : "today";
+      state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 && +m[1] <= MAX_DAY ? +m[1] : null;
+      state.news = state.view === "news" && m[1] && /^(daily|weekly)-\d{4}-\d{2}-\d{2}$/.test(m[1]) ? m[1] : null;
+      render(); window.scrollTo({top:0,behavior:"instant"});
+    };
+    if (booted && !reducedMotion() && document.startViewTransition) {
+      try {
+        var vt = document.startViewTransition(apply);
+        // 连续快速切换时旧过渡会被跳过，ready 会 reject；吞掉，避免控制台报错。
+        if (vt && vt.ready) vt.ready.catch(function () {});
+        if (vt && vt.finished) vt.finished.catch(function () {});
+        return;
+      } catch (e) {}
+    }
+    booted = true;
+    apply();
   }
   window.addEventListener("hashchange", route);
 
@@ -649,11 +788,18 @@
       if (act === "full" || act === "min" || act === "undo") {
         if (override) return;
         if (t !== currentDate) { currentDate = t; render(); return; }
+        var oldFigs = figNums(), btnRect = el.getBoundingClientRect();
         try { if (act === 'undo') undo(t); else mark(t,act); }
         catch (err) { document.querySelector('.punch .note').textContent=err.message; return; }
         document.querySelector('.punch').outerHTML = punchPanel(cur,true);
         document.querySelector('.progress-head .figs').innerHTML = fig('连续打卡',streaks(t).cur)+fig('累计打卡',totals().total);
         document.querySelector('.grid90').outerHTML = dayGrid({tint:true,head:'week',attr:'data-day',sel:cur});
+        countFigs(oldFigs, figNums());
+        if (act !== 'undo') {
+          var punchEl = document.querySelector('.punch');
+          if (punchEl) punchEl.classList.add('celebrate');
+          burst(btnRect, act === 'full' ? 16 : 10);
+        }
         cloudSync().then(refreshAfterSync);
       }
       else if (act === "prev") go("today", Math.max(1, cur - 1));
@@ -682,7 +828,7 @@
     if (!box) return;
     var open = box.hasAttribute("hidden");
     if (open) {
-      if (!box.innerHTML) box.innerHTML = baguBody(LEARN.days[n].bagu) + '<p style="margin-top:12px"><a class="btn sm" href="#day/' + n + '">打开第 ' + n + " 天完整页面</a></p>";
+      if (!box.innerHTML) box.innerHTML = baguBody(LEARN.days[n].bagu, n) + '<p style="margin-top:12px"><a class="btn sm" href="#day/' + n + '">打开第 ' + n + " 天完整页面</a></p>";
       box.removeAttribute("hidden"); SA.mountAll(box);
     } else { box.setAttribute("hidden", ""); SA.cleanup(); }
     btn.textContent = open ? "▲ 收起图解" : "▶ 展开图解";

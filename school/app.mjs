@@ -36,6 +36,7 @@ async function view() {
     if (link.hash === (showing ? '#profile' : teaching ? '#coach' : '#study')) link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   }
+  syncRail();
   if (teaching) {
     try {
       if (!memory) throw Error('no memory module');
@@ -64,6 +65,20 @@ async function view() {
     $('profile-loading').textContent = '画像暂时无法加载，请刷新重试。技能复测仍可使用。';
   }
 }
+
+// 左侧图标栏的选中底块跟随当前页滑动。
+function syncRail() {
+  const nav = document.querySelector('.school-nav');
+  const ind = nav?.querySelector('.rail-ind'), on = nav?.querySelector('a[aria-current="page"]');
+  if (!ind || !on) return;
+  const first = !nav.classList.contains('rail-ready');
+  if (first) ind.style.transition = 'none';
+  ind.style.width = on.offsetWidth + 'px';
+  ind.style.height = on.offsetHeight + 'px';
+  ind.style.transform = `translate(${on.offsetLeft}px,${on.offsetTop}px)`;
+  if (first) { void ind.offsetWidth; ind.style.transition = ''; nav.classList.add('rail-ready'); }
+}
+window.addEventListener('resize', syncRail);
 
 const deferKey = 'studyplan.school.defer.v1';
 let deferWarning = '';
@@ -103,15 +118,22 @@ function planToday() {
   return dailyPlan(skills, journal.attempts, today, day, deferred, journal.assessments);
 }
 
+let lastDone = null;
 function progress(active, currentId) {
   const {done, limit, overflow, postponed, items} = planToday();
   $('daily').textContent = `今日已做 ${done} 题 · 上限 ${limit} 题` + (overflow ? ` · 另有 ${overflow} 题顺延` : '');
   const bar = $('daily-bar');
   if (bar) {
     bar.style.width = (limit ? Math.min(100, Math.round(done / limit * 100)) : 0) + '%';
-    bar.parentElement.setAttribute('aria-valuemax', limit);
-    bar.parentElement.setAttribute('aria-valuenow', Math.min(done, limit));
+    const wrap = bar.parentElement;
+    wrap.setAttribute('aria-valuemax', limit);
+    wrap.setAttribute('aria-valuenow', Math.min(done, limit));
+    if (lastDone !== null && done > lastDone) {
+      wrap.classList.remove('bump'); void wrap.offsetWidth; wrap.classList.add('bump');
+      clearTimeout(wrap._bumpT); wrap._bumpT = setTimeout(() => wrap.classList.remove('bump'), 600);
+    }
   }
+  lastDone = done;
   $('restore').hidden = !postponed.length || done >= limit;
   $('restore').textContent = `恢复暂缓（${postponed.length}）`;
   if (!preview) renderExam(skills, journal, today, day, done < limit, record => {
@@ -211,7 +233,7 @@ function showQuestion(focus = false) {
     const { due, status } = summary(skill);
     const more = planToday().items.length > 0;
     form.remove();
-    panel.insertAdjacentHTML('beforeend', `<div class="result"><strong tabindex="-1" class="${correct ? 'correct' : 'retry'}">${correct ? '答对了' : '这次没答对'}</strong>
+    panel.insertAdjacentHTML('beforeend', `<div class="result ${correct ? 'is-ok' : 'is-bad'}"><strong tabindex="-1" class="${correct ? 'correct' : 'retry'}">${correct ? '答对了' : '这次没答对'}</strong>
       <p id="choice"></p><p id="answer"></p></div><p id="why"></p>
       <p class="eyebrow">${labels[status]} · ${dateText(due)}再测</p>
       <div class="actions">${more ? '<button type="button" class="btn primary">下一题</button>' : '<a class="btn primary" href="../#today">返回今日学习</a>'}
