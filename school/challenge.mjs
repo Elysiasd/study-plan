@@ -50,7 +50,7 @@ function start(topic, item) {
     $('#brand-text').textContent = '基础实验';
     document.querySelector('#subject').textContent = item.domain;
     document.querySelector('#source').hidden = false;
-    document.querySelector('#source').href = '../?track=backend' + previewArg + '#day/' + topic;
+    document.querySelector('#source').href = '../?track=backend' + previewArg + '#lesson/' + topic;
   }
 
   const state = { progress: 0, tries: [0, 0, 0, 0], work: {}, records: [], log: [] };

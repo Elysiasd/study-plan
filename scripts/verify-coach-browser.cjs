@@ -22,7 +22,7 @@ async function run(){
     const ask=async q=>{await el('#ask-text').fill(q);await click('#ask button');return el('#reply').innerText()};
     const day=d=>page.clock.setFixedTime(new Date(d+'T05:00:00Z'));
     const tab=name=>click(`nav a[href="#${name}"]`);
-    await day('2027-01-05');
+    await day('2027-01-26');
     await page.goto(root+'#coach');
     await el('#ask-text').waitFor();
     assert.equal(await el('#itinerary li').count(),7);
@@ -59,8 +59,8 @@ async function run(){
     const backup=page.waitForEvent('download');await click('#export-memory');
     const file=await (await backup).path();
     assert.deepEqual(JSON.parse(require('node:fs').readFileSync(file,'utf8')),JSON.parse(saved));
-    await day('2027-01-06');await page.reload();await el('#ask-text').waitFor();
-    assert.match(await el('#reply').innerText(),/1 月 5 日/);
+    await day('2027-01-27');await page.reload();await el('#ask-text').waitFor();
+    assert.match(await el('#reply').innerText(),/1 月 26 日/);
     assert.match(await el('#reply').innerText(),/易混概念/);
     assert.equal(await el('#note-text').inputValue(),note);
     await page.setViewportSize({width:360,height:800});await page.emulateMedia({colorScheme:'dark'});
@@ -72,7 +72,7 @@ async function run(){
     page.once('dialog',d=>d.accept());await el('#import-memory').setInputFiles(file);
     await page.waitForFunction(k=>localStorage.getItem(k)!==null,memoryKey);
     assert.deepEqual(JSON.parse(await read(memoryKey)),JSON.parse(saved));
-    await page.goto(root+'&today=2027-01-07#coach');await el('#ask-text').waitFor();
+    await page.goto(root+'&today=2027-01-28#coach');await el('#ask-text').waitFor();
     assert.equal(await el('#note-text').inputValue(),'');
     await el('#note-text').fill('preview');await click('#save-note');
     assert.equal(await read(memoryKey),saved);assert.equal(await read(journalKey),answers);

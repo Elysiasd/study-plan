@@ -76,6 +76,12 @@ const okEnv = (remoteDays, sha = "sha1") => (url, init) => {
   return Promise.resolve(response(200, { content: b64(JSON.stringify({ days: remoteDays })), sha }));
 };
 
+// Neither an offline browser nor a stale remote can bring back retired check-ins.
+const resetCalls = okEnv([{date:'2026-12-30',level:'full'},{date:'2026-12-31',level:'min'}]);
+const reset = await CS.sync({token:'test',repo:'r',start:'2026-12-31',local:{'2026-12-29':'full'},base:null,fetchImpl:resetCalls});
+assert.deepEqual(reset.days,{'2026-12-31':'min'});
+assert.deepEqual(CS.parseFile(Buffer.from(JSON.parse(calls.at(-1).init.body).content,'base64').toString()),reset.days);
+
 // pull decodes base64 and sends auth headers.
 calls.length = 0;
 let got = await CS.pull({ token: "test-token-xyz", repo: "Elysiasd/study-plan-checkins", fetchImpl: okEnv([{ date: "2026-12-24", level: "full" }]) });

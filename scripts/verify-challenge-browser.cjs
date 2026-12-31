@@ -5,7 +5,7 @@ const base = new URL(process.argv[2] || 'http://127.0.0.1:8766/');
 async function run() {
   const browser = await chromium.launch();
   try {
-    const date = '2026-12-30';
+    const date = '2026-12-31';
     const p = await browser.newPage({ viewport: { width: 320, height: 760 }, reducedMotion: 'reduce' });
     p.setDefaultTimeout(4000);
     const errors = [];
@@ -26,7 +26,7 @@ async function run() {
       fill = (n, v) => el(`[name=${n}]`).fill(String(v));
     const path = 'school/challenge.html',
       lab = (id) => `${path}?topic=${id}`;
-    const journal = 'studyplan.checkins.v1',
+    const journal = 'studyplan.checkins.v2',
       read = (k) => p.evaluate((key) => localStorage.getItem(key), k);
     const fits = async () =>
       assert.ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), p.url());
@@ -147,7 +147,7 @@ async function run() {
     await p.reload();
     await el('.choice-button').first().waitFor();
     assert.equal(
-      await p.evaluate(() => JSON.parse(localStorage.getItem('studyplan.checkins.v1'))['2026-12-31']),
+      await p.evaluate(() => JSON.parse(localStorage.getItem('studyplan.checkins.v2'))['2027-01-01']),
       undefined,
     );
     assert.deepEqual(errors, []);

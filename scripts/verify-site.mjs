@@ -76,10 +76,10 @@ for (const file of read("index.html").matchAll(
 const { LEARN, SA } = ctx;
 for (const d of days.filter((d) => d.type === "study")) {
   assert.ok(matched(d.bagu).length, `No term for day ${d.n}`);
-  const lesson = LEARN.days[d.n],
+  const lesson = LEARN.days[d.lessonId],
     algo = LEARN.algos[d.algo.id];
   // The archived backend series is frozen; only its existing lessons have animations.
-  if (cutoff && d.date <= cutoff && d.n <= 26)
+  if (cutoff && d.date <= cutoff && d.lessonId <= 26)
     assert.ok(lesson?.bagu && lesson.micro && algo, "missing lesson " + d.n);
   for (const node of [...(lesson?.bagu.points || []), lesson?.micro, algo]) {
     for (const id of [node?.anim].flat().filter(Boolean))

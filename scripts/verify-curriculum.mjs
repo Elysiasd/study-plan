@@ -24,8 +24,11 @@ for (const d of days) {
   assert.deepEqual(InfraCourse.tasks(d,days).map(item=>item[2]),[5,10,20,5,5]);
   assert.ok(!d.algo && !d.bagu);
 }
-for(const skill of skills) assert.equal(days[skill.day-1].type,'study');
-assert.equal(days[22].date,'2026-12-30');
+for(const skill of skills) assert.equal(days.find(d=>d.lessonId===skill.day)?.type,'study');
+assert.equal(days[3].type,'sun');
+assert.equal(days[4].lessonId,4);
+assert.equal(days[89].date,'2027-03-30');
+assert.equal(days[22].date,'2027-01-22');
 assert.equal(days[22].mod,'意图转译');
 assert.equal(days[70].mod,'推理系统');
 const catalog=[...archive,...skills];

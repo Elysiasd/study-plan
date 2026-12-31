@@ -1,7 +1,7 @@
 import { skills as backendSkills } from './skills.mjs?v=3';
 import { skills as infraSkills } from './infra-skills.mjs';
-import { summarize } from './schedule.mjs?v=4';
-import { dailyPlan } from './daily.mjs?v=3';
+import { summarize } from './schedule.mjs?v=5';
+import { dailyPlan } from './daily.mjs?v=4';
 import { renderWeek, renderMistakes } from './insights.mjs';
 import { beijingDate, dayNumber, openJournal, questionFor } from './session.mjs?v=4';
 import { connectJournal } from './connection.mjs';
@@ -12,7 +12,7 @@ const $ = id => document.getElementById(id);
 const panel = $('practice');
 const params = new URLSearchParams(location.search);
 const legacy = params.get('track') === 'backend';
-const skills = legacy ? backendSkills : infraSkills;
+let skills = legacy ? backendSkills : infraSkills;
 const catalog = [...infraSkills,...backendSkills];
 const preview = params.has('today');
 const date = params.get('today');
@@ -169,9 +169,9 @@ function progress(active, currentId) {
     link.href = lesson(skill);
     link.textContent = skill.title;
     const detail = document.createElement('span');
-    let when = due ? (due <= today ? '已到期' : dateText(due) + '再测') : (skill.day <= day ? '可首测' : '未开放');
+    let when = skill.day > day ? '未开放' : due ? (due <= today ? '已到期' : dateText(due) + '再测') : (skill.day <= day ? '可首测' : '未开放');
     if (postponed.includes(skill)) when = '今日暂缓';
-    else if (!items.includes(skill) && (due ? due <= today : skill.day <= day)) when = '已顺延';
+    else if (skill.day <= day && !items.includes(skill) && (!due || due <= today)) when = '已顺延';
     detail.textContent = `第 ${skill.day} 天 · ${status === 'new' ? '' : labels[status] + ' · '}${when}`;
     li.append(link, detail);
     return li;
@@ -193,7 +193,7 @@ function showQuestion(focus = false) {
   const q = skill && questionFor(skill, journal.attempts);
   progress(skill, q?.id);
   if (!skill) {
-    const dates = skills.map(s => summary(s).due).filter(Boolean).sort();
+    const dates = skills.filter(s => s.day <= day).map(s => summary(s).due).filter(Boolean).sort();
     panel.innerHTML = '<h2>今天没有待练习的题</h2><p></p><div class="actions"><a href="../#today">返回今日学习 →</a></div>';
     if (overflow || postponed.length) panel.querySelector('h2').textContent = '今天的练习到这里';
     panel.querySelector('p').textContent = overflow || postponed.length
@@ -284,6 +284,9 @@ async function start() {
   $('track-label').textContent = legacy ? '后端选修 · 旧版' : '向量数据库与 AI Infra';
   $('study-intro').textContent = `${skills.length} 项技能 · ${skills.length*2} 道练习 · ${skills.length} 道独立验收题。按课表开放，不影响打卡。`;
   const plan = await StudyCourse.load('../',legacy);
+  // Stored skill IDs and source lesson IDs are stable. Only the calendar day moves.
+  const calendarDays = new Map(plan.days.filter(d => d.lessonId).map(d => [d.lessonId, d.n]));
+  skills = skills.map(s => ({...s, day:calendarDays.get(s.day)}));
   day = dayNumber(plan.start, today);
   topics = new Map(plan.days.map(d => [d.n, d.mod]));
   $('date').textContent = `${preview ? '预览 · ' : ''}${dateText(today)} 北京时间`;
@@ -302,7 +305,7 @@ async function start() {
     } else $('warning').textContent = '无法清除记录，请刷新后重试。';
   };
   try {
-    const [{ openMemory }, path] = await Promise.all([import('./memory.mjs?v=2'),import('./path.mjs')]);
+    const [{ openMemory }, path] = await Promise.all([import('./memory.mjs?v=2'),import('./path.mjs?v=2')]);
     learningPath = path.learningPath;
     memory = openMemory(()=>localStorage, skills, preview, legacy ? undefined : 'studyplan.school.infra.memory.v1');
     $('memory-warning').textContent = memory.warning;

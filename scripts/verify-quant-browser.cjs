@@ -76,7 +76,7 @@ async function run() {
       const marker = nav.querySelector('.rail-ind');
       return nav.scrollWidth <= nav.clientWidth && Math.abs(marker.getBoundingClientRect().x - selected.getBoundingClientRect().x) < 1;
     });
-    assert.equal(await page.evaluate(() => localStorage.getItem('studyplan.checkins.v1')), null);
+    assert.equal(await page.evaluate(() => localStorage.getItem('studyplan.checkins.v2')), null);
     assert.equal(await page.evaluate(() => localStorage.getItem('studyplan.school.v1')), null);
     await page.goto(new URL('#today', base).href);
     await page.waitForSelector('[data-view="today"] .day-head');

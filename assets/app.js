@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var LS_KEY = "studyplan.checkins.v1";
+  var LS_KEY = "studyplan.checkins.v2";
   var SYNC_KEY = "studyplan.sync.v1";
   var SYNC_REPO = "Elysiasd/study-plan-checkins";
   var SYNC_FILE = "checkins.json";
@@ -69,6 +69,14 @@
   }
 
   /* ---------- check-in store ---------- */
+  // Discard only the previous cycle's marks and sync baseline. A stale v1 tab
+  // cannot reintroduce an old local mark or treat a new remote mark as undone.
+  function resetOldCheckins() {
+    if (override) return;
+    try { localStorage.removeItem('studyplan.checkins.v1'); } catch (e) {}
+    var cred = readSync();
+    if (cred && cred.start !== PLAN.start) writeSync({ token:cred.token, start:PLAN.start });
+  }
   function readLocal() {
     try {
       var o = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
@@ -134,14 +142,14 @@
     if (syncState.busy) { syncState.again = true; return syncState.promise || Promise.resolve({ ok: false, busy: true }); }
     syncState.busy = true; syncState.msg = "正在同步…"; syncState.ok = false;
     updateSyncStatus(); updateSyncButtons();
-    var base = cred.lastSynced && typeof cred.lastSynced === "object" ? cred.lastSynced : null;
+    var base = cred.start === PLAN.start && cred.lastSynced && typeof cred.lastSynced === "object" ? cred.lastSynced : null;
     var snapshot = cleanMap(readLocal());
-    syncState.promise = CS.sync({ token: cred.token, repo: SYNC_REPO, file: SYNC_FILE, local: snapshot, base: base, message: "sync " + nowStamp() })
+    syncState.promise = CS.sync({ token: cred.token, repo: SYNC_REPO, file: SYNC_FILE, local: snapshot, base: base, start: PLAN.start, message: "sync " + nowStamp() })
       .then(function (r) {
         var cur = cleanMap(readLocal()), stamp = nowStamp();
         var localChanged = !CS.same(cur, snapshot);
         var next = localChanged ? CS.mergeMaps(r.days, cur) : r.days;
-        writeSync({ token: cred.token, lastSynced: r.days, lastAt: stamp });
+        writeSync({ token: cred.token, start: PLAN.start, lastSynced: r.days, lastAt: stamp });
         writeLocal(next);
         syncState.msg = r.pushed ? "已同步到云端（" + Object.keys(r.days).length + " 天）" : "已与云端一致（" + Object.keys(r.days).length + " 天）";
         syncState.ok = true;
@@ -269,7 +277,7 @@
     for (var w = 0; w < weeks; w++) {
       var lbl = "";
       if (o.head === "month") { var m = +addIso(gridStart, w * 7).slice(5, 7); if (m !== lastM) lbl = m + " 月"; lastM = m; }
-      else { var sn = nOf(addIso(gridStart, w * 7 + 6)); if (sn >= 1 && sn <= PLAN.cycle) lbl = PLAN.days[sn - 1].week; }
+      else { var sn = nOf(addIso(gridStart, w * 7 + 6)); if (sn >= 1) lbl = PLAN.days[Math.min(sn, PLAN.cycle) - 1].week; }
       head += "<span>" + lbl + "</span>";
     }
     for (var i = 0; i < weeks * 7; i++) {
@@ -447,13 +455,13 @@
     var d = dayOf(n), item = tasks(n)[i], L = legacy ? lcontent(n) || {} : null, body = '';
     if (!legacy) {
       body = InfraCourse.detail(d,i,PLAN.days,esc,hiCode);
-      if (i === 2 && [29,30,33,42,47].indexOf(d.n) >= 0) {
+      if (i === 2 && [29,30,33,42,47].indexOf(d.lessonId) >= 0) {
         body += '<p>' + labLink('', '进阶：用四关实验检验过滤与召回率 →') + '</p>';
       }
     }
     else if (d.type === 'sun') body = sundayBody(n);
     else if (i === 0) body = '<p>先合上笔记，试着用自己的话讲一遍。再对照昨天的内容，找出一个没讲清楚的地方。</p>' + (n > 1 ? '<a class="btn sm" href="#day/' + (n - 1) + '">查看昨天的任务 ↗</a>' : '');
-    else if (i === 1) body = L.bagu ? baguBody(L.bagu, seqOf(n)) : '<p>用一个例子解释原理，再说明适用场景和局限。详细讲解待补充。</p>';
+    else if (i === 1) body = L.bagu ? baguBody(L.bagu, d.lessonId) : '<p>用一个例子解释原理，再说明适用场景和局限。详细讲解待补充。</p>';
     else if (i === 2) {
       var a = d.algo;
       body = '<p class="tags"><span class="diff ' + a.diff + '">' + DIFF[a.diff] + '</span> ' + kindTag(a) + (a.solved ? ' · 已通过' : '') + '</p><p>' + (a.kind === 'redo' ? '先不看旧代码，限时 15 分钟重写，再对照题解。' : '先独立思考 10 分钟，再对照思路和边界条件。') + '</p><a class="btn sm primary" href="' + esc(a.url) + '" target="_blank" rel="noopener">去 LeetCode 做题 ↗</a>' + algoBody(a);
@@ -547,7 +555,7 @@
   /* ---------- 90 天 ---------- */
   function viewSeq() {
     var t = todayIso(), tn = nOf(t), S = PLAN.stats, M = PLAN.minutes, cur = tn >= 1 ? seqOf(tn) : 0;
-    var h = !legacy ? '<header class="page-head"><h1>向量数据库与 AI Infra</h1><p class="lede">第 23 天从找图实验开始。前 22 天是基础回查，不用补课。每天 45 分钟，周日 10 分钟。打卡按日期保留，不代表新课程已完成。</p></header>' + InfraCourse.road() : '<header class="page-head"><h1>' + PLAN.cycle + ' 天学习序列</h1><p class="lede">' + S.studyDays + " 个学习日，每天 " + M.study + " 分钟；" + S.sundays + " 个周日只做 " + M.sun + " 分钟复盘。一共 " + S.p0 + " 个 P0 八股点，算法 " + S.algoNew + " 道新题、" + S.algoRedo + " 道限时重写、" + S.algoAgain + " 道重做。第 " + (PLAN.cycle + 1) + " 天起从头再来一轮。</p></header>";
+    var h = !legacy ? '<header class="page-head"><h1>向量数据库与 AI Infra</h1><p class="lede">第 1 天从照片与向量开始，第 23 天进入向量数据库毕设。每天 45 分钟，周日 10 分钟。打卡按日期保留，不代表新课程已完成。</p></header>' + InfraCourse.road() : '<header class="page-head"><h1>' + PLAN.cycle + ' 天学习序列</h1><p class="lede">' + S.studyDays + " 个学习日，每天 " + M.study + " 分钟；" + S.sundays + " 个周日只做 " + M.sun + " 分钟复盘。一共 " + S.p0 + " 个 P0 八股点，算法 " + S.algoNew + " 道新题、" + S.algoRedo + " 道限时重写、" + S.algoAgain + " 道重做。第 " + (PLAN.cycle + 1) + " 天起从头再来一轮。</p></header>";
     h += '<section class="overview" aria-label="' + PLAN.cycle + ' 天总览">' + dayGrid({ tint: true, head: "week", attr: "data-goto" }) + '<ul class="keys">' + groupKeys() + MARK_KEYS + '</ul><div class="overview-act">' + (cur ? '<button class="btn sm" type="button" data-goto="' + cur + '">跳到今天</button>' : "") + '<span class="note">一列是一周，从周一到周日。点格子跳到那一天；点下面任意一天打开当天任务。</span></div></section>';
     var weeks = [], by = {};
     PLAN.days.forEach(function (d) { if (!by[d.week]) { by[d.week] = []; weeks.push(d.week); } by[d.week].push(d); });
@@ -595,7 +603,7 @@
           h += `<li><a href="#day/${lesson.n}"><span>第 ${lesson.n} 天</span>${esc(lesson.title)}</a><details><summary>实验与核对</summary><p>${esc(lesson.lab)}</p><p>${esc(lesson.check)}</p></details></li>`;
           return;
         }
-        var d = x.d, Lb = LEARN.days[d.n] && LEARN.days[d.n].bagu, na = 0;
+        var d = x.d, Lb = LEARN.days[d.lessonId] && LEARN.days[d.lessonId].bagu, na = 0;
         if (Lb) Lb.points.forEach(function (p) { na += animIds(p.anim).length; });
         h += '<li class="p0" data-day="' + d.n + '" style="' + gc(d.mod) + '"><span class="p0-n">' + x.i + '</span><p class="p0-t">' + esc(d.bagu) + '</p><div class="p0-m"><a href="#day/' + d.n + '">第 ' + d.n + " 天</a>，" + md(d.date) + "<br>算法 " + esc(d.algo.id + ". " + d.algo.title) + " " + kindTag(d.algo) + (na ? ' <span class="kind">▶ ' + na + " 个动图</span>" : "") + "</div></li>";
         if (Lb && HAS_SA) h += '<li class="p0-x"><button class="btn sm" type="button" data-act="p0anim" data-n="' + d.n + '" aria-expanded="false">▶ 展开图解</button><div class="p0-anim" id="p0a-' + d.n + '" hidden></div></li>';
@@ -630,7 +638,7 @@
   var HAS_SA = !!window.SA;
   function animIds(a) { return a ? [].concat(a) : []; }
   function animHtml(a) { return HAS_SA ? animIds(a).map(function (id) { return '<div data-anim="' + esc(id) + '"></div>'; }).join("") : ""; }
-  function lcontent(n) { return LEARN.days[seqOf(n)] || null; }
+  function lcontent(n) { return LEARN.days[dayOf(n).lessonId] || null; }
   function dayAnimCount(n) {
     var L = lcontent(n), d = dayOf(n), c = 0;
     if (L && L.bagu) L.bagu.points.forEach(function (p) { c += animIds(p.anim).length; });
@@ -790,6 +798,10 @@
     var apply = function () {
       document.body.classList.remove('reading-only');
       var m = (location.hash || "#today").slice(1).split("/");
+      if (legacy && m[0] === 'lesson') {
+        var lesson = PLAN.days.find(function(d) { return d.lessonId === Number(m[1]); });
+        if (lesson) m = ['day', String(lesson.n)];
+      }
       if (m[0] === "day") m[0] = "today";
       state.step = 1;
       state.view = Object.prototype.hasOwnProperty.call(VIEWS,m[0]) ? m[0] : "today";
@@ -909,7 +921,7 @@
     if (!box) return;
     var open = box.hasAttribute("hidden");
     if (open) {
-      if (!box.innerHTML) box.innerHTML = baguBody(LEARN.days[n].bagu, n) + '<p style="margin-top:12px"><a class="btn sm" href="#day/' + n + '">打开第 ' + n + " 天完整页面</a></p>";
+      if (!box.innerHTML) box.innerHTML = baguBody(lcontent(n).bagu, dayOf(n).lessonId) + '<p style="margin-top:12px"><a class="btn sm" href="#day/' + n + '">打开第 ' + n + " 天完整页面</a></p>";
       box.removeAttribute("hidden"); SA.mountAll(box);
     } else { box.setAttribute("hidden", ""); SA.cleanup(); }
     btn.textContent = open ? "▲ 收起图解" : "▶ 展开图解";
@@ -987,6 +999,7 @@
     j("data/news.json").catch(function () { return { editions: [] }; }),
   ]).then(function (r) {
     PLAN = r[0];
+    resetOldCheckins();
     const switcher = document.getElementById('track-switch');
     switcher.href = './' + trackQuery(!legacy) + '#seq';
     if (legacy) {
@@ -1006,6 +1019,6 @@
     if (window.NewsTab) NewsTab.init(NEWS, function () { return state; });
     (r[1].days || []).forEach(function (x) { if (x && validRecord(x.date,x.level) && (RANK[x.level] > (RANK[REPO[x.date]] || 0))) REPO[x.date] = x.level; });
     route();
-    if (readSync()) cloudSync().then(refreshAfterSync);
+    if (!override && readSync()) cloudSync().then(refreshAfterSync);
   }).catch(function (e) { $app.innerHTML = '<p class="loading">加载失败：' + esc(e.message) + "。刷新页面再试。</p>"; });
 })();

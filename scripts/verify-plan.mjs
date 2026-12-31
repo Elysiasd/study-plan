@@ -4,10 +4,14 @@ import fs from "node:fs";
 const p = JSON.parse(fs.readFileSync(new URL("../data/plan.json", import.meta.url)));
 const fail = (m) => { console.error("FAIL:", m); process.exitCode = 1; };
 if (p.days.length !== 90) fail("天数 " + p.days.length);
+if (p.start !== '2026-12-31') fail('新起点');
+const lessons=p.days.filter(d=>d.type==='study').map(d=>d.lessonId);
+if (lessons.length!==77 || lessons.some((id,i)=>id!==i+1+Math.floor((i+1)/6))) fail('归档课号顺序');
 const WD = ["日", "一", "二", "三", "四", "五", "六"];
 p.days.forEach((d, i) => {
-  const t = new Date(Date.UTC(2026, 11, 8) + i * 86400000);
+  const t = new Date(Date.parse(p.start) + i * 86400000);
   const iso = t.toISOString().slice(0, 10);
+  if (d.week !== Math.floor((i+3)/7)+1) fail("周次 "+d.n);
   if (d.n !== i + 1) fail("n " + d.n);
   if (d.date !== iso) fail(`日期 ${d.n}: ${d.date} != ${iso}`);
   if (d.weekday !== t.getUTCDay() || d.wd !== "周" + WD[t.getUTCDay()]) fail("星期 " + d.n);

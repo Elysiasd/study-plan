@@ -1,4 +1,4 @@
-import { queue } from "./schedule.mjs";
+import { queue } from "./schedule.mjs?v=5";
 
 // today 已是北京日历日（YYYY-MM-DD）；界面只传入当天暂缓的技能 ID。
 export function dailyPlan(skills, attempts, today, dayNumber, deferredIds = [], assessments = []) {

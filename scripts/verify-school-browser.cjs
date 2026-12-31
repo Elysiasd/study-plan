@@ -27,19 +27,19 @@ async function run() {
       await page.getByRole('button', { name: '提交答案' }).click();
       await el('#why').waitFor();
     };
-    await day('2027-01-02');
+    await day('2027-01-23');
     await page.goto(new URL('?track=backend',base).href);
     await el('.school-entry button').click();
     await page.reload();
     await el('.desk').waitFor();
     assert.equal(await el('.school-entry').count(), 0);
 
-    await day('2027-01-03'); // Sunday
+    await day('2027-01-24'); // Sunday
     await page.reload();
     await el('.school-entry a').click();
     await el('#prompt').waitFor();
     assert.match(await el('#daily').innerText(), /上限 1/);
-    const checkins = await read('studyplan.checkins.v1');
+    const checkins = await read('studyplan.checkins.v2');
     await el('#defer').click();
     assert.equal(await read(journal), null);
     await page.reload();
@@ -54,7 +54,7 @@ async function run() {
     await el('#mistakes summary').click();
     assert.match(await el('#mistakes').innerText(), /关闭不会丢弃/);
 
-    await day('2027-01-04');
+    await day('2027-01-25');
     await page.reload();
     assert.match(await el('#prompt').innerText(), /日志合并器/);
     await submit(2);
@@ -65,17 +65,17 @@ async function run() {
     assert.equal(await el('fieldset').count(), 0);
     assert.match(await el('#report').innerText(), /1 \/ 1/);
     await el('#week').selectOption('-1');
-    assert.match(await el('#report').innerText(), /12 月 28 日/);
+    assert.match(await el('#report').innerText(), /1 月 18 日/);
     assert.match(await el('#report').innerText(), /Go channel/);
 
     await page.setViewportSize({width: 375, height: 800});
     await page.emulateMedia({colorScheme: 'dark'});
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     const old = await read(journal);
-    await page.goto(new URL('?track=backend&today=2027-01-02#today', base).href);
+    await page.goto(new URL('?track=backend&today=2027-01-23#today', base).href);
     await el('.school-entry a').click();
     await el('#prompt').waitFor();
-    assert(page.url().includes('today=2027-01-02'));
+    assert(page.url().includes('today=2027-01-23'));
     await el('#defer').click();
     await submit(1);
     assert.equal(await read(journal), old);
@@ -85,7 +85,7 @@ async function run() {
     await el('#reset').click();
     assert.equal(await read(journal), null);
     assert.equal(await read('studyplan.school.defer.v1'), null);
-    assert.equal(await read('studyplan.checkins.v1'), checkins);
+    assert.equal(await read('studyplan.checkins.v2'), checkins);
     assert.deepEqual(errors, []);
     console.log('OK school browser: home, limits, defer, retest, mistakes, report, mobile, preview, reset');
   } finally {

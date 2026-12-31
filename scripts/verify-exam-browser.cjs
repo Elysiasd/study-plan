@@ -40,7 +40,7 @@ async function run(){
       const page=await browser.newPage({serviceWorkers:'block',viewport:{width:375,height:810}});
       page.on('pageerror',e=>errors.push(String(e)));
       await page.route('**/*',intercept);
-      await page.clock.setFixedTime(new Date('2026-12-29T07:00:00Z'));
+      await page.clock.setFixedTime(new Date('2027-01-21T07:00:00Z'));
       page.setDefaultTimeout(10000);
       await page.goto(school);
       await page.locator('#cloud-link').waitFor();
@@ -48,7 +48,7 @@ async function run(){
       return page;
     };
     const a=await device();
-    const old = {skillId:'go-channel',questionId:'channel-samples',correct:false,date:'2026-12-28'};
+    const old = {skillId:'go-channel',questionId:'channel-samples',correct:false,date:'2027-01-20'};
     await a.evaluate(([k,r])=>localStorage.setItem(k,JSON.stringify([r])),[historyKey,old]);
     await a.reload();
     await a.locator('#cloud-toggle').waitFor();
@@ -95,7 +95,7 @@ async function run(){
     assert.equal(writes,3);
     assert(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     const n=calls;
-    await b.goto(school+'&today=2027-01-04');
+    await b.goto(school+'&today=2027-01-25');
     await b.locator('#prompt').waitFor();
     assert(!await b.locator('#cloud').isVisible());
     assert.equal(calls,n);

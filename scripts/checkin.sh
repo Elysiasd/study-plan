@@ -50,7 +50,7 @@ if (!Number.isFinite(t) || new Date(t).toISOString().slice(0, 10) !== date || da
   console.error(`bad date: ${date} (expected ${start} … ${today})`); process.exit(2);
 }
 const j = JSON.parse(fs.readFileSync(file, "utf8"));
-const map = new Map((j.days || []).map((d) => [d.date, d.level]));
+const map = new Map((j.days || []).filter(d => d.date >= start).map((d) => [d.date, d.level]));
 if (level === "none") map.delete(date); else map.set(date, level);
 j.note = j.note || "学习计划打卡记录（私有仓库，仅存日期与等级）";
 j.days = [...map.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([date, level]) => ({ date, level }));

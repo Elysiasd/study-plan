@@ -40,7 +40,7 @@ for (const [index, skill] of skills.entries()) {
   assert(!days.has(day), `第 ${day} 天有多个技能`);
   days.add(day);
 
-  const matches = plan.days.filter(d => d.n === day);
+  const matches = plan.days.filter(d => d.lessonId === day);
   assert.equal(matches.length, 1, `计划中第 ${day} 天应恰好出现一次`);
   const [entry] = matches;
   const keyword = topics.get(day);

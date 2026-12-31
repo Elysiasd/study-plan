@@ -1,6 +1,6 @@
-import { dailyPlan } from './daily.mjs?v=3';
+import { dailyPlan } from './daily.mjs?v=4';
 import { skillProfiles } from './profile.mjs';
-import { queue } from './schedule.mjs?v=4';
+import { queue } from './schedule.mjs?v=5';
 import { dateText } from './dates.mjs?v=1';
 
 const DAY = 86400000;

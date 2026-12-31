@@ -1,4 +1,4 @@
-// The original calendar stays immutable: a check-in is a date, not credit for a new lesson.
+// Course IDs stay fixed when Sunday reviews move to new dates.
 (function (root) {
   'use strict';
   const parts = ['foundations','vector','systems','capstone'];
@@ -9,13 +9,13 @@
     '毕设实证':'app', '研究与求职':'app', '周日复盘':'rev',
   };
   const phases = [
-    [1,22,'基础回查','补齐向量、内存与实验设计。不必补打卡。'],
+    [1,22,'基础回查','从照片、向量、内存到实验设计。'],
     [23,48,'向量数据库毕设','从一句找图需求到带过滤的检索系统，交付查询集和消融表。'],
     [49,76,'AI Infra','跟踪数据从 SSD 到 GPU 的路径，交付吞吐、延迟与显存预算。'],
     [77,90,'答辩、读研与求职','复现一张论文图，用同一组证据写研究提案和面试陈述。'],
   ];
   const reviews = [
-    '画出照片、元数据和向量之间的关系，估算百万条记录占用的空间。',
+    '画出照片、元数据和向量之间的关系，解释点积为何受长度影响。',
     '从页、缓存行到批处理，选一个最可能限制查询延迟的环节，说明怎么测。',
     '交一张含数据版本、真值、查询集和 P95 定义的实验卡。',
     '拿一条新的找图请求，写出语义主体、硬条件、偏好和一条反例。',
@@ -32,12 +32,12 @@
   function build(calendar, lessons) {
     const byDay = new Map(lessons.map(item => [item.day, item]));
     if (byDay.size !== lessons.length || lessons.length !== calendar.stats.studyDays) throw Error('课程日数量异常');
-    const days = calendar.days.map(({n,date,week,weekday,wd,type,minutes}) => {
+    const days = calendar.days.map(({n,date,week,weekday,wd,type,minutes,lessonId}) => {
       const base = {n,date,week,weekday,wd,type,minutes};
       if (type === 'sun') return {...base,mod:'周日复盘',sun:reviews[week-1]};
-      const item = byDay.get(n);
+      const item = byDay.get(lessonId);
       if (!item || !Object.hasOwn(modules,item.mod)) throw Error(`缺少第 ${n} 天课程`);
-      return {...base,...item};
+      return {...base,...item,lessonId,day:n};
     });
     return {days, start:calendar.start,cycle:calendar.cycle,minutes:calendar.minutes,glossary:[],
       stats:{days:days.length,studyDays:lessons.length,sundays:reviews.length}};

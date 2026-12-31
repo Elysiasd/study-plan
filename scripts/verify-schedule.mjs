@@ -63,7 +63,7 @@ test("北京日历按自然日跨闰日、月末、年末和海外夏令时切�
   assert.equal(summary([attempt("2026-03-07", 1), attempt("2026-03-10", 2)]).due, "2026-03-17");
 });
 
-test("队列先按到期日和 day，再按新技能 day；只对新技能限制进度", () => {
+test("队列先按到期日和 day，再按新技能 day；重开课表后已学技能也按课表开放", () => {
   const early = skill("early", 12);
   const retry = skill("retry", 4);
   const stable = skill("stable", 2);
@@ -76,8 +76,8 @@ test("队列先按到期日和 day，再按新技能 day；只对新技能限制
     attempt(today, 1, false, "waiting"), attempt("2026-12-29", 1, true, "new1"),
   ]);
   const result = queue(skills, attempts, today, 4);
-  assert.deepEqual(result, [early, stable, retry, new1, new4]);
-  assert.equal(result[0], early);
+  assert.deepEqual(result, [stable, retry, new1, new4]);
+  assert.equal(queue(skills, attempts, today, 12)[0], early);
 });
 
 test("队列无可练习项时返回空数组，同日新技能保持输入顺序", () => {

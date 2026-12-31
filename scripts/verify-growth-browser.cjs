@@ -36,7 +36,7 @@ async function main() {
       assert.match(await el(selector).innerText(), pattern);
     };
     const noOverflow = async () => assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
-    await page.clock.setFixedTime(new Date('2027-01-19T07:00:00Z'));
+    await page.clock.setFixedTime(new Date('2027-01-26T07:00:00Z'));
     await page.goto(school);
     await el('#practice input').first().check();
     await el('nav a[href="#profile"]').click();
@@ -94,7 +94,7 @@ async function main() {
     await has('#growth-note', /暂无|还没有/);
     await noOverflow();
     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),JSON.stringify(synthetic));
-    await page.goto(school+'&today=2027-01-19#profile');
+    await page.goto(school+'&today=2027-01-26#profile');
     await has('#growth-note',/暂无|还没有/);
     assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),JSON.stringify(synthetic));
     await page.goto(school+'#profile');

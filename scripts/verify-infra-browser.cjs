@@ -13,7 +13,7 @@ async function run(){
       if(q.method()==='GET' && new URL(q.url()).origin===base.origin) return r.continue();
       errors.push('unexpected request');return r.abort();
     });
-    await p.clock.setFixedTime(new Date('2026-12-30T10:00:00Z'));
+    await p.clock.setFixedTime(new Date('2027-01-22T10:00:00Z'));
     const el=s=>p.locator(s);
     const goto=path=>p.goto(new URL(path,base).href);
     const has=async(s,re)=>assert.match(await el(s).innerText(),re);

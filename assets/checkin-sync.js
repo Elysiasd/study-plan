@@ -143,12 +143,19 @@
 
   /* opts: {token, repo, file?, branch?, local, base, fetchImpl?, message?}
      -> {days, pushed, sha, attempts}. Retries on a concurrent update (optimistic lock). */
+  function since(map, start) {
+    if (!start || !map) return map;
+    return Object.fromEntries(Object.entries(map).filter(([date]) => date >= start));
+  }
   function sync(o) {
     var attempts = 0;
     function once() {
       attempts++;
       return pull(o).then(function (got) {
-        var r = reconcile(o.local, got.days, o.base === undefined ? null : o.base);
+        // Filter all three inputs on every retry. Never merge a retired date
+        // back into a fresh cycle, even if an old browser republished it.
+        var r = reconcile(since(o.local, o.start), since(got.days, o.start), since(o.base, o.start));
+        if (o.start && !same(r.days, got.days)) r.push = true;
         if (!r.push) return { days: r.days, pushed: false, sha: got.sha, attempts: attempts };
         return put(Object.assign({}, o, { days: r.days, sha: got.sha })).then(function (w) {
           return { days: r.days, pushed: true, sha: w.sha, attempts: attempts };

@@ -15,7 +15,7 @@
       `<a href="#day/${first}"><span>第 ${first}–${last} 天</span><b>${title}</b><small>${summary}</small></a>`).join('') + '</div>';
   }
   function review(d, days) {
-    const back = d.n === 1 || d.n === 23 ? null : days.slice(0,d.n-1).reverse().find(x=>x.type==='study');
+    const back = d.n === 1 ? null : days.slice(0,d.n-1).reverse().find(x=>x.type==='study');
     return back ? {title:back.ask,answer:back.answer,day:back.n} : {
       title:'找两张海湾的帆船照片，越清楚越好。哪些要求是必须满足的？',
       answer:'先确认“海湾”指拍摄地点还是画面内容。数量是上限，清晰度是偏好，不能用无关照片凑数。',
@@ -67,9 +67,9 @@
     });
   }
   function extension(d) {
-    if (![33,42,47,79].includes(d.n)) return '';
+    if (![33,42,47,79].includes(d.lessonId)) return '';
     return `<div class="kp"><h4>进阶实验 · 用 Milvus Lite 验证过滤顺序</h4>
-      <p>用第 47 天的五条虚构记录建立临时数据库。先用 Python 穷举合格项，再核对向量库结果，最后故意把过滤放到截断之后。</p>
+      <p>用第 48 天的五条虚构记录建立临时数据库。先用 Python 穷举合格项，再核对向量库结果，最后故意把过滤放到截断之后。</p>
       <p><a href="labs/filtered_search.py" download>下载 filtered_search.py</a> · 已安装 uv 时，在下载目录运行：</p>
       <figure class="code-card"><pre tabindex="0"><code>uv run --python 3.12 filtered_search.py</code></pre></figure>
       <p class="note">可选扩展。首次可能下载 Python 和依赖，不需要账户、GPU 或真实照片。脚本只操作临时库，退出后清理。</p>
@@ -89,11 +89,11 @@
     }
     const example = `<figure class="code-card"><figcaption class="code-head"><b>最小实验</b><span class="code-lang">Python 3</span></figcaption><pre tabindex="0" aria-label="Python 示例"><code>${hiCode(d.code,'py')}</code></pre></figure>`;
     if (i===1) {
-      const ref = d.n===33 ? ['Milvus Lite · 本地向量数据库入门','https://milvus.io/docs/milvus_lite.md'] : references[d.mod];
-      return `<p class="lone">${esc(d.concept)}</p>` + simulator(d.n) + example +
+      const ref = d.lessonId===33 ? ['Milvus Lite · 本地向量数据库入门','https://milvus.io/docs/milvus_lite.md'] : references[d.mod];
+      return `<p class="lone">${esc(d.concept)}</p>` + simulator(d.lessonId) + example +
         (ref ? `<a class="infra-ref" target="_blank" rel="noopener" href="${ref[1]}">${ref[0]} ↗</a>` : '');
     }
-    if (i===2) return `<p>${esc(d.lab)}</p>` + simulator(d.n) + example +
+    if (i===2) return `<p>${esc(d.lab)}</p>` + simulator(d.lessonId) + example +
       '<p class="note">复制到本机 Python 3 运行，只需标准库。先预测输出，再改一个变量重跑。</p>' + reveal('核对实验结果与适用边界',d.check) + extension(d);
     if (i===3) return '<p>关掉示例，用新输入推导一次。说清适用条件，并举一个会改变结论的反例。</p>'+reveal('答完再核对',d.answer);
     return `<p class="lone">${esc(d.output)}</p><p>按「问题 → 对照 → 结果 → 局限」写四行。模拟值和实测值分列，没测过的不要填。复盘后再到下方确认打卡。</p>`;

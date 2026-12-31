@@ -49,9 +49,10 @@ export function queue(skills, attempts, today, dayNumber) {
   const dueNow = [];
   const fresh = [];
   for (const skill of skills) {
+    if (skill.day > dayNumber) continue;
     const { due } = summarize(skill.id, bySkill.get(skill.id) ?? [], today);
     if (due === null) {
-      if (skill.day <= dayNumber) fresh.push(skill);
+      fresh.push(skill);
     } else if (due <= today) {
       dueNow.push({ skill, due });
     }

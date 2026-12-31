@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 const base = new URL(process.argv[2] || 'http://127.0.0.1:8766/').href;
-const fixed = '?today=2026-12-30';
+const fixed = '?today=2027-01-22';
 
 async function examine(browser, width, reducedMotion) {
   const page = await browser.newPage({viewport:{width,height:width>760?960:844},reducedMotion});
@@ -39,7 +39,7 @@ async function examine(browser, width, reducedMotion) {
   assert(!await loc('.path').isVisible());
   await page.keyboard.press('Escape');
   assert(await loc('.path').isVisible());
-  await page.goto(base + '?today=2026-12-27#today');
+  await page.goto(base + '?today=2027-01-03#today');
   await loc('.plane').waitFor();
   assert.equal(await loc('.path .node').count(),1);
   assert.equal(await loc('.node small').innerText(),'10 分钟');

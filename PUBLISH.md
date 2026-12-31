@@ -41,8 +41,8 @@ scripts/checkin.sh DATE LEVEL [--no-push]
 
 ```bash
 scripts/checkin.sh today full            # 今天完整打卡
-scripts/checkin.sh 2026-12-09 min        # 补记 12-09 最低标准
-scripts/checkin.sh 2026-12-09 none       # 撤销 12-09
+scripts/checkin.sh 2026-12-31 min        # 补记 12-31 最低标准
+scripts/checkin.sh 2026-12-31 none       # 撤销 12-31
 ```
 
 脚本会：用 `gh api` 读取私有仓库的 `checkins.json` → 更新 → 带 `sha` 乐观锁 PUT 回去；可选镜像到 `CHECKIN_MIRROR` 指定的文件。
@@ -62,7 +62,7 @@ scripts/checkin.sh 2026-12-09 none       # 撤销 12-09
 
 ## 维护新主线
 
-课程源为 `data/infra/{foundations,vector,systems,capstone}.json`，按整数 `day` 关联原始日历；周日任务由 `assets/curriculum.js` 提供。更新字段后运行 `node scripts/verify-site.mjs` 与 `node scripts/verify-infra-browser.cjs http://127.0.0.1:8766/`。标准库示例应单独运行，禁止用真实个人数据构造公开课。扩展实验按 README 运行。
+课程源为 `data/infra/{foundations,vector,systems,capstone}.json`，按稳定的 `day` 与 `data/plan.json` 中的 `lessonId` 关联，`n` 是重新排课后的日历日；周日任务由 `assets/curriculum.js` 提供。更新字段后运行 `node scripts/verify-site.mjs` 与 `node scripts/verify-infra-browser.cjs http://127.0.0.1:8766/`。标准库示例应单独运行，禁止用真实个人数据构造公开课。扩展实验按 README 运行。
 
 复测使用 `school/infra-skills.mjs`；`school/skills.mjs` 是归档。两套 ID 不得复用。同步层保留全部 ID，按当前路线投影到复测、班主任、画像、周报中。笔记和暂缓各自隔离。登录与打卡沿用原有设置；量化保持独立。
 
@@ -112,7 +112,7 @@ grep -rniE "[0-9]{11}|@[a-z0-9.-]+\.[a-z]{2,}" . --exclude-dir=.git
 新增一天的内容：
 
 1. 在 `anims-*.js` 里 `SA.def("新id", { title, build() { return [{cap, svg, line?, vars?}] } })`，或者时序图直接写 `seq: { lanes, steps }`（参考 `tcp-3way`）。
-2. 在 `learn.js` 的 `days` 里按计划的序列天数加一项，`points[].anim` 填动图 id（可以是数组）；算法在 `algos` 里按题号加。
+2. 在 `learn.js` 的 `days` 里按稳定 `lessonId` 加一项，`points[].anim` 填动图 id（可以是数组）；算法在 `algos` 里按题号加。
 3. 本地预览：`python3 -m http.server 8765`，打开 `http://localhost:8765/#day/N`；用 `node scripts/verify-site.mjs` 校验动图注册和帧生成，并检查浏览器控制台错误。
 4. 八股 tab 会自动给有内容的知识点加「展开图解」，90 天列表会显示动图数量。
 
@@ -152,7 +152,7 @@ scripts/add-news.sh weekly 2026-12-07 "<SRC>"         # 周报，日期用那一
 
 - 构建失败多半是新一期用了 `news/build/kit.tsx` 里没有的组件，补上同名组件再运行，不要推送半成品。
 - 这一步不会改动任何例行任务；日报、周报例行任务目前不会自动调用这个脚本。
-- 资讯页面跟随学习计划的主题（`studyplan.theme`），只在点主题按钮时写入该键；不读写打卡记录 `studyplan.checkins.v1`。
+- 资讯页面跟随学习计划的主题（`studyplan.theme`），只在点主题按钮时写入该键；不读写打卡记录 `studyplan.checkins.v2`。
 
 
 ## 技能复测（`school/`）

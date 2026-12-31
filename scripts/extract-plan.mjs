@@ -18,19 +18,12 @@ function arr(name) {
   if (!m) throw new Error(`找不到 ${name}`);
   return (0, eval)("(" + m[1] + ")");
 }
-const LEARN = arr("LEARN"), SUN = arr("SUN"), THEMES = arr("THEMES"), GLOSS = arr("GLOSS"), P1 = arr("P1LATER");
+const LEARN = arr("LEARN"), THEMES = arr("THEMES"), GLOSS = arr("GLOSS"), P1 = arr("P1LATER");
 const CYCLE = +text.match(/const CYCLE = (\d+)/)[1];
-const [, Y, Mo, D] = text.match(/const BASE = Date\.UTC\((\d+), (\d+), (\d+)\)/).map(Number);
-const BASE = Date.UTC(Y, Mo, D);
+// Keep the live restart date and stable lesson IDs when refreshing archived content.
+const calendar = JSON.parse(fs.readFileSync(path.join(root, 'data/plan.json'), 'utf8'));
+if (calendar.cycle !== CYCLE || calendar.stats.studyDays !== LEARN.length) throw Error('课表长度不匹配');
 const slugs = JSON.parse(fs.readFileSync(path.join(root, "data/lc-slugs.json"), "utf8"));
-
-const WD = ["日", "一", "二", "三", "四", "五", "六"];
-const p2 = (x) => String(x).padStart(2, "0");
-const isoOf = (n) => { const t = new Date(BASE + (n - 1) * 86400000); return `${t.getUTCFullYear()}-${p2(t.getUTCMonth() + 1)}-${p2(t.getUTCDate())}`; };
-const wdOf = (n) => new Date(BASE + (n - 1) * 86400000).getUTCDay();
-const isSun = (seq) => seq % 7 === 6;
-const sundaysBefore = (seq) => (seq < 6 ? 0 : Math.floor((seq - 7) / 7) + 1);
-const learnIndex = (seq) => seq - 1 - sundaysBefore(seq);
 
 function parseAlgo(raw) {
   const m = raw.match(/^(\d+) (.+?)(?:（(限时重写|重做)）)?$/);
@@ -45,18 +38,13 @@ function parseAlgo(raw) {
   };
 }
 
-const days = [];
-for (let n = 1; n <= CYCLE; n++) {
-  const seq = n, d = { n, date: isoOf(n), weekday: wdOf(n), wd: "周" + WD[wdOf(n)], week: Math.floor(n / 7) + 1 };
-  if (isSun(seq)) {
-    Object.assign(d, { type: "sun", mod: "周日复盘", sun: SUN[Math.floor((seq - 6) / 7)], minutes: 10 });
-  } else {
-    const L = LEARN[learnIndex(seq)];
-    Object.assign(d, { type: "study", mod: L.mod, review: !L.mod.startsWith("复习") ? false : true, bagu: L.bagu, algo: parseAlgo(L.algo), micro: L.micro, minutes: 45 });
-    d.reviewMod = d.review; delete d.review;
-  }
-  days.push(d);
-}
+let index = 0;
+const days = calendar.days.map(({n,date,weekday,wd,week,type,lessonId,sun}) => {
+  const base = {n,date,weekday,wd,week};
+  if (type === 'sun') return {...base,type,mod:'周日复盘',sun,minutes:10};
+  const L = LEARN[index++];
+  return {...base,lessonId,type,mod:L.mod,bagu:L.bagu,algo:parseAlgo(L.algo),micro:L.micro,minutes:45,reviewMod:L.mod.startsWith('复习')};
+});
 // “复习昨天”的文案（与计划页一致）
 days.forEach((d, i) => {
   if (d.n === 1) { d.reviewText = "第一天：先花 5 分钟看懂本页的打卡规则和最小完成标准。"; return; }
@@ -67,7 +55,7 @@ const learnDays = days.filter((d) => d.type === "study");
 const themes = THEMES.map((t) => ({ name: t.name, from: learnDays[t.from].n, to: learnDays[t.to].n }));
 const plan = {
   title: "面试学习习惯计划（抓重点 · 每天 45 分钟）",
-  start: isoOf(1), cycle: CYCLE, tz: "Asia/Shanghai",
+  start: calendar.start, cycle: CYCLE, tz: "Asia/Shanghai",
   minutes: { study: 45, sun: 10, min: 15 },
   stats: {
     days: days.length, studyDays: learnDays.length, sundays: days.length - learnDays.length,
