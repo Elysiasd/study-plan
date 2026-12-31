@@ -8,8 +8,8 @@
     "check": "海湾入围A、D、E，综合分依次83、80、71，交付A、D。只看帆船分则D、A。B虽有99分却跨年，C地点不符。雪谷返回空列表，不能用其他地点补足两张。",
     "output": "5分钟：交一张五行决策表，每行写淘汰理由或综合分，并用一句话向用户解释为何A排在D前。",
     "code": "photos = [('A',2024,'海湾',80,95), ('B',2023,'海湾',99,99),\n          ('C',2024,'山谷',95,90), ('D',2024,'海湾',85,60), ('E',2024,'海湾',70,75)]\nplace = '海湾'\nw, v = 0.8, 0.2\nscores = {i:w*s+v*c for i,y,p,s,c in photos if y == 2024 and p == place}\nranked = sorted(scores, key=lambda i: (-scores[i], i))\nprint('合格照片及综合分', scores)\nprint('交付前两张', ranked[:2])",
-    "ask": "“越清楚越好”改成“清晰分至少85”，应在哪一步修改？",
-    "answer": "把清晰分≥85加入硬过滤，合格者再按帆船分排。本例只有A合格。"
+    "ask": "用户要两张 2024 年在海湾拍的帆船照片。符合年份和地点的 A、D、E 清晰分分别为 95、60、75。把“越清楚越好”改成“清晰分至少 85”，应怎样筛选？",
+    "answer": "把清晰分 ≥ 85 和年份、地点一起作为硬条件，再对合格照片按帆船分排序。只有 A 达标，不能拿 D 或 E 凑第二张。"
   },
   {
     "day": 24,
@@ -20,8 +20,8 @@
     "check": "四例依次为执行湾区、澄清东岛或西岛、拒绝、拒绝。北岸配10会要求确认地点，配0或11先拒绝。布尔值True不能当作整数1；候选为空也不意味着取消地点限制。",
     "output": "5分钟：交一份通过校验的计划、一份被拒的计划，以及一句能让用户选定中岛位置的追问。",
     "code": "places = {'海湾':['湾区'], '中岛':['东岛','西岛']}\ndef validate(p):\n    if not isinstance(p, dict) or set(p) != {'subject','place','k'}: return '拒绝'\n    if any(not isinstance(p[f], str) or not p[f].strip() for f in ('subject','place')): return '拒绝'\n    if type(p['k']) is not int or not 1 <= p['k'] <= 10: return '拒绝'\n    choices = places.get(p['place'].strip(), [])\n    if len(choices) != 1: return '澄清：' + ('或'.join(choices) or '请确认地点')\n    return '执行：' + choices[0]\nbase = dict(subject='帆船', place='海湾', k=2)\nfor plan in [base, dict(base,place='中岛'), dict(base,k=True), dict(base,year=2024)]:\n    print(plan, validate(plan))",
-    "ask": "如果计划含有尚不支持的年份字段，为什么不能只执行另外三个字段？",
-    "answer": "年份可能是硬条件。丢弃它会扩大结果范围，应拒绝并说明暂不支持，或扩展计划并补齐校验。"
+    "ask": "找图接口只支持主题、地点和数量。用户还要求“仅限 2024 年”，能忽略年份，照常执行其余三个字段吗？",
+    "answer": "“仅限 2024 年”是硬条件，忽略它可能返回其他年份的照片。接口应明确拒绝不支持的条件，或先增加年份字段和校验。"
   },
   {
     "day": 25,
@@ -32,8 +32,8 @@
     "check": "原区间为UTC的2024-01-31 16:00至2024-02-29 16:00，含第2、3条。跨年时两端为2023-11-30和2023-12-31的16:00，原样本无命中。闭合右端会误收第4条。固定偏移仅适合本例，不能替代有夏令时的地区规则。",
     "output": "5分钟：交一行带时区的区间表达式和四个边界断言，注明参照日期，供下次回归测试。",
     "code": "from datetime import datetime, timedelta, timezone\nlocal = timezone(timedelta(hours=8))\nnow = datetime(2024,3,15,tzinfo=local)\nend = now.replace(day=1, hour=0, minute=0, second=0, microsecond=0)\nstart = (end - timedelta(days=1)).replace(day=1)\na, b = [t.astimezone(timezone.utc) for t in (start,end)]\ntimes = ['2024-01-31T15:59:59','2024-01-31T16:00:00',\n         '2024-02-29T15:59:59.999999','2024-02-29T16:00:00']\nprint('UTC起点与排除终点', a, b)\nfor t in times:\n    print(t, '命中', a <= datetime.fromisoformat(t+'+00:00') < b)",
-    "ask": "直接用参照时刻减30天，为什么不等于上个月？",
-    "answer": "那得到滚动窗口的起点，保留日内时刻，且自然月可能有28至31天，边界不一定是月初。"
+    "ask": "用户在 2024 年 3 月 15 日查询“上个月”的照片。为什么把查询时刻减去 30 天，不能得到上个月的起点？",
+    "answer": "查询时刻减 30 天得到滚动窗口的起点，不是自然月边界。应在用户时区取 2 月 1 日零点至 3 月 1 日零点，包含起点、不含终点。"
   },
   {
     "day": 26,
@@ -44,7 +44,7 @@
     "check": "半径500时A距离500、D距离0，均在圈内；B约565.7米，过方框但在圈外；C未知。半径499或0都只保留D。原半径下直接排除圈内会得到B、C，严格圈外只有B。经纬度不能直接当米计算。",
     "output": "5分钟：交一张含编号、方框结果、距离和三态标签的表，另写一句面向用户的位置缺失提示。",
     "code": "from math import hypot\npoints = {'A':(300,400), 'B':(400,400), 'C':None, 'D':(0,0)}\nr = 500\nfor i, xy in points.items():\n    if xy is None:\n        print(i, '位置未知')\n        continue\n    d = hypot(*xy)\n    print(i, '过方框', max(map(abs,xy)) <= r, '米', round(d,1), '圈内' if d <= r else '圈外')",
-    "ask": "若允许补充展示无坐标照片，怎样避免误导？",
+    "ask": "用户要看当前位置 500 米内的照片。产品还想展示缺少坐标的照片，怎样避免把它们误报为圈内命中？",
     "answer": "把未知照片放在单独标注的候选区，不能混入已证实圈内的结果，也不把它们计为位置命中。"
   },
   {
@@ -56,8 +56,8 @@
     "check": "原始A的内积和余弦均为1；B为2和约0.707，两个榜首不同；C内积为0、余弦未定义。缩放B后内积降为0.5，余弦不变。零查询下所有内积为0，所有余弦均未定义。",
     "output": "5分钟：交两列分数和两份排名，并口述把所有非零向量归一化后为何能用内积算余弦。",
     "code": "from math import hypot\nq = (1,0)\nphotos = {'A':(1,0), 'B':(2,2), 'C':(0,0)}\nfor i, x in photos.items():\n    dot = sum(a*b for a,b in zip(q,x))\n    scale = hypot(*q) * hypot(*x)\n    cos = round(dot/scale,3) if scale else '未定义'\n    print(i, '内积', dot, '余弦', cos)",
-    "ask": "若只把查询向量归一化，按内积排一定等同按余弦排吗？",
-    "answer": "不一定。候选长度仍会影响内积，例中的查询已经是单位向量，两个榜首仍然不同。"
+    "ask": "查询向量为 (1, 0)，候选 A 为 (1, 0)，B 为 (2, 2)。只归一化查询向量，按内积和按余弦相似度排序，第一名会相同吗？",
+    "answer": "不同。内积为 1 和 2，B 第一；余弦分别为 1 和约 0.707，A 第一。只归一化查询，候选向量的长度仍会影响内积。"
   },
   {
     "day": 29,
@@ -68,7 +68,7 @@
     "check": "C、A都得5分，B得4分，D得3分。K为2时返回A、C，反转输入不变。K为0时空，K为8时依次为A、C、B、D。约定K非负、编号唯一；不能用负数切片表达无效K。",
     "output": "5分钟：交一张四步候选变化表，并用一句话区分“少保存分数”和“少计算分数”。",
     "code": "from heapq import nsmallest\nq, k = (2,1), 2\nrows = [('C',(2,1)), ('B',(1,2)), ('A',(1,3)), ('D',(0,3))]\ndef key(row):\n    i, x = row\n    return (-sum(a*b for a,b in zip(q,x)), i)\nassert k >= 0\nfull = sorted(map(key,rows))[:k]\nbest = nsmallest(k, map(key,rows))\nassert best == full\nprint('两种算法一致，编号与内积', [(i,-s) for s,i in best])",
-    "ask": "若K远小于照片数N，堆选择能省去全库打分吗？",
+    "ask": "在没有索引的精确检索中，若只需要 N 张照片中得分最高的 K 张，维护大小为 K 的堆能省去全库打分吗？",
     "answer": "不能。它仍扫描N条，只把候选存储压到约K条，选择阶段通常只需约N log K次比较。"
   },
   {
@@ -80,8 +80,8 @@
     "check": "先过滤得到B、E；候选池深度为2、3、4时均只有B，深度5才得到B、E。若E不合格，两种方法最终都只能返回B，这时是库内不足，不应归因于候选截断。",
     "output": "5分钟：交一张候选深度与合格数量的对照表，并写明候选不足时何时继续扩搜、何时停止。",
     "code": "rows = [('A',99,False), ('B',96,True), ('C',94,False), ('D',90,False), ('E',87,True)]\nk = 2\nkey = lambda row: (-row[1],row[0])\npre = sorted((r for r in rows if r[2]), key=key)[:k]\nprint('先过滤', [r[0] for r in pre])\nrank = sorted(rows, key=key)\nfor depth in range(k,len(rows)+1):\n    post = [i for i,s,ok in rank[:depth] if ok][:k]\n    print('先取', depth, '再过滤', post)",
-    "ask": "把候选池永久设为两倍K，能保证返回足量合格项吗？",
-    "answer": "不能。本例两倍K为4，第二张合格照片排第五；合格项还可能全部集中在榜尾。"
+    "ask": "要返回 2 张合格照片，只有全库排名第 2 和第 5 的照片合格。先取前 4 张再过滤，能返回几张？把候选数固定为目标数量的两倍可靠吗？",
+    "answer": "只能返回第 2 名。第 5 名在过滤前就被截掉了。合格项还可能集中在榜尾，所以固定倍数不能保证足量。"
   },
   {
     "day": 31,
@@ -104,7 +104,7 @@
     "check": "常数2时A为1/3＋1/5≈0.5333，B为0.5，D约0.3333，C为0.2。常数0时A约1.3333，B与D同为1，按编号B在前。只用语义榜时D消失。每一路需先去重，不能让同一照片重复投票。",
     "output": "5分钟：交四行融合得分表，附一句说明为什么数量、日期等硬条件不能作为普通投票加入。",
     "code": "from collections import defaultdict\nlists = [['A','B','C'], ['D','B','A']]\nc = 2\nscores = defaultdict(float)\nfor ranking in lists:\n    for rank,i in enumerate(dict.fromkeys(ranking),1):\n        scores[i] += 1/(c+rank)\nfor i in sorted(scores, key=lambda i:(-scores[i],i)):\n    print('融合名次对应照片', i, '总分', round(scores[i],4))",
-    "ask": "如果一张相关照片没进任何一路候选榜，融合还能把它找回来吗？",
+    "ask": "把图像检索榜和图注检索榜按名次融合。如果目标照片在两张候选榜上都没出现，单靠融合能把它找回来吗？",
     "answer": "不能。融合只重排候选并集，需要加深某路候选池或增加新的召回方式。"
   },
   {
@@ -116,7 +116,7 @@
     "check": "默认B、C、D被拒绝，库中只有A和E，查询海湾返回A，内积1。第二次A改到山谷后仍有两条，但海湾为空。若再把B改成(0.5,0.5)，总数为3，海湾只返回B，内积0.5。",
     "output": "5分钟：交一份六项入库清单，列出主键、维数、度量、版本、元数据和重复写策略，并附一次失败样例。",
     "code": "from math import isfinite\nrows = [('A',(1,0),'海湾',1), ('A',(1,0),'海湾',1), ('B',(1,),'海湾',1),\n        ('C',(1,0),'海湾',2), ('D',(float('nan'),0),'海湾',1), ('E',(0,1),'山谷',1)]\nstore, q = {}, (1,0)\nfor i,x,place,version in rows:\n    if len(x) != 2 or version != 1 or not all(map(isfinite,x)):\n        print('拒绝写入',i)\n        continue\n    store[i] = (x,place)\nscores = {i:sum(a*b for a,b in zip(q,x)) for i,(x,p) in store.items() if p == '海湾'}\nprint('记录数',len(store),'海湾内积',scores)",
-    "ask": "换了不兼容的编码版本，为什么用相同编号逐条覆盖仍有风险？",
+    "ask": "新旧图像编码器的向量空间不兼容。保持照片 ID 不变，在同一个在线索引里逐条覆盖旧向量，有什么风险？",
     "answer": "迁移中同一集合会混有两套空间。可分集合重建并核对覆盖率和样例，再让查询端与集合一起切换。"
   },
   {
@@ -128,7 +128,7 @@
     "check": "上层从S到A。底层依次展开A、B、C，预算1和2时已发现的最近点都是A，预算3时发现D，距离0。删去C到D的边后，从A无法发现D。发现节点和展开节点不是同一件事。",
     "output": "5分钟：交一幅两层图，标出每次展开后的待访问节点和最佳已知节点，口述一次绕路成功的过程。",
     "code": "from heapq import heappop, heappush\nx = {'S':9, 'A':3, 'B':4, 'C':5, 'D':0}\ngraph = {'A':'BC', 'B':'A', 'C':'AD', 'D':'C'}\nd = lambda i: abs(x[i]-0)\nentry = min('SA',key=d)\nfor budget in (1,2,3):\n    todo, seen, path = [(d(entry),entry)], {entry}, []\n    while todo and len(path) < budget:\n        _,i = heappop(todo)\n        path.append(i)\n        for j in graph[i]:\n            if j not in seen:\n                seen.add(j); heappush(todo,(d(j),j))\n    print('上层入口',entry,'展开',path,'已发现最近点',min(seen,key=d))",
-    "ask": "把搜索预算调大，为何通常有利于召回却不等于精确搜索？",
+    "ask": "在分层近邻图中，查询时允许展开更多节点。为什么这通常有利于召回，却不能保证找到全库最近邻？",
     "answer": "更多候选让搜索有机会越过局部最优，但路径可能不可达，预算也仍有限；需用穷举真值实测。"
   },
   {
@@ -140,8 +140,8 @@
     "check": "两个桶分别为A、B和C、D。查询4.9只扫左桶检查2张，返回B，距离1.9；扫全4张返回C，距离0.2。查询5时按较小中心打破平局，单桶仍漏C；查询8时两种配置都命中D。",
     "output": "5分钟：交一张写有中心、分界线和查询点的数轴图，附上探测桶数、扫描量、答案三列记录。",
     "code": "q = 4.9\npoints = {'A':2, 'B':3, 'C':5.1, 'D':9}\nbuckets = {0:[], 10:[]}\nfor i,x in points.items():\n    center = min(buckets,key=lambda c:(abs(c-x),c))\n    buckets[center].append(i)\nprint('分桶',buckets)\norder = sorted(buckets,key=lambda c:(abs(c-q),c))\nfor probes in (1,2):\n    ids = [i for c in order[:probes] for i in buckets[c]]\n    best = min(ids,key=lambda i:(abs(points[i]-q),i))\n    print('桶数',probes,'扫描',len(ids),'最近',best,'距离',round(abs(points[best]-q),2))",
-    "ask": "探测全部桶总能消除所有近似误差吗？",
-    "answer": "本例完整分桶且按原向量精算，所以能。若桶内仍用压缩距离或提前停止，扫遍桶名也不保证精确。"
+    "ask": "IVF 索引把所有向量分进不同的桶。查询时探测了全部桶，是否一定能得到精确的最近邻？请说明桶内打分方式的影响。",
+    "answer": "不一定。所有向量都入桶、逐条按原向量精算且不提前截断时，才相当于穷举。桶内若仍用压缩距离或提前停止，结果仍可能有误差。"
   },
   {
     "day": 37,
@@ -152,8 +152,8 @@
     "check": "两段查表值均为16、36。A编码[1,0]，精确平方距离1.21、估计52；B编码[0,0]，精确18、估计32，榜首翻转。改成4.9后A精确距离平方0.81，但编码与B相同，估计都为32。",
     "output": "5分钟：交两张距离子表、两条编码和一次名次翻转的解释，注明只复排压缩榜首能否纠正错误。",
     "code": "books = [[(0,0),(10,0)], [(0,0),(10,0)]]\nq = (4,0,4,0)\nphotos = {'A':(5.1,0,4,0), 'B':(1,0,1,0)}\ndef sq(a,b):\n    return sum((x-y)**2 for x,y in zip(a,b))\ndef table(x):\n    return [[sq(x[2*j:2*j+2],v) for v in book] for j,book in enumerate(books)]\nlookup = table(q)\nprint('查询平方距离表',lookup)\nfor i,x in photos.items():\n    ids = [row.index(min(row)) for row in table(x)]\n    estimate = sum(row[k] for row,k in zip(lookup,ids))\n    print(i,'编码',ids,'精确',round(sq(q,x),2),'估计',estimate)",
-    "ask": "两段各只有两个代表，理想紧凑编码最少需要几位？",
-    "answer": "每段1位，共2位，可表示4种组合。这不含码本、编号、对齐开销，也不是示例中Python列表的实际大小。"
+    "ask": "用乘积量化把一个向量分成两段，每段独立地从两个代表向量中选一个。只保存两个代表的编号，最少需要多少位？",
+    "answer": "每段用 1 位区分两个代表，共 2 位，可表示 4 种组合。这里不计码本、记录 ID 和字节对齐的开销。"
   },
   {
     "day": 38,
@@ -176,7 +176,7 @@
     "check": "原件1024 MiB，压缩码加编号40 MiB，三者都落盘共1064 MiB。连续编号0至3触及1页，0、4、8、12触及4页。改成128维后原件512 MiB，共552 MiB，两组分别触及1、2页。未计码本、图边、日志、缓存和副本。",
     "output": "5分钟：交一张按内存、磁盘、单次触页量分列的预算表，明确写出两项未计开销和页对齐假设。",
     "code": "n, dim, page = 2**20, 256, 4096\nsize = dim*4\nraw = n*size\nresident = n*(32+8)\nprint('原件MiB',raw/2**20,'常驻MiB',resident/2**20,'合计落盘MiB',(raw+resident)/2**20)\nfor ids in ([0,1,2,3],[0,4,8,12]):\n    pages = set()\n    for i in ids:\n        pages.update(range(i*size//page, ((i+1)*size-1)//page+1))\n    print('复排编号',ids,'触及页数',len(pages))",
-    "ask": "触及四页是不是一定发生四次物理磁盘读取？",
+    "ask": "向量复排需要读取分布在 4 个不同逻辑页上的原始向量。这是否意味着磁盘一定要处理 4 次物理读取？",
     "answer": "不是。页可能已在缓存中，读取也可能合并或预读；这里统计的是逻辑页覆盖量，不是实测输入输出次数。"
   },
   {
@@ -188,8 +188,8 @@
     "check": "初始最新视图保留B的版本3墓碑，可见A、C、D，前两名D、C。反转增量顺序不变。恢复B后可见4条，前两名B、D。本例假定同编号同版本内容一致；冲突写入需另定规则。",
     "output": "5分钟：交四行版本对照表，列出旧值、最新值、可见性与最终名次，并说明安全清除墓碑的前提。",
     "code": "base = {'A':(1,95), 'B':(1,90), 'C':(1,70)}\ndelta = [('A',2,50), ('B',3,None), ('D',1,80), ('B',2,99)]\nlatest = base.copy()\nfor i,version,score in delta:\n    if i not in latest or version > latest[i][0]:\n        latest[i] = (version,score)\nvisible = {i:s for i,(v,s) in latest.items() if s is not None}\nrank = sorted(visible,key=lambda i:(-visible[i],i))\nprint('含删除标记的最新记录',latest)\nprint('可见数',len(visible),'前两名',rank[:2])",
-    "ask": "为什么不能只取主索引前两名，再与增量合并就结束？",
-    "answer": "主层前两名A、B分别降分和删除，原来第三名C应递补。提前截断会漏掉C，需要补取或扩大候选池。"
+    "ask": "主索引中 A、B、C 的分数是 95、90、70。增量把 A 降到 50，删除 B，新增 D 得 80。只取主索引前两名再合并增量，会漏掉最终前两名里的谁？",
+    "answer": "会漏掉 C。合并全部版本后应返回 D（80）和 C（70）；主索引只取 A、B，就无法让 C 递补。"
   },
   {
     "day": 42,
@@ -200,8 +200,8 @@
     "check": "海湾真值B、D，返回B、C时召回0.5且越界1条；山谷真值A、C，返回C、A时召回1；雪谷无真值，记为不适用。海湾改为B、B、D或D、B均得1，说明该指标不能惩罚所有重复或顺序错误。",
     "output": "5分钟：交三行评测表，列出真值、返回、交集、分母、召回、越界条数和空集处理规则。",
     "code": "q, k = (1,1), 3\nrows = {'A':('山谷',(6,3)), 'B':('海湾',(5,2)), 'C':('山谷',(4,2)), 'D':('海湾',(2,1))}\nruns = {'海湾':['B','C'], '山谷':['C','A'], '雪谷':[]}\nfor place,got in runs.items():\n    scores = {i:sum(a*b for a,b in zip(q,x)) for i,(p,x) in rows.items() if p == place}\n    truth = sorted(scores,key=lambda i:(-scores[i],i))[:k]\n    hits = set(truth) & set(got[:k])\n    recall = len(hits)/len(truth) if truth else None\n    invalid = sum(i not in scores for i in got[:k])\n    print(place,'真值',truth,'召回',recall,'越界',invalid)",
-    "ask": "能否先取未过滤的全库前3名，再筛海湾作为真值？",
-    "answer": "不能。全库前3名是A、B、C，筛完只有B，会把本应进入海湾真值的D漏掉。"
+    "ask": "按相似度从高到低，全库依次为 A、B、C、D，其中只有 B、D 在海湾。评测“海湾照片 Top-3”时，能用全库前三名过滤后的结果作精确参照吗？",
+    "answer": "不能。全库前三名筛完只有 B；先过滤再取前三名得到 B、D。合格照片不足三张时，两张都应进入精确参照。"
   },
   {
     "day": 43,
@@ -212,7 +212,7 @@
     "check": "基线整句正确2/4，主体错0、地点错1、年份错1。仅替换去年后为3/4，再替换海边为4/4。后两次是在同一批开发样例上调规则，不是对新请求的泛化成绩；年份替换也只适用于固定参照年。",
     "output": "5分钟：交一张三次运行的成绩表，另写两句未参与调规则的测试请求及预期计划，留待独立验收。",
     "code": "cases = [('2024年海湾帆船',('帆船','海湾',2024)), ('山谷雪峰',('雪峰','山谷',None)),\n         ('去年海湾帆船',('帆船','海湾',2024)), ('海边帆船',('帆船','海湾',None))]\ndef parse(text):\n    subject = next((v for v in ('帆船','雪峰') if v in text),None)\n    place = next((v for v in ('海湾','山谷') if v in text),None)\n    return subject, place, 2024 if '2024年' in text else None\nerrors, exact = [0,0,0], 0\nfor text,gold in cases:\n    pred = parse(text)\n    exact += int(pred == gold)\n    errors = [n+int(a != b) for n,a,b in zip(errors,pred,gold)]\n    print(text,'预测',pred,'期望',gold)\nprint('整句正确',exact,'共',len(cases),'主体地点年份错误数',errors)",
-    "ask": "“不要海湾的帆船”会让当前规则犯什么错误？",
+    "ask": "找图程序只要在查询里看到“海湾”，就要求拍摄地等于海湾。用户输入“找帆船照片，排除海湾”时，程序会怎样误解请求？",
     "answer": "它会把否定的地点识别为必须命中的地点。要在计划中表达排除条件；若不支持，应停止执行并说明限制。"
   },
   {
@@ -224,7 +224,7 @@
     "check": "初次计划、召回、精排、成功各1例。仅放行A后，计划失败归零，召回失败变为2，成功仍为1。再让A进入候选并排首位，成功变为2。这里手动修改的是模拟日志，真实修复必须重跑下游，不能凭旧列表推断提升。",
     "output": "5分钟：交一张按首次丢失阶段汇总的计数表，并选一条失败样本写出下一步应替换的输入和复验指标。",
     "code": "from collections import Counter\ntraces = [('A','BC','BC','CB'), ('B','ABC','AC','CA'),\n          ('C','ABC','CAB','ABC'), ('D','BCD','CBD','DCB')]\ncounts = Counter()\nfor target,allowed,pool,rank in traces:\n    assert set(rank) <= set(pool) <= set(allowed)\n    if target not in allowed: stage = '计划'\n    elif target not in pool: stage = '召回'\n    elif target not in rank[:2]: stage = '精排'\n    else: stage = '成功'\n    counts[stage] += 1\n    print(target,'首次丢失阶段或结果',stage)\nprint('汇总',dict(counts))",
-    "ask": "目标在候选里但排第三，能否断言一定是精排模型本身有问题？",
+    "ask": "搜索只展示两条结果。目标照片进入了候选集，但最终排第三。能断言一定是精排模型有问题吗？还要检查什么？",
     "answer": "不能。只能定位到排序或截断阶段，还要检查特征缺失、并列规则、截断数量及人工目标是否合理。"
   },
   {
@@ -236,8 +236,8 @@
     "check": "浅搜命中85%，P50、P95、最大值为20、45、100毫秒，达标。深搜命中95%，对应为30、80、120毫秒，超出延迟门槛。浅搜改慢一条后P95变成90毫秒，也不达标。输入为模拟记录，不是本机性能实测。",
     "output": "5分钟：交两行质量与延迟对比表，写一句是否上线的决定，并说明为何需要增加请求样本和区分冷、热缓存。",
     "code": "from math import ceil\nruns = {'浅搜':([1]*17+[0]*3, [20]*18+[45,100]),\n        '深搜':([1]*19+[0], [30]*18+[80,120])}\nfor name,(hits,times) in runs.items():\n    assert len(hits) == len(times) > 0\n    ordered = sorted(times)\n    rate = sum(hits)/len(hits)\n    def pct(p):\n        return ordered[ceil(p*len(ordered))-1]\n    ok = rate >= 0.85 and pct(0.95) <= 60\n    print(name,'命中率',rate,'P50',pct(0.5),'P95',pct(0.95),'最大',max(times),'达标',ok)",
-    "ask": "能把过滤、检索、排序三个阶段各自的P95直接相加当作整体P95吗？",
-    "answer": "不能。各阶段的慢请求可能不是同一批，还可能并行。应逐请求测端到端耗时，再对整体样本取分位数。"
+    "ask": "一次查询依次经过过滤、检索和排序。把各阶段延迟的 P95 相加，就能得到端到端延迟的 P95 吗？",
+    "answer": "不能。过滤最慢和排序最慢的可能是不同请求。先测出每条请求的端到端耗时，再对整组耗时取第 95 百分位。"
   },
   {
     "day": 46,
@@ -248,8 +248,8 @@
     "check": "都关和只补召回均为A、C、E，命中1/3；只复排为A、D、E，命中2/3；同时开为A、D、F，命中3/3。F降为0后同时开为2/3，相对都关只多命中1条。三条样本不足以支持普遍结论。",
     "output": "5分钟：交一张二乘二命中率表，分别写出复排关闭和开启时补召回的边际收益，并说明F为何是关键样本。",
     "code": "from itertools import product\ncases = [('A','AB','',{'A':3,'B':1}), ('D','CD','',{'C':1,'D':3}),\n         ('F','E','F',{'E':1,'F':3})]\nfor extra,rerank in product((False,True),repeat=2):\n    top, hits = [], 0\n    for target,visual,caption,quality in cases:\n        pool = list(dict.fromkeys(visual + (caption if extra else '')))\n        best = max(pool,key=quality.get) if rerank else pool[0]\n        top.append(best)\n        hits += int(best == target)\n    print('补召回',extra,'复排',rerank,'榜首',top,'命中',hits,'共',len(cases))",
-    "ask": "只比较都关和只补召回，能得出图注没有价值的结论吗？",
-    "answer": "不能。图注把F带入候选，但没有改变首位。开启复排后，补召回才让命中数从2升至3。"
+    "ask": "找图系统可以用图注补充候选，也可以对候选重新排序。关闭复排时，补充图注前后的第一名命中率相同。能据此断言图注没有价值吗？",
+    "answer": "不能。图注可能把目标照片补进候选集，却排在第一名之后。应同时比较有无图注、有无复排的四种组合，并分别看候选召回和首位命中。"
   },
   {
     "day": 47,
@@ -260,7 +260,7 @@
     "check": "海湾真值B、D，山谷真值E、C，雪谷真值空。深度2时海湾只返回B，山谷返回E、C，非空平均召回0.75；深度4和5均为1。每轮有1条空真值，反转输入不改排名。程序仍全库打分和排序，不能据此声称加速；固定句式也不支持自由口语。",
     "output": "5分钟：交一页复现实验单，列Python版本、五行数据、三条请求、K与深度、平局及空集规则、逐条结果；用60秒答辩说明一次失败和一项尚未实测的成本。",
     "code": "photos = {'A':('山谷',9,1),'B':('海湾',8,2),'C':('山谷',7,8),'D':('海湾',6,3),'E':('山谷',1,9)}\nqueries, k = {'帆船':(1,0),'雪峰':(0,1)}, 2\nfor depth in (2,4):\n    recalls, empty = [], 0\n    for text in ('海湾 帆船','山谷 雪峰','雪谷 帆船'):\n        place,word = text.split()\n        a,b = queries[word]\n        order = sorted(photos,key=lambda i:(-a*photos[i][1]-b*photos[i][2],i))\n        truth,got = [[i for i in ids if photos[i][0] == place][:k] for ids in (order,order[:depth])]\n        r = len(set(got)&set(truth))/len(truth) if truth else None\n        if r is None: empty += 1\n        else: recalls.append(r)\n        print(depth,text,'真值',truth,'返回',got,'召回',r)\n    print('平均召回',sum(recalls)/len(recalls) if recalls else None,'空真值',empty)",
-    "ask": "若要证明新索引既快又准，下一轮实验至少还缺什么？",
+    "ask": "只用五张照片比较了两种候选池深度，还没测过真实索引。要证明新索引比全库扫描更快、召回损失也足够小，还需要什么实验？",
     "answer": "加入真正减少打分量的索引，与精确扫描在同一快照和独立查询集上对照，记录过滤后召回、越界率、耗时分位数及资源占用，并注明硬件和缓存条件。"
   }
 ]

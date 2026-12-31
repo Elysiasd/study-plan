@@ -67,6 +67,8 @@ scripts/checkin.sh 2026-12-31 none       # 撤销 12-31
 
 课程源为 `data/infra/{foundations,vector,systems,capstone}.json`，按稳定的 `day` 与 `data/plan.json` 中的 `lessonId` 关联，`n` 是重新排课后的日历日；周日任务由 `assets/curriculum.js` 提供。更新字段后运行 `node scripts/verify-site.mjs` 与 `node scripts/verify-infra-browser.cjs http://127.0.0.1:8766/`。标准库示例应单独运行，禁止用真实个人数据构造公开课。扩展实验按 README 运行。
 
+**题干自检**：`ask` 会单独出现在验收、次日回想、周日复盘和路线页。遮住代码和讲解后，仍应能读出对象、条件与所求；计算题给出必要数值和单位。`data/code-drills.json` 的 `prompt` 与代码同屏，原题和改码共用，勿把可变参数写死在题干里。
+
 复测使用 `school/infra-skills.mjs`；`school/skills.mjs` 是归档。两套 ID 不得复用。同步层保留全部 ID，按当前路线投影到复测、班主任、画像、周报中。笔记和暂缓各自隔离。登录与打卡沿用原有设置；量化保持独立。
 
 ## 仅在明确要求修改后端归档时，从旧计划页刷新 plan.json
