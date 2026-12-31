@@ -12,7 +12,7 @@ import { learningPath } from '../school/path.mjs';
 const read = path => JSON.parse(readFileSync(new URL(`../data/${path}.json`,import.meta.url)));
 const calendar = read('plan');
 const lessons = StudyCourse.parts.flatMap(name => read(`infra/${name}`));
-const {days} = StudyCourse.build(calendar,lessons);
+const {days} = StudyCourse.build(calendar,lessons,read('code-drills'));
 assert.equal(days.length,90);
 assert.equal(lessons.length,77);
 assert.equal(new Set(lessons.map(l=>l.title)).size,77);
@@ -23,6 +23,10 @@ for (const d of days) {
   assert.doesNotMatch(JSON.stringify(d),/goroutine|GMP 调度|Go 语言|AI-Inbox|Node\.js|后端八股|LeetCode/i);
   assert.deepEqual(InfraCourse.tasks(d,days).map(item=>item[2]),[5,10,20,5,5]);
   assert.ok(!d.algo && !d.bagu);
+  const q=d.drill;
+  assert.ok(q.prompt && q.fromCode && q.toCode && q.pattern);
+  assert.equal(d.code.split(q.fromCode).length,2,`D${d.n} must have one unambiguous edit`);
+  assert.notEqual(q.expected[0],q.expected[1],`D${d.n} variant must change the prediction`);
 }
 for(const skill of skills) assert.equal(days.find(d=>d.lessonId===skill.day)?.type,'study');
 assert.equal(days[3].type,'sun');

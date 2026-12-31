@@ -1,0 +1,43 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>隔离的 Python 运行环境</title>
+<script>
+// The frame has an opaque origin. Only a dedicated worker runs the learner's
+// program. Its runtime bytes arrive by message, not via a network connection.
+if(self!==top && self.origin==='null') addEventListener('message', event => {
+  if (event.source !== parent || !event.ports[0]) return;
+  const port = event.ports[0];
+  const {loader, asm, wasm, library, lock, code} = event.data;
+  const boot = `
+    self.onmessage = async ({data}) => {
+      try {
+        const files = {
+          'pyodide.asm.wasm': data.wasm,
+          'python_stdlib.zip': data.library
+        };
+        self.fetch = async url => {
+          const name = new URL(url).pathname.split('/').pop();
+          if (!Object.hasOwn(files, name)) throw Error('仅支持内置标准库');
+          return new Response(files[name], {headers:{'Content-Type':name.endsWith('.wasm')?'application/wasm':'application/zip'}});
+        };
+        const py = await loadPyodide({indexURL:'https://runtime.invalid/',lockFileContents:data.lock,jsglobals:Object.create(null)});
+        let output = '';
+        py.setStdout({batched(line) {
+          if (output.length < 12000) output += line.slice(0,12000) + '\\n';
+        }});
+        postMessage({ready:true});
+        try {
+          py.runPython(data.code);
+          postMessage({output:output.slice(0,12000).trimEnd()});
+        } catch (err) { postMessage({error:String(err).slice(-1200)}); }
+      } catch (err) { postMessage({error:'Python 初始化失败：'+err.message}); }
+    };`;
+  const url=URL.createObjectURL(new Blob([loader,'\n',asm,'\n',boot],{type:'text/javascript'}));
+  const worker=new Worker(url);
+  URL.revokeObjectURL(url);
+  worker.onmessage=e=>port.postMessage(e.data);
+  worker.onerror=()=>port.postMessage({error:'运行环境发生错误，请重新尝试。'});
+  worker.postMessage({wasm,library,lock,code},[wasm,library]);
+}, {once:true});
+</script>

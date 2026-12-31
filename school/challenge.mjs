@@ -1,4 +1,5 @@
-import { foundations } from './foundations.mjs?v=1';
+import {attachExperiment} from './foundation-code.mjs?v=1';
+import { foundations } from './foundations.mjs?v=2';
 import { catalog, foundationLab, labKey, renderChoices } from './foundation-lab.mjs?v=1';
 import { beijingDate } from './session.mjs?v=4';
 import { challenge } from './challenge-model.mjs?v=1';
@@ -216,7 +217,9 @@ function start(topic, item) {
     });
     $('#count').textContent = `公开 ${flags.length} / 4`;
   }
+  let stopExperiment;
   function show(focus = false) {
+    stopExperiment?.();
     plot?.stop();
     locked = false;
     const n = state.progress,
@@ -285,6 +288,7 @@ function start(topic, item) {
       el.disabled = false;
       el.value = w[el.name] ?? '';
     }
+    if (item && n === 2) stopExperiment=attachExperiment(panel,item.experiment.code);
     if (n === 4) receipt();
     if (focus) {
       $('h1').focus({ preventScroll: true });
@@ -368,7 +372,12 @@ function start(topic, item) {
   };
 
   $('#check').onclick = (e) => {
-    if (!fresh()) e.preventDefault();
+    if (!fresh() || state.progress !== 4 || preview) return e.preventDefault();
+    try { sessionStorage.setItem('studyplan.lab.passed',date); }
+    catch {
+      e.preventDefault();
+      warn.textContent='无法传递验收状态。请导出记录并检查站点存储权限。';
+    }
   };
   function resume() {
     if (!fresh() || !canWrite) return;

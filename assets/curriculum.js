@@ -29,7 +29,7 @@
     '整理毕设证据包：复现实验入口、对照表、反例、已知局限。',
     '用同一个实验做答辩和面试陈述，各留一个下一轮可验证的问题。',
   ];
-  function build(calendar, lessons) {
+  function build(calendar, lessons, drills = {}) {
     const byDay = new Map(lessons.map(item => [item.day, item]));
     if (byDay.size !== lessons.length || lessons.length !== calendar.stats.studyDays) throw Error('课程日数量异常');
     const days = calendar.days.map(({n,date,week,weekday,wd,type,minutes,lessonId}) => {
@@ -37,7 +37,7 @@
       if (type === 'sun') return {...base,mod:'周日复盘',sun:reviews[week-1]};
       const item = byDay.get(lessonId);
       if (!item || !Object.hasOwn(modules,item.mod)) throw Error(`缺少第 ${n} 天课程`);
-      return {...base,...item,lessonId,day:n};
+      return {...base,...item,lessonId,day:n,drill:drills[lessonId]};
     });
     return {days, start:calendar.start,cycle:calendar.cycle,minutes:calendar.minutes,glossary:[],
       stats:{days:days.length,studyDays:lessons.length,sundays:reviews.length}};
@@ -49,8 +49,8 @@
       return response.json();
     };
     if (legacy) return read('plan');
-    const [calendar,...sections] = await Promise.all([read('plan'), ...parts.map(part => read('infra/'+part))]);
-    return build(calendar,sections.flat());
+    const [calendar,drills,...sections] = await Promise.all([read('plan'), read('code-drills'), ...parts.map(part => read('infra/'+part))]);
+    return build(calendar,sections.flat(),drills);
   }
   root.StudyCourse = {load,build,parts,modules,phases};
 })(globalThis);

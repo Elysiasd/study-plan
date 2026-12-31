@@ -7,7 +7,7 @@
     "lab": "把下列三条记录按年份筛选，再按第一维降序。将第一条的年份改成空值，观察它是否还应入选。",
     "check": "原来返回 C、A；改后只剩 C。缺少年份不能证明满足指定年份。",
     "output": "画出一条从原图到结果 ID 的路径，标注哪些值来自模型。",
-    "code": "rows = [('A', 2024, [0.6,0.8]), ('B', 2023, [0.9,0.1]), ('C', 2024, [0.8,0.6])]\nvalid = [r for r in rows if r[1] == 2024]\nranked = sorted(valid, key=lambda r: -r[2][0])\nprint([r[0] for r in ranked])",
+    "code": "rows = [\n    ('A', 2024, [0.6,0.8]),\n    ('B', 2023, [0.9,0.1]),\n    ('C', 2024, [0.8,0.6]),\n]\nvalid = [r for r in rows if r[1] == 2024]\nranked = sorted(\n    valid, key=lambda r: -r[2][0]\n)\nprint([r[0] for r in ranked])",
     "ask": "把文件名当作唯一键有什么风险？",
     "answer": "文件可能重名或改名。用不可变 ID 把原图、向量和元数据连接起来。"
   },
@@ -139,7 +139,7 @@
     "lab": "分别用同一随机种子抽样两次，再将数据顺序倒置，以相同位置取样。比较 ID 是否相同。",
     "check": "同一有序输入可重放同一批 ID。只保留种子而不记录数据顺序，样本仍可能不同。",
     "output": "保存一份最小实验清单：数据版本、查询 ID、参数、环境。",
-    "code": "from random import Random\nids = list(range(20))\nfor data in [ids,ids,ids[::-1]]:\n    print(Random(7).sample(data,4))",
+    "code": "from random import Random\nids = list(range(20))\nfirst = Random(7).sample(ids,4)\nother = ids[::-1]\nsecond = Random(7).sample(other,4)\nprint(first, second)\nprint(first == second)",
     "ask": "为什么最好直接保存抽样 ID？",
     "answer": "避免上游数据顺序变化或抽样实现差异引入隐形变量。"
   },

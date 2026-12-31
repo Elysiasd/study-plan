@@ -28,3 +28,40 @@
  .infra-demo .ltable :is(th,td) { padding:6px 2px; font-size:12px; }
  .infra-index details { margin-left:0; }
 }
+
+/* The prediction and its evidence stay in the same reading column. */
+.workbench { margin-top:14px; color:var(--ink-2); }
+.workbench .code-card { margin:14px 0 18px; }
+.workbench .code-card pre { max-height: min(44vh,460px); }
+.workbench .code-card code { white-space:pre-wrap; overflow-wrap:anywhere; }
+.workbench .predict { display:flex; align-items:end; gap:12px; flex-wrap:wrap; }
+.workbench .predict label { flex:1 1 240px; }
+.workbench label { display:block; font-weight:550; font-size:16px; }
+.workbench input:not([type=checkbox]),.workbench textarea { width:100%; min-width:0; margin-top:8px; border:1px solid var(--control-edge); border-radius:8px; padding:10px 12px; background:var(--paper); color:var(--ink); line-height:1.6; font:inherit; }
+.workbench .code-card .source-edit { display:block; margin:0; padding:14px; color:#edf2fb; background:#1b1f2a; border:0; border-radius:0; resize:vertical; font:14px/1.65 var(--sa-mono); white-space:pre-wrap; overflow-wrap:anywhere; overflow:auto; tab-size:4; }
+.workbench .code-card .source-edit:focus-visible { outline:2px solid #a3bcff; outline-offset:-2px; }
+.workbench .btn,.workbench .btn:hover { background:var(--accent-soft); color:var(--accent); min-height:46px; }
+.workbench .code-tools { display:flex; gap:10px 20px; flex-wrap:wrap; margin:0 0 14px; }
+.workbench .code-tools button { padding:0; border:0; color:var(--accent); cursor:pointer; font:inherit; font-size:14px; min-height:36px; background:none; }
+.workbench .code-tools button:hover { text-decoration:underline; }
+.workbench .change code { color:var(--accent); overflow-wrap:anywhere; font-size:.95em; }
+.workbench .py-status { color:var(--ink); margin:16px 0 6px; overflow-wrap:anywhere; white-space:pre-wrap; }
+.workbench .py-out { font:14px/1.65 var(--sa-mono); white-space:pre-wrap; overflow-wrap:anywhere; max-height:18em; overflow:auto; color:var(--green); margin:10px 0; }
+.workbench .py-note { display:block; color:var(--ink-3); font-size:13px; margin-top:10px; }
+.workbench .compare { margin:18px 0; }
+.workbench .compare p,.workbench .proof { margin:12px 0; }
+.workbench .compare input { width:17px; height:17px; vertical-align:middle; }
+.workbench button:disabled { cursor:wait; opacity:.65; }
+.workbench .predict input::placeholder { font-weight:400; font-size:14px; }
+
+.desk:has(.workbench) .path { margin-block:14px 20px; }
+.desk:has(.workbench) .punch .btn.green { background:var(--green-soft); color:var(--green); box-shadow:none; }
+@media(max-width:600px){
+ .wrap:has(.workbench) .day-head h1 { font-size:clamp(21px,6.2vw,28px); }
+ .desk:has(.workbench) .path { margin-block:6px 16px; }
+ .workbench .predict { gap:8px; }
+ .workbench .predict label { flex:1 1 132px; font-size:14px; }
+ .workbench .predict .btn { font-size:14px; padding:8px 12px; }
+ .workbench .predict input::placeholder { font-size:12px; }
+ .workbench .code-card .source-edit { font-size:13px; padding:10px; }
+}

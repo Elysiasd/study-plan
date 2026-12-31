@@ -22,8 +22,8 @@
     };
   }
   function tasks(d,days) {
-    return [['闭卷回想',review(d,days).title,5], [d.mod,d.title,10],
-      ['动手实验','改一个条件，检查结果',20], ['独立验收',d.ask,5], ['研究记录','留下今天的证据',5]];
+    return [['预测输出',d.drill.prompt,5], ['拆解原理',d.title,10],
+      ['动手实验',d.drill.prompt,20], ['独立验收',d.ask,5], ['研究记录','留下今天的证据',5]];
   }
   const photos = [['A',2024,'海湾',80,95],['B',2023,'海湾',99,99],['C',2024,'山谷',95,90],['D',2024,'海湾',85,60],['E',2024,'海湾',70,75]];
   function simulator(day) {
@@ -82,21 +82,13 @@
       return '<p>用 3 分钟回想、5 分钟核对、2 分钟决定下周要重做的实验。没有做过的项目留空。</p>' + prior.map(x=>
         `<div class="kp"><a href="#day/${x.n}">第 ${x.n} 天 · ${esc(x.title)} →</a>${reveal(x.ask,x.answer)}</div>`).join('');
     }
-    if (i===0) {
-      const r = review(d,days);
-      return '<p>先用一句话回答，再核对。遇到概念缺口再回查，不必按日期补课。</p>'+reveal('核对思路',r.answer)+
-        (r.day ? `<a href="#day/${r.day}">回看第 ${r.day} 天 →</a>` : '');
-    }
+    if (i!==1) return CodePractice.body(d,i,esc,hiCode) + (i===2 ? extension(d) : '');
+    const r = review(d,days);
     const example = `<figure class="code-card"><figcaption class="code-head"><b>最小实验</b><span class="code-lang">Python 3</span></figcaption><pre tabindex="0" aria-label="Python 示例"><code>${hiCode(d.code,'py')}</code></pre></figure>`;
-    if (i===1) {
-      const ref = d.lessonId===33 ? ['Milvus Lite · 本地向量数据库入门','https://milvus.io/docs/milvus_lite.md'] : references[d.mod];
-      return `<p class="lone">${esc(d.concept)}</p>` + simulator(d.lessonId) + example +
+    const ref = d.lessonId===33 ? ['Milvus Lite · 本地向量数据库入门','https://milvus.io/docs/milvus_lite.md'] : references[d.mod];
+    return `<p class="lone">${esc(d.concept)}</p>` + simulator(d.lessonId) + example +
+        reveal('回想：'+r.title,r.answer) +
         (ref ? `<a class="infra-ref" target="_blank" rel="noopener" href="${ref[1]}">${ref[0]} ↗</a>` : '');
-    }
-    if (i===2) return `<p>${esc(d.lab)}</p>` + simulator(d.lessonId) + example +
-      '<p class="note">复制到本机 Python 3 运行，只需标准库。先预测输出，再改一个变量重跑。</p>' + reveal('核对实验结果与适用边界',d.check) + extension(d);
-    if (i===3) return '<p>关掉示例，用新输入推导一次。说清适用条件，并举一个会改变结论的反例。</p>'+reveal('答完再核对',d.answer);
-    return `<p class="lone">${esc(d.output)}</p><p>按「问题 → 对照 → 结果 → 局限」写四行。模拟值和实测值分列，没测过的不要填。复盘后再到下方确认打卡。</p>`;
   }
   root.InfraCourse={tasks,detail,road,mount};
 })(globalThis);

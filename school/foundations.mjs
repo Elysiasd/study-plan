@@ -1,3 +1,4 @@
+import {example} from './foundation-code.mjs?v=1';
 // IDs follow the archived lessons, not the new 90-day calendar. Cases use explicit
 // simplified assumptions, not hardware measurements or universal service limits.
 export function foundations(date) {
@@ -17,6 +18,7 @@ export function foundations(date) {
               : day <= 23
                 ? 'Go'
                 : 'Python';
+    experiment.code=example(day,n);
     cases.set(String(day), { day, domain, title, scenario, events, question, yes, no, experiment, exam });
   }
   add(

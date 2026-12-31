@@ -303,6 +303,11 @@
     return prev.type === "sun" ? "复习昨天的周日复盘要点：" + prev.sun : "复习昨天：" + prev.bagu + "；" + prev.algo.raw;
   }
 
+  // The school hands off a completion date only, never its answers or notes.
+  function passedLab(iso) {
+    try { return sessionStorage.getItem('studyplan.lab.passed') === iso; }
+    catch (e) { return false; }
+  }
   function punchPanel(n, isToday) {
     var iso = isoOfN(n), lv = levelOf(iso), sun = dayOf(n).type === "sun";
     if (override) return '<section class="sheet punch"><p class="note">预览模式（?today=' + esc(override) + "），不能打卡。</p></section>";
@@ -310,10 +315,18 @@
     var local = readLocal()[iso];
     var status = lv === 2 ? tick(2, true) + "今天已完整打卡" : lv === 1 ? tick(1, true) + "今天已按最低标准" : "今日待打卡";
     var btns = "";
-    if (lv < 2) btns += '<button class="btn green big" type="button" data-act="full">' + (sun ? "完成复盘打卡" : "完成打卡") + "</button>";
-    if (!sun && lv < 1) btns += '<button class="btn" type="button" data-act="min">最低标准</button>';
+    const practice = !legacy && !sun ? CodePractice.open(iso,dayOf(n),false) : null;
+    const level = practice && !passedLab(iso) ? practice.level : 2;
+    const ready = level === 2;
+    if (lv < 2 && !ready) {
+      const step = practice.pending;
+      btns += '<button class="btn sm" data-step="'+step+'">'+['先做预测题','','继续改码实验','继续独立验收','写下复盘'][step]+' →</button>';
+    }
+    if (lv < 2 && ready) btns += '<button class="btn green big" type="button" data-act="full">' + (sun ? "完成复盘打卡" : "完成打卡") + "</button>";
+    if (!sun && lv < 1 && level >= 1) btns += '<button class="btn" type="button" data-act="min">最低标准</button>';
     if (local) btns += '<button class="btn sm" type="button" data-act="undo">撤销今天的打卡</button>';
-    var note = (sun ? "" : legacy ? "最低标准：复习 + 八股或算法任选一项。" : "最低标准：回想一个问题，讲清原理或跑通一次实验。") + (readSync() ? "网页打卡会同步到私有云端仓库。" : "网页打卡仅存本机，可在「打卡日历」连接云端同步。");
+    var note = (sun ? "" : legacy ? "最低标准：复习 + 八股或算法任选一项。" : "最低标准：完成原题预测并运行核对。") + (readSync() ? "网页打卡会同步到私有云端仓库。" : "网页打卡仅存本机，可在「打卡日历」连接云端同步。");
+    if (!ready && lv < 2) note = '完整打卡：核对原题和变式，完成自评，写下复盘。' + note;
     if (REPO[iso] && !local) note += "这一天的记录已同步到仓库，要撤销请在聊天里说。";
     return '<section class="sheet punch" aria-label="今天的打卡"><div class="punch-row"><p class="punch-state">' + status + '</p><div class="btn-row">' + btns + '</div></div><p class="note">' + note + "</p></section>";
   }
@@ -346,7 +359,7 @@
   function learningPath(items, active) {
     var single = items.length === 1;
     var icons = single ? ['sun'] : legacy ? ['review', 'book', 'code', 'terminal'] : ['review', 'book', 'code', 'verify', 'terminal'];
-    var labels = single ? ['周日复盘'] : legacy ? ['复习', '面试八股', '算法', '项目与 AI'] : ['回想', '原理', '实验', '验收', '复盘'];
+    var labels = single ? ['周日复盘'] : legacy ? ['复习', '面试八股', '算法', '项目与 AI'] : ['预测', '原理', '改码', '验收', '复盘'];
     var steps = items.map(function (task, i) {
       var minutes = task[2] + ' 分钟';
       var title = esc(labels[i] + ' · ' + task[1] + '，' + minutes);
@@ -420,7 +433,24 @@
     btn.querySelector('path').setAttribute('d', focus ? 'M3 9h6V3m6 0v6h6M3 15h6v6m6 0v-6h6' : 'M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6');
   }
   function mountReading() {
-    if (!legacy) InfraCourse.mount($app);
+    CodePractice.stop();
+    if (!legacy) {
+      InfraCourse.mount($app);
+      const desk = $app.querySelector('.desk[data-n]');
+      if (desk) {
+        const n = Number(desk.dataset.n), d = dayOf(n);
+        if (d.type === 'study') {
+          const session = CodePractice.open(isoOfN(n),d,!!override);
+          let step = session.pending;
+          CodePractice.mount(desk,d,session,function () {
+            if (session.pending === step) return;
+            step = session.pending;
+            const el = $app.querySelector('.punch');
+            if (el) el.outerHTML = punchPanel(n,isoOfN(n)===todayIso());
+          });
+        }
+      }
+    }
     var bar = $app.querySelector('#reading .panel-title, .nw-read-bar');
     if (!bar) return;
     bar.insertAdjacentHTML('beforeend', '<div class="read-tools" role="group" aria-label="阅读设置">' +
@@ -499,6 +529,7 @@
     var topic = d.mod;
     if (legacy && !sun) topic = d.mod.replace(/^复习·/, "") + "：" + lead(d.bagu);
     var title = isToday ? (sun ? "今天复盘这一周" : "今天学 " + topic) : "第 " + n + " 天 · " + topic;
+    if (!legacy && !sun && isToday) title = d.title;
     var pct = Math.round((active + 1) / items.length * 100);
     var h = '<div class="topbar"><button class="icon-btn" type="button" data-act="prev" aria-label="前一天" title="前一天"' + (n <= 1 ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>' +
       '<div class="progress" role="progressbar" aria-label="当前学习位置" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + (active + 1) + '"><i style="width:' + pct + '%"></i></div>' +
@@ -506,7 +537,7 @@
       '<button class="icon-btn" type="button" data-act="next" aria-label="后一天" title="后一天"' + (n >= MAX_DAY ? ' disabled' : '') + '><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button></div>';
     h += '<header class="day-head"><div class="chip-row"><span class="chip">第 ' + n + ' 天 · 周' + WD[wdIso(iso)] + '</span>' + (!isToday ? '<button class="btn sm" type="button" data-act="today">回到今天</button>' : '') + '</div><h1>' + esc(title) + '</h1><p class="lede">' + iso.slice(0,4) + ' 年 ' + md(iso) + (roundOf(n) > 1 ? ' · 第 ' + roundOf(n) + ' 轮' : '') + '</p></header>';
     h += '<div class="desk" data-n="' + n + '">' + learningPath(items, active) +
-      '<section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + (isToday && !legacy && !sun ? labEntry() : '') + (isToday && n >= (legacy ? 21 : 23) ? schoolEntry(t) : '') + punchPanel(n, isToday) + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
+      '<section id="reading" aria-label="任务详情" tabindex="-1">' + detail(n, active) + '</section><div class="today-foot">' + punchPanel(n, isToday) + (isToday && !legacy && !sun ? labEntry() : '') + (isToday && n >= (legacy ? 21 : 23) ? schoolEntry(t) : '') + (window.NewsTab ? NewsTab.todayCard(iso, isToday) : '') + '</div></div>';
     h += '<div class="progress-head"><h2 class="sec">90 天学习进度</h2><dl class="figs">' + fig('连续打卡', streaks(t).cur) + fig('累计打卡', totals().total) + '</dl></div><section class="overview" aria-label="90 天总览">' + dayGrid({tint:true,head:'week',attr:'data-day',sel:n}) + '<ul class="keys">' + groupKeys() + MARK_KEYS + (!isToday ? '<li><i class="sel"></i>正在查看</li>' : '') + '</ul><div class="overview-act"><span class="jump"><input id="jump" type="number" min="1" max="' + MAX_DAY + '" inputmode="numeric" placeholder="跳到第几天" aria-label="跳到第几天"><button class="btn sm" type="button" data-act="jump">跳转</button></span></div></section>';
     return h;
   }
@@ -803,7 +834,7 @@
         if (lesson) m = ['day', String(lesson.n)];
       }
       if (m[0] === "day") m[0] = "today";
-      state.step = 1;
+      state.step = legacy ? 1 : 0;
       state.view = Object.prototype.hasOwnProperty.call(VIEWS,m[0]) ? m[0] : "today";
       state.day = state.view === "today" && m[1] && /^\d+$/.test(m[1]) && +m[1] >= 1 && +m[1] <= MAX_DAY ? +m[1] : null;
       state.lesson = state.view === 'quant' ? m[1] : null;
@@ -880,7 +911,9 @@
       }
       if (act === "full" || act === "min" || act === "undo") {
         if (override) return;
-        if (t !== currentDate) { currentDate = t; render(); return; }
+        if (t !== currentDate || isoOfN(cur) !== t) { currentDate = t; render(); return; }
+        if (!legacy && act !== 'undo' && dayOf(cur).type==='study' && !passedLab(t) &&
+            CodePractice.open(t,dayOf(cur),false).level < RANK[act]) return;
         var oldFigs = figNums(), btnRect = el.getBoundingClientRect();
         try { if (act === 'undo') undo(t); else mark(t,act); }
         catch (err) { document.querySelector('.punch .note').textContent=err.message; return; }
@@ -971,7 +1004,7 @@
     var changedDay = todayIso() !== currentDate;
     if (changedDay) {
       currentDate = todayIso();
-      if (state.view === 'today' && !state.day) state.step=1;
+      if (state.view === 'today' && !state.day) state.step=legacy ? 1 : 0;
       if (['today','checkin','seq'].includes(state.view)) render();
     }
     if (!changedDay && Date.now() - lastNewsCheck < 15 * 60000) return;

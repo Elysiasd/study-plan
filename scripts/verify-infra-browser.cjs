@@ -18,17 +18,19 @@ async function run(){
     const goto=path=>p.goto(new URL(path,base).href);
     const has=async(s,re)=>assert.match(await el(s).innerText(),re);
     await goto('#today');
-    await has('.day-head',/意图转译/);
+    await has('.day-head',/把一句找图请求拆成两步/);
+    await el('.predict').waitFor();
+    await el('.node[data-step="1"]').click();
     await has('.infra-demo output',/A → D/);
     await el('[name=weight]').press('Home');await has('.infra-demo output',/D → A/);
     await el('[name=place]').selectOption('雪谷');await has('.infra-demo output',/没有/);
     await el('.node[data-step="2"]').click();await has('#reading',/实验/);
-    await has('.infra-demo output',/A → D/);
+    assert.match(await el('.source-edit').inputValue(),/photos =/);
     await goto('#seq');await el('.road').waitFor();assert.equal(await el('.days .day').count(),90);
     assert.doesNotMatch(await el('#app').innerText(),/GMP 调度|面试八股|goroutine/);
     await goto('#p0');await el('.infra-index').first().waitFor();assert.equal(await el('.infra-index li').count(),77);
     await el('[data-mod="推理系统"]').click();assert.equal(await el('.infra-index li').count(),6);
-    await el('.infra-index a[href="#day/71"]').click();await has('.infra-demo output',/16 个并发/);
+    await el('.infra-index a[href="#day/71"]').click();await el('.node[data-step="1"]').click();await has('.infra-demo output',/16 个并发/);
     await el('[name=heads]').selectOption('4');await has('.infra-demo output',/32 个并发/);
     await p.setViewportSize({width:320,height:780});
     const issues=await p.evaluate(async()=>{

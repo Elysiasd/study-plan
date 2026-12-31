@@ -1,0 +1,2 @@
+assets/python/pyodide* -diff linguist-vendored
+assets/python/python_stdlib.zip binary linguist-vendored

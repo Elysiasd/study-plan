@@ -110,6 +110,13 @@ async function run() {
       await advance();
       for (const yes of item.yes) await pick(yes);
       await advance();
+      assert.equal(await el('.model-run textarea').inputValue(),item.experiment.code);
+      if(id==='1'||process.env.ALL_CODE){
+        await click('.model-run button:first-child');
+        await p.waitForFunction(()=>!document.querySelector('.model-run button').disabled);
+        const actual=(await el('.model-run pre').innerText()).trim().split(/\s+/).map(Number);
+        assert.deepEqual(actual,item.experiment.answers,'Python model for '+item.title);
+      }
       for (const c of [item.experiment, item.exam]) {
         await fill('left', c.answers[0]);
         await fill('right', c.answers[1]);

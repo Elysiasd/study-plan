@@ -1,0 +1,772 @@
+{
+  "1": {
+    "prompt": "只取 2024 年的照片，按向量第一维降序。输出哪些 ID？",
+    "fromCode": "'A', 2024",
+    "toCode": "'A', None",
+    "pattern": "^\\[(.*)\\]$",
+    "expected": [
+      "'C', 'A'",
+      "'C'"
+    ]
+  },
+  "2": {
+    "prompt": "第二个查询对三条向量的打分依次是多少？",
+    "fromCode": "[0,1,0,1]",
+    "toCode": "[0,2,0,1]",
+    "pattern": "\\n\\[(.*)\\]$",
+    "expected": [
+      "0, 1, 1",
+      "0, 2, 1"
+    ]
+  },
+  "3": {
+    "prompt": "第二个向量归一化后的方向分数是多少？",
+    "fromCode": "(3,4)",
+    "toCode": "(4,3)",
+    "pattern": "方向分数 (\\S+)$",
+    "expected": [
+      "0.6",
+      "0.8"
+    ]
+  },
+  "4": {
+    "prompt": "按距离和 ID 排序，前两名是谁？",
+    "fromCode": "x*x+y*y, i",
+    "toCode": "x*x+y*y",
+    "pattern": "^\\[(.*)\\]$",
+    "expected": [
+      "'C', 'A'",
+      "'C', 'B'"
+    ]
+  },
+  "5": {
+    "prompt": "每个标量用 4 字节时，双副本需要多少 GB？",
+    "fromCode": "000,512",
+    "toCode": "000,768",
+    "pattern": "^\\S+ \\S+ (\\S+)",
+    "expected": [
+      "4.096",
+      "6.144"
+    ]
+  },
+  "7": {
+    "prompt": "第二种步长会触及多少条缓存行？",
+    "fromCode": "[1,16]",
+    "toCode": "[1,4]",
+    "pattern": " (\\d+)$",
+    "expected": [
+      "16",
+      "4"
+    ]
+  },
+  "8": {
+    "prompt": "按 ID 排序后，页号切换几次？",
+    "fromCode": "i//4",
+    "toCode": "i//2",
+    "pattern": " (\\d+)$",
+    "expected": [
+      "2",
+      "3"
+    ]
+  },
+  "9": {
+    "prompt": "第四条向量的起始页与结束页号分别是多少？",
+    "fromCode": "3072",
+    "toCode": "2048",
+    "pattern": "\\n(\\d+ \\d+)$",
+    "expected": [
+      "2 2",
+      "1 1"
+    ]
+  },
+  "10": {
+    "prompt": "带宽为 500 GB/s 时，全扫需要多少毫秒？",
+    "fromCode": "size_gb = 2",
+    "toCode": "size_gb = 8",
+    "pattern": "500 (\\S+)",
+    "expected": [
+      "4.0",
+      "16.0"
+    ]
+  },
+  "11": {
+    "prompt": "8 个工作单元的加速比是多少？保留两位小数。",
+    "fromCode": "2+18/workers",
+    "toCode": "4+16/workers",
+    "pattern": "8 \\S+ (\\S+)$",
+    "expected": [
+      "4.71",
+      "3.33"
+    ]
+  },
+  "12": {
+    "prompt": "这批请求的平均延迟是多少毫秒？",
+    "fromCode": "[0,1,4,8]",
+    "toCode": "[0,1,4,12]",
+    "pattern": "\\] (\\S+)$",
+    "expected": [
+      "8.75",
+      "11.75"
+    ]
+  },
+  "14": {
+    "prompt": "相同种子能让两次抽到的 ID 序列一致吗？填 True 或 False。",
+    "fromCode": "other = ids[::-1]",
+    "toCode": "other = ids[:]",
+    "pattern": "\\n(True|False)$",
+    "expected": [
+      "False",
+      "True"
+    ]
+  },
+  "15": {
+    "prompt": "这批请求的 P99 是多少毫秒？",
+    "fromCode": "[4]*98+[80]*2",
+    "toCode": "[4]*99+[80]",
+    "pattern": "\\n(\\d+)$",
+    "expected": [
+      "80",
+      "4"
+    ]
+  },
+  "16": {
+    "prompt": "返回结果的召回率是多少？用小数表示。",
+    "fromCode": "{'B','C'}",
+    "toCode": "{'A','B'}",
+    "pattern": "\\] (\\S+)$",
+    "expected": [
+      "0.5",
+      "1.0"
+    ]
+  },
+  "17": {
+    "prompt": "既符合条件又相关的记录有几条？",
+    "fromCode": "(False,True)",
+    "toCode": "(True,True)",
+    "pattern": "合格且相关 (\\d+)",
+    "expected": [
+      "1",
+      "2"
+    ]
+  },
+  "18": {
+    "prompt": "第二种切分有哪些泄漏的查询族？没有就写 []。",
+    "fromCode": "([0,1],[2,3])",
+    "toCode": "([0,2],[1,3])",
+    "pattern": "\\n(\\[.*\\])$",
+    "expected": [
+      "[]",
+      "['城市', '海边']"
+    ]
+  },
+  "19": {
+    "prompt": "按 A 的键顺序，三次延迟变化分别是多少？",
+    "fromCode": "'x':6",
+    "toCode": "'x':9",
+    "pattern": "^\\[(.+)\\]",
+    "expected": [
+      "-2, 1, -3",
+      "1, 1, -3"
+    ]
+  },
+  "21": {
+    "prompt": "第二条样本首次失败在哪一步？",
+    "fromCode": "(1,0,1)",
+    "toCode": "(1,1,0)",
+    "pattern": "^[^\\n]+\\n([^\\n]+)",
+    "expected": [
+      "召回",
+      "排序"
+    ]
+  },
+  "22": {
+    "prompt": "只检查第三个标签，合格组合有几个？",
+    "fromCode": "repeat=3",
+    "toCode": "repeat=4",
+    "pattern": "^\\d+ (\\d+)",
+    "expected": [
+      "4",
+      "8"
+    ]
+  },
+  "23": {
+    "prompt": "哪两张照片会入选？按交付顺序填 ID。",
+    "fromCode": "0.8, 0.2",
+    "toCode": "1.0, 0.0",
+    "pattern": "交付前两张 \\[(.*)\\]",
+    "expected": [
+      "'A', 'D'",
+      "'D', 'A'"
+    ]
+  },
+  "24": {
+    "prompt": "第三个计划会拒绝、澄清还是执行？",
+    "fromCode": "dict(base,k=True)",
+    "toCode": "dict(base,k=3)",
+    "pattern": "'k': (?:True|3)\\} (拒绝|执行|澄清)",
+    "expected": [
+      "拒绝",
+      "执行"
+    ]
+  },
+  "25": {
+    "prompt": "列表中的最后一个 UTC 时刻是否命中？填 True 或 False。",
+    "fromCode": " < b",
+    "toCode": " <= b",
+    "pattern": "命中 (\\w+)$",
+    "expected": [
+      "False",
+      "True"
+    ]
+  },
+  "26": {
+    "prompt": "点 A 最终在圈内还是圈外？",
+    "fromCode": "r = 500",
+    "toCode": "r = 499",
+    "pattern": "^A .* (圈内|圈外)",
+    "expected": [
+      "圈内",
+      "圈外"
+    ]
+  },
+  "28": {
+    "prompt": "照片 B 的内积是多少？",
+    "fromCode": "(2,2)",
+    "toCode": "(0.5,0.5)",
+    "pattern": "B 内积 (\\S+)",
+    "expected": [
+      "2",
+      "0.5"
+    ]
+  },
+  "29": {
+    "prompt": "两种算法共同选出的第一名 ID 是什么？",
+    "fromCode": "(2,1), 2",
+    "toCode": "(3,1), 2",
+    "pattern": "内积 \\[\\('([A-Z])'",
+    "expected": [
+      "A",
+      "C"
+    ]
+  },
+  "30": {
+    "prompt": "先取两条再过滤，返回哪些 ID？",
+    "fromCode": "'A',99,False",
+    "toCode": "'A',99,True",
+    "pattern": "先取 2 再过滤 \\[(.*)\\]",
+    "expected": [
+      "'B'",
+      "'A', 'B'"
+    ]
+  },
+  "31": {
+    "prompt": "图像换轴后，雪峰查询的第一名是谁？",
+    "fromCode": "'B':(0,1)",
+    "toCode": "'B':(2,1)",
+    "pattern": "首位 (\\w+)$",
+    "expected": [
+      "A",
+      "B"
+    ]
+  },
+  "32": {
+    "prompt": "融合排序后第一名的 ID 是什么？",
+    "fromCode": "['D','B','A']",
+    "toCode": "['D','B','C']",
+    "pattern": "照片 (\\w+)",
+    "expected": [
+      "A",
+      "B"
+    ]
+  },
+  "33": {
+    "prompt": "拒绝非法行并去重后，剩几条记录？",
+    "fromCode": "'C',(1,0),'海湾',2",
+    "toCode": "'C',(1,0),'海湾',1",
+    "pattern": "记录数 (\\d+)",
+    "expected": [
+      "2",
+      "3"
+    ]
+  },
+  "35": {
+    "prompt": "用完第三档预算后，发现的最近点是谁？",
+    "fromCode": "'C':'AD'",
+    "toCode": "'C':'A'",
+    "pattern": "最近点 (\\w+)$",
+    "expected": [
+      "D",
+      "A"
+    ]
+  },
+  "36": {
+    "prompt": "只探测一个桶时命中哪个 ID？",
+    "fromCode": "q = 4.9",
+    "toCode": "q = 5.2",
+    "pattern": "桶数 1 扫描 \\d+ 最近 (\\w+)",
+    "expected": [
+      "B",
+      "C"
+    ]
+  },
+  "37": {
+    "prompt": "照片 A 的估计平方距离是多少？",
+    "fromCode": "(5.1,0,4,0)",
+    "toCode": "(4.9,0,4,0)",
+    "pattern": "A 编码 .* 估计 (\\S+)",
+    "expected": [
+      "52",
+      "32"
+    ]
+  },
+  "38": {
+    "prompt": "合格项都靠后时，至少扫描几条？",
+    "fromCode": "k = 3",
+    "toCode": "k = 4",
+    "pattern": "靠后 .* 扫描 (\\d+)",
+    "expected": [
+      "18",
+      "19"
+    ]
+  },
+  "39": {
+    "prompt": "第二批复排编号会触及几页？",
+    "fromCode": "[0,4,8,12]",
+    "toCode": "[0,1,4,5]",
+    "pattern": "触及页数 (\\d+)$",
+    "expected": [
+      "4",
+      "2"
+    ]
+  },
+  "40": {
+    "prompt": "合并增量后前两名是谁？按顺序填 ID。",
+    "fromCode": "'B',2,99",
+    "toCode": "'B',4,99",
+    "pattern": "前两名 \\[(.*)\\]",
+    "expected": [
+      "'D', 'C'",
+      "'B', 'D'"
+    ]
+  },
+  "42": {
+    "prompt": "海湾查询的召回率是多少？用小数表示。",
+    "fromCode": "'海湾':['B','C']",
+    "toCode": "'海湾':['B','D']",
+    "pattern": "海湾 真值 .* 召回 (\\S+)",
+    "expected": [
+      "0.5",
+      "1.0"
+    ]
+  },
+  "43": {
+    "prompt": "四个查询中，完整解析正确的有几个？",
+    "fromCode": "'海边帆船'",
+    "toCode": "'海湾帆船'",
+    "pattern": "整句正确 (\\d+)",
+    "expected": [
+      "2",
+      "3"
+    ]
+  },
+  "44": {
+    "prompt": "样本 C 首次丢在哪个阶段？未丢写成功。",
+    "fromCode": "rank[:2]",
+    "toCode": "rank[:3]",
+    "pattern": "C 首次丢失阶段或结果 (\\S+)",
+    "expected": [
+      "精排",
+      "成功"
+    ]
+  },
+  "45": {
+    "prompt": "深搜是否同时满足两项约束？填 True 或 False。",
+    "fromCode": "<= 60",
+    "toCode": "<= 85",
+    "pattern": "达标 (\\w+)$",
+    "expected": [
+      "False",
+      "True"
+    ]
+  },
+  "46": {
+    "prompt": "补召回和复排都开启后命中多少条？",
+    "fromCode": "'F','E','F'",
+    "toCode": "'F','E',''",
+    "pattern": "命中 (\\d+) 共 \\d+$",
+    "expected": [
+      "3",
+      "2"
+    ]
+  },
+  "47": {
+    "prompt": "第一档扫描深度的平均召回率是多少？用小数表示。",
+    "fromCode": "(2,4)",
+    "toCode": "(1,4)",
+    "pattern": "平均召回 (\\S+)",
+    "expected": [
+      "0.75",
+      "0.25"
+    ]
+  },
+  "49": {
+    "prompt": "执行完整个访问序列，一共补页几次？",
+    "fromCode": "cap = 2",
+    "toCode": "cap = 3",
+    "pattern": "补页次数 (\\d+)",
+    "expected": [
+      "4",
+      "3"
+    ]
+  },
+  "50": {
+    "prompt": "升序读取总耗时是多少微秒？",
+    "fromCode": "fixed = 60",
+    "toCode": "fixed = 30",
+    "pattern": "升序 .*估算 (\\d+)",
+    "expected": [
+      "144",
+      "84"
+    ]
+  },
+  "51": {
+    "prompt": "搬迁 6 页时的写放大倍数是多少？保留两位小数。",
+    "fromCode": "block = 8",
+    "toCode": "block = 12",
+    "pattern": "写放大 (\\S+)$",
+    "expected": [
+      "4.0",
+      "2.0"
+    ]
+  },
+  "52": {
+    "prompt": "只持久化前三条日志时，恢复后的 A、B 分别是多少？",
+    "fromCode": "('A', 2)",
+    "toCode": "('A', 7)",
+    "pattern": "持久记录 3 恢复值 \\((.*)\\)",
+    "expected": [
+      "2, 0",
+      "7, 0"
+    ]
+  },
+  "53": {
+    "prompt": "要求版本至少为 8，哪个副本会被选中？",
+    "fromCode": "'乙': (8, 5)",
+    "toCode": "'乙': (8, 12)",
+    "pattern": "最低版本 8 (\\S+)",
+    "expected": [
+      "乙",
+      "丙"
+    ]
+  },
+  "54": {
+    "prompt": "写 2 读 2 时，有几对读写集合没有交集？",
+    "fromCode": "nodes = 'ABC'",
+    "toCode": "nodes = 'ABCD'",
+    "pattern": "读 2 无交集/总对数 (\\d+)",
+    "expected": [
+      "0",
+      "6"
+    ]
+  },
+  "56": {
+    "prompt": "带宽和算力限制的交点是多少次/字节？",
+    "fromCode": "12, 600",
+    "toCode": "12, 300",
+    "pattern": "） (\\S+)",
+    "expected": [
+      "20.0",
+      "40.0"
+    ]
+  },
+  "57": {
+    "prompt": "转置矩阵第一行的三个值是什么？",
+    "fromCode": "list(range(12))",
+    "toCode": "list(range(1,13))",
+    "pattern": "转置各行 \\[\\[([^\\]]+)\\]",
+    "expected": [
+      "0, 4, 8",
+      "1, 5, 9"
+    ]
+  },
+  "58": {
+    "prompt": "最后一组访问的有效占比是多少？填百分数的数值。",
+    "fromCode": "(1, 4)]",
+    "toCode": "(1, 32)]",
+    "pattern": "有效占比 (\\S+)%$",
+    "expected": [
+      "50.0",
+      "100.0"
+    ]
+  },
+  "59": {
+    "prompt": "流水方式处理全部批次的总耗时是多少毫秒？",
+    "fromCode": "4, 3, 5",
+    "toCode": "4, 6, 5",
+    "pattern": " (\\d+)$",
+    "expected": [
+      "23",
+      "29"
+    ]
+  },
+  "60": {
+    "prompt": "保留中间值的融合方案需要传输多少字节？",
+    "fromCode": "[-2, -1, 0, 3]",
+    "toCode": "[-2, -1, 0, 3, 6]",
+    "pattern": "估算流量 (\\d+) 字节$",
+    "expected": [
+      "48",
+      "60"
+    ]
+  },
+  "61": {
+    "prompt": "取数加速两倍后，总耗时是多少毫秒？",
+    "fromCode": "'取数': 8",
+    "toCode": "'取数': 12",
+    "pattern": "取数 阶段加速 2 总毫秒 (\\S+)",
+    "expected": [
+      "16.0",
+      "18.0"
+    ]
+  },
+  "63": {
+    "prompt": "训练共等待数据多少毫秒？",
+    "fromCode": "[4, 4, 14, 2, 2]",
+    "toCode": "[4, 4, 4, 2, 2]",
+    "pattern": "总等待与总耗时（毫秒） (\\d+)",
+    "expected": [
+      "10",
+      "4"
+    ]
+  },
+  "64": {
+    "prompt": "预算内的理论最大微批是多少？",
+    "fromCode": "1536, 48",
+    "toCode": "1536, 64",
+    "pattern": "理论最大微批 (\\d+)",
+    "expected": [
+      "10",
+      "8"
+    ]
+  },
+  "65": {
+    "prompt": "8 个进程时，每个进程共发送多少 MiB？",
+    "fromCode": "128, 16",
+    "toCode": "256, 16",
+    "pattern": "进程数 8 .*发送 MiB (\\S+)",
+    "expected": [
+      "224.0",
+      "448.0"
+    ]
+  },
+  "66": {
+    "prompt": "按样本加权后的平均梯度是多少？",
+    "fromCode": "[9]]",
+    "toCode": "[9, 3, 3]]",
+    "pattern": "按样本 (\\S+)",
+    "expected": [
+      "4.5",
+      "4.0"
+    ]
+  },
+  "67": {
+    "prompt": "最终可以恢复到第几步？",
+    "fromCode": "required - {'进度'}",
+    "toCode": "required.copy()",
+    "pattern": "恢复步 (\\d+)",
+    "expected": [
+      "80",
+      "90"
+    ]
+  },
+  "68": {
+    "prompt": "基线分支最后的参数 w 是多少？",
+    "fromCode": "0.5 * v",
+    "toCode": "0.0 * v",
+    "pattern": "基线 终态 \\(([^,]+),",
+    "expected": [
+      "4.75",
+      "10.0"
+    ]
+  },
+  "70": {
+    "prompt": "首个词元之后，解码阶段共计算多少个可见位置对？",
+    "fromCode": "4, 3",
+    "toCode": "8, 3",
+    "pattern": "合计位置对 (\\d+)",
+    "expected": [
+      "11",
+      "19"
+    ]
+  },
+  "71": {
+    "prompt": "每个请求驻留 4096 个词元，最多同时容纳几个请求？",
+    "fromCode": "32, 8, 128",
+    "toCode": "32, 4, 128",
+    "pattern": "驻留长度 4096 .* 并发上界 (\\d+)",
+    "expected": [
+      "8",
+      "16"
+    ]
+  },
+  "72": {
+    "prompt": "页长为 4 时，能共享几个完整页？",
+    "fromCode": "ABCDEFX",
+    "toCode": "ABCDEFGHX",
+    "pattern": "页长 4 独占/共享/实占页 \\d+ (\\d+)",
+    "expected": [
+      "1",
+      "2"
+    ]
+  },
+  "73": {
+    "prompt": "连续批处理需要几轮才能完成？",
+    "fromCode": "('C', 3)",
+    "toCode": "('C', 6)",
+    "pattern": "总轮次 (\\d+)$",
+    "expected": [
+      "4",
+      "7"
+    ]
+  },
+  "74": {
+    "prompt": "固态盘回迁的估算时间是多少毫秒？",
+    "fromCode": "2048, 128",
+    "toCode": "1024, 128",
+    "pattern": "固态盘 回迁估算毫秒 (\\S+)",
+    "expected": [
+      "68.0",
+      "36.0"
+    ]
+  },
+  "75": {
+    "prompt": "请求乙的平均词元间隔是多少毫秒？",
+    "fromCode": "[50, 60, 130, 140]",
+    "toCode": "[50, 60, 70, 80]",
+    "pattern": "乙 TTFT .* 间隔均值 (\\S+)",
+    "expected": [
+      "30.0",
+      "10.0"
+    ]
+  },
+  "77": {
+    "prompt": "方案 B 的返回覆盖率是多少？用小数表示。",
+    "fromCode": "'B',0,10",
+    "toCode": "'B',0,18",
+    "pattern": "B 违规 .* 返回覆盖 (\\S+)",
+    "expected": [
+      "0.5",
+      "0.9"
+    ]
+  },
+  "78": {
+    "prompt": "满足召回门槛时，延迟最低方案的搜索预算是多少？",
+    "fromCode": ">=.95",
+    "toCode": ">=.92",
+    "pattern": "^\\((\\d+),",
+    "expected": [
+      "64",
+      "32"
+    ]
+  },
+  "79": {
+    "prompt": "第三次查询会返回什么？请按 Python 列表格式填写。",
+    "fromCode": "'山谷',[3,0]",
+    "toCode": "'海湾',[3,0]",
+    "pattern": "\\n(\\[.*\\])$",
+    "expected": [
+      "[]",
+      "[(3, 'A')]"
+    ]
+  },
+  "80": {
+    "prompt": "输出的首个非支配方案的 ID 是什么？",
+    "fromCode": "'A',.90,4",
+    "toCode": "'A',.90,9",
+    "pattern": "^([A-D]) ",
+    "expected": [
+      "A",
+      "B"
+    ]
+  },
+  "81": {
+    "prompt": "方案 B 的总体命中率是多少？用小数表示。",
+    "fromCode": "[86,5]",
+    "toCode": "[84,5]",
+    "pattern": "B (\\S+)",
+    "expected": [
+      "0.91",
+      "0.89"
+    ]
+  },
+  "82": {
+    "prompt": "第二条记录的首个异常是哪个阶段？",
+    "fromCode": "(None,False,False)",
+    "toCode": "(True,False,False)",
+    "pattern": "\\n(\\S+) (?:未知|失败)",
+    "expected": [
+      "计划",
+      "精确参照"
+    ]
+  },
+  "84": {
+    "prompt": "最后一组流水线执行 10 批用多少毫秒？",
+    "fromCode": "(6,5,2,8)",
+    "toCode": "(6,5,2,4)",
+    "pattern": " (\\d+)$",
+    "expected": [
+      "93",
+      "71"
+    ]
+  },
+  "85": {
+    "prompt": "双副本的理想容量下界是几台机器？",
+    "fromCode": "24e9",
+    "toCode": "32e9",
+    "pattern": " (\\d+)$",
+    "expected": [
+      "3",
+      "2"
+    ]
+  },
+  "86": {
+    "prompt": "三条请求中，实际最大总耗时是多少？",
+    "fromCode": "(80,5,30)",
+    "toCode": "(80,5,5)",
+    "pattern": "^\\[.*\\] (\\d+)",
+    "expected": [
+      "115",
+      "100"
+    ]
+  },
+  "87": {
+    "prompt": "第二组缓存的净收益是多少毫秒？",
+    "fromCode": "lookup = 10*1",
+    "toCode": "lookup = 10*3",
+    "pattern": " (\\S+)$",
+    "expected": [
+      "10",
+      "-10"
+    ]
+  },
+  "88": {
+    "prompt": "只跑种子 7 的冒烟实验总共需要多少分钟？",
+    "fromCode": "[.01,.1,.8]",
+    "toCode": "[.01,.1]",
+    "pattern": "冒烟 (\\d+)",
+    "expected": [
+      "24",
+      "16"
+    ]
+  },
+  "89": {
+    "prompt": "方案 C 能通过全部门槛吗？填 True 或 False。",
+    "fromCode": "gb<=8",
+    "toCode": "gb<=6",
+    "pattern": "C (\\w+)$",
+    "expected": [
+      "True",
+      "False"
+    ]
+  }
+}
