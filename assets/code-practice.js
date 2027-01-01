@@ -8,6 +8,7 @@
       .normalize('NFKC')
       .trim()
       .replace(/[“”‘’'"\[\]()]/g, '')
+      .trim()
       .replace(/[\s,、→]+/g, ',')
       .toLowerCase();
   function equal(value, expected) {
@@ -18,6 +19,26 @@
     if (/^[-+]?\d+(\.\d+)?$/.test(expected))
       return /^[-+]?(?:\d+\.?\d*|\.\d+)$/.test(value.trim()) && Number(value) === Number(expected);
     return normalize(value) === normalize(expected);
+  }
+  // Accept the requested value or the entire output, never an arbitrary matching line.
+  function matchesPrediction(value, expected, output) {
+    if (equal(value, expected)) return true;
+    if (!output || !value.trim()) return false;
+    const lines = (s) =>
+      s
+        .trim()
+        .split(/\r\n?|\n/)
+        .map((line) => line.trim());
+    const given = lines(value),
+      actual = lines(output);
+    return (
+      given.length === actual.length &&
+      given.every(
+        (line, i) =>
+          line === actual[i] ||
+          (/^\[.+\]$/.test(actual[i]) && actual[i] !== '[]' && equal(line, actual[i])),
+      )
+    );
   }
   function open(date, d, preview) {
     const key = `studyplan.code.v1.${date}.${d.lessonId}`;
@@ -57,8 +78,10 @@
         return preview ? '日期预览 · 不保存、不打卡' : warning;
       },
       get pending() {
-        if (!record.pass0 || !equal(record.prediction0 || '', d.drill.expected[0])) return 0;
-        if (!record.pass2 || !equal(record.prediction2 || '', d.drill.expected[1])) return 2;
+        if (!record.pass0 || !matchesPrediction(record.prediction0 || '', d.drill.expected[0], record.out0))
+          return 0;
+        if (!record.pass2 || !matchesPrediction(record.prediction2 || '', d.drill.expected[1], record.out2))
+          return 2;
         if (!record.checked || !record.explanation?.trim()) return 3;
         return record.memo?.trim() ? 5 : 4;
       },
@@ -79,8 +102,9 @@
         <figure class="code-card"><figcaption class="code-head"><b>${edit ? '修改代码' : '读代码，先预测'}</b><span class="code-lang">Python 3</span></figcaption>
         ${edit ? `<textarea class="source-edit" aria-label="编辑 Python 代码" spellcheck="false" rows="${Math.min(15, d.code.split('\n').length + 1)}" maxlength="12000" autocapitalize="off"></textarea>` : `<pre tabindex="0" aria-label="Python 示例"><code>${hiCode(d.code, 'py')}</code></pre>`}</figure>
         ${edit ? '<div class="code-tools"><button type="button" data-py="reset">还原原题</button><button type="button" data-py="apply">代入指定改动</button><button type="button" data-py="free">自由试跑</button></div>' : ''}
-        <form class="predict"><label>你的预测<input name="prediction" maxlength="160" autocomplete="off" spellcheck="false" placeholder="${d.lessonId === 1 ? '按顺序填 ID，用逗号分隔' : '只填所问的结果，多项用逗号分隔'}" required></label>
-        <button class="btn" type="submit">运行并核对</button></form>
+        <form class="predict"><label>你的预测<textarea name="prediction" rows="2" maxlength="12000" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="prediction-keys" placeholder="多项可用逗号或换行分隔" required></textarea></label>
+        <button class="btn" type="submit" aria-keyshortcuts="Control+Enter Meta+Enter">运行并核对</button></form>
+        <small class="py-note" id="prediction-keys">Enter 换行，Ctrl / ⌘ + Enter 提交。也可粘贴完整输出。</small>
         <p role="status" class="py-status"></p><pre class="py-out" hidden></pre>
         <small class="py-note">第一次运行加载 Python，代码仅在浏览器执行。</small>
         ${edit ? `<details class="infra-check"><summary>实验拓展与边界</summary><p>${esc(d.lab)}</p><p>${esc(d.check)}</p></details>` : ''}
@@ -105,7 +129,7 @@
       i = Number(box.dataset.practice),
       q = d.drill;
     const get = (s) => box.querySelector(s),
-      note = get('.py-note'),
+      note = get('.py-note:not(#prediction-keys)'),
       status = get('.py-status');
     const next = reader.querySelector('.advance');
     function update() {
@@ -231,6 +255,11 @@
       output.hidden = false;
       status.textContent = r[key] ? '已核对 · ' + r[key] : '上次运行结果';
     }
+    pred.onkeydown = (e) => {
+      if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229 || !(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault();
+      if (!e.repeat) form.requestSubmit();
+    };
     form.onsubmit = (e) => {
       e.preventDefault();
       run(false);
@@ -239,6 +268,7 @@
       const source = code(),
         prediction = pred.value.trim();
       if (!free && !prediction) {
+        status.textContent = '请先填写预测结果。';
         pred.focus();
         return;
       }
@@ -267,10 +297,10 @@
         }
         r[outKey] = result;
         r['first' + i] ||= prediction;
-        r[answerKey] = prediction;
+        r[answerKey] = pred.value;
         if (edit) r.source = source;
-        const ok = equal(prediction, target);
-        r[key] = ok ? (equal(r['first' + i], target) ? '首次正确' : '订正通过') : '';
+        const ok = matchesPrediction(prediction, target, result);
+        r[key] = ok ? (matchesPrediction(r['first' + i], target, result) ? '首次正确' : '订正通过') : '';
         status.textContent = ok ? `核对通过 · ${r[key]}` : `这次预测是 ${prediction}，请对照实际输出修正。`;
         update();
         if (status.getBoundingClientRect().bottom > innerHeight) status.scrollIntoView({ block: 'center' });
