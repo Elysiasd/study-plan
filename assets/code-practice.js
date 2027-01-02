@@ -113,8 +113,24 @@
     if (i === 3)
       return `<section class="workbench" data-practice="3"><label>写出你的推导<textarea name="explanation" rows="3" maxlength="1200" placeholder="先独立作答，再对照参考思路。"></textarea></label>
       <button class="btn" data-py="compare">核对思路</button><div class="compare" hidden><p>${esc(d.answer)}</p><label><input name="checked" type="checkbox"> 已核对并修正自己的解释（自评）</label></div><p role="status" class="py-status"></p><small class="py-note"></small></section>`;
-    if (i === 4)
-      return `<section class="workbench" data-practice="4"><p class="proof"></p><label>${esc(d.output.replace(/^5\s*分钟[：:]\s*/, ''))}<textarea name="memo" maxlength="2400" rows="4" placeholder="我改了什么？输出怎么变？哪种情况下结论会失效？"></textarea></label><div class="code-tools"><button data-py="export">导出代码与复盘</button></div><small class="py-note"></small></section>`;
+    if (i === 4) {
+      const hint = d.reflection;
+      const clue = (title, text) =>
+        `<details><summary>${title}</summary><p>${esc(text)}</p></details>`;
+      const guide = hint ? `<div class="memo-guide">
+        ${clue('不知道怎么写？看提示', hint.start)}
+        ${hint.method ? clue('怎么算？', hint.method) : ''}
+        ${clue('看填空提纲', hint.outline)}
+        ${clue(hint.example ? '看完整示例' : '核对原题实验结果', hint.example || d.check)}
+      </div>` : '';
+      return `<section class="workbench" data-practice="4">
+        <p class="proof"></p>
+        <label for="study-memo">${esc(d.output.replace(/^5\s*分钟[：:]\s*/, ''))}</label>
+        ${guide}
+        <textarea id="study-memo" name="memo" maxlength="2400" rows="5" placeholder="用自己的话写下观察到的结果和原因。"></textarea>
+        <div class="code-tools"><button data-py="export">导出代码与复盘</button></div>
+        <small class="py-note"></small></section>`;
+    }
     return '';
   }
   function stop() {

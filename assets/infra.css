@@ -66,3 +66,8 @@
  .workbench .predict textarea::placeholder { font-size:12px; }
  .workbench .code-card .source-edit { font-size:13px; padding:10px; }
 }
+
+.workbench .memo-guide { margin:12px 0 6px; font-size:15px; }
+.workbench .memo-guide summary { cursor:pointer; color:var(--accent); padding:9px 0; line-height:1.55; }
+.workbench .memo-guide p { color:var(--ink-2); margin:2px 0 12px; white-space:pre-line; overflow-wrap:anywhere; line-height:1.8; }
+.workbench #study-memo { display:block; font-weight:400; line-height:1.65; resize:vertical; }

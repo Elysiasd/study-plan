@@ -23,6 +23,7 @@ for (const d of days) {
   assert.doesNotMatch(JSON.stringify(d),/goroutine|GMP 调度|Go 语言|AI-Inbox|Node\.js|后端八股|LeetCode/i);
   assert.deepEqual(InfraCourse.tasks(d,days).map(item=>item[2]),[5,10,20,5,5]);
   assert.ok(!d.algo && !d.bagu);
+  assert.ok(d.reflection?.start?.trim() && d.reflection?.outline?.includes('___'), `D${d.n} 缺少起步提示或提纲`);
   const q=d.drill;
   assert.ok(q.prompt && q.fromCode && q.toCode && q.pattern);
   assert.equal(d.code.split(q.fromCode).length,2,`D${d.n} must have one unambiguous edit`);
